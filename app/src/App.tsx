@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { Compass, Layers, Play, Search, Settings as SettingsIcon, ShieldOff } from 'lucide-react'
+import { BookOpen, Compass, Layers, Play, Search, Settings as SettingsIcon, ShieldOff } from 'lucide-react'
 import { api, toUiError } from './api'
 import { Loading } from './components/Visuals'
 import { ErrorBox } from './components/ErrorBox'
@@ -15,13 +15,14 @@ import { parseLink } from './links'
 import { keys, modStatus, useBoot, useCatalog, useInstalled } from './hooks/data'
 import { resolveLanguage, setLanguage } from './i18n'
 import { Discover } from './screens/Discover'
+import { Guides } from './screens/Guides'
 import { ModPage } from './screens/ModPage'
 import { MyMods } from './screens/MyMods'
 import { Settings } from './screens/Settings'
 import { Wizard } from './screens/Wizard'
 
-type Tab = 'discover' | 'mymods' | 'settings'
-type View = { name: Tab } | { name: 'mod'; key: string; from: 'discover' | 'mymods' } | { name: 'addgame' }
+type Tab = 'discover' | 'mymods' | 'guides' | 'settings'
+type View = { name: Tab } | { name: 'mod'; key: string; from: Exclude<Tab, 'settings'> } | { name: 'addgame' }
 
 export default function App() {
   const { t } = useTranslation()
@@ -71,6 +72,14 @@ function Shell() {
         const l = parseLink(raw)
         if (!l) setNotice(t('links.bad'))
         else if (l.kind === 'mod') setView({ name: 'mod', key: l.id, from: 'discover' })
+        else if (l.kind === 'login')
+          api
+            .communityFinish(l.code)
+            .catch(() => setNotice(t('community.no.sign_in')))
+            .finally(() => {
+              void qc.invalidateQueries({ queryKey: keys.community })
+              void qc.invalidateQueries({ queryKey: keys.comments })
+            })
         else {
           setImportText(l.text)
           setView({ name: 'mymods' })
@@ -80,7 +89,14 @@ function Shell() {
     void api.takeLinks().then(handle)
     const un = listen('links', () => void api.takeLinks().then(handle))
     return () => void un.then((f) => f())
-  }, [t])
+  }, [t, qc])
+
+  // Every page opens where the player left it: back from a mod, the list is still at that mod.
+  const content = useRef<HTMLElement>(null)
+  const places = useRef<Partial<Record<View['name'], number>>>({})
+  useLayoutEffect(() => {
+    if (content.current) content.current.scrollTop = view.name === 'mod' ? 0 : (places.current[view.name] ?? 0)
+  }, [view])
 
   const nav = (name: Tab) => setView({ name })
   const tab = view.name === 'mod' ? view.from : view.name
@@ -121,6 +137,9 @@ function Shell() {
         value={query}
         onChange={(e) => {
           setQuery(e.target.value)
+          // Another search is another list: start at its top.
+          places.current.discover = 0
+          if (view.name === 'discover' && content.current) content.current.scrollTop = 0
           if (view.name !== 'discover') setView({ name: 'discover' })
         }}
       />
@@ -146,6 +165,7 @@ function Shell() {
   const items: { id: Tab; icon: typeof Compass; count?: number; updates?: number }[] = [
     { id: 'discover', icon: Compass },
     { id: 'mymods', icon: Layers, count: mods.length || undefined, updates: updates || undefined },
+    { id: 'guides', icon: BookOpen },
     { id: 'settings', icon: SettingsIcon },
   ]
 
@@ -202,10 +222,17 @@ function Shell() {
             </button>
           </div>
         </nav>
-        <main className="content">
-          {view.name === 'discover' && (
+        <main
+          className="content"
+          ref={content}
+          onScroll={(e) => {
+            if (view.name !== 'mod') places.current[view.name] = e.currentTarget.scrollTop
+          }}
+        >
+          {/* Stays alive while another page shows, so its filter, sorting and place are kept. */}
+          <div hidden={view.name !== 'discover'}>
             <Discover query={query} onOpen={(key) => setView({ name: 'mod', key, from: 'discover' })} />
-          )}
+          </div>
           {view.name === 'mymods' && (
             <MyMods
               onOpen={(key) => setView({ name: 'mod', key, from: 'mymods' })}
@@ -214,6 +241,9 @@ function Shell() {
               importText={importText}
               onImportShown={() => setImportText(null)}
             />
+          )}
+          {view.name === 'guides' && (
+            <Guides onOpen={(key) => setView({ name: 'mod', key, from: 'guides' })} onDiscover={() => nav('discover')} />
           )}
           {view.name === 'mod' && <ModPage key={view.key} modKey={view.key} onBack={() => nav(view.from)} />}
           {view.name === 'settings' && <Settings boot={boot} onAddGame={() => setView({ name: 'addgame' })} />}

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { listen } from '@tauri-apps/api/event'
-import { api, toUiError, tr, type CatalogMod, type InstallPlan, type Report, type UiError } from '../api'
+import { api, toUiError, type CatalogMod, type InstallPlan, type Report, type UiError } from '../api'
+import { extraText, usageText } from '../i18n/catalog'
 import { Dialog } from '../components/Dialog'
 import { bytes } from '../bytes'
 import { ErrorBox } from '../components/ErrorBox'
@@ -60,9 +61,10 @@ export function FlowProvider({ children }: { children: ReactNode }) {
       if (report?.extensions?.length) notes.push(t('dialogs.extensionsIn', { names: report.extensions.join(', ') }))
       if (report?.extensions_failed?.length) notes.push(t('dialogs.extensionsFailed', { names: report.extensions_failed.join(', ') }))
       if (report?.changed_files.length) notes.push(t('dialogs.changedFiles'))
+      // The core prefixes third-party keys with source_id/ (catalog::key_for).
       const howTo = report
         ? Object.entries(report.how_to_use)
-            .map(([key, h]) => ({ name: names[key] ?? key, text: tr(h, lang) }))
+            .map(([key, h]) => ({ name: names[key] ?? key, text: usageText(h, lang, !key.includes('/')) }))
             .filter((h) => h.text)
         : []
       setStep({ kind: 'success', title, notes, howTo })
@@ -366,7 +368,9 @@ export function FlowProvider({ children }: { children: ReactNode }) {
 
   const remove = useCallback(
     (key: string, name: string) => {
-      const own = installed.data?.state.mods[key]?.installer
+      const mod = installed.data?.state.mods[key]
+      const own = mod?.installer
+      const help = extraText(own?.uninstall_help, i18n.language, mod?.source === 'official')
       const go = (cascade: boolean) => {
         void (async () => {
           if (own) {
@@ -387,7 +391,7 @@ export function FlowProvider({ children }: { children: ReactNode }) {
         title: t('dialogs.removeTitle', { mod: name }),
         text: [
           ...(own
-            ? [t('dialogs.removeOwnInstaller', { mod: name }), ...(tr(own.uninstall_help, i18n.language) ? [tr(own.uninstall_help, i18n.language)] : [])]
+            ? [t('dialogs.removeOwnInstaller', { mod: name }), ...(help ? [help] : [])]
             : [t('dialogs.removeText')]),
           ...(deps.length ? [t('dialogs.dependentsRemove', { names: deps.map((d) => d.name).join(', ') })] : []),
         ],

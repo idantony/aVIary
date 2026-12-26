@@ -9,6 +9,10 @@ export const keys = {
   sources: ['sources'] as const,
   storage: ['storage'] as const,
   lists: ['lists'] as const,
+  community: ['community'] as const,
+  comments: ['comments'] as const,
+  review: ['review'] as const,
+  sites: ['sites'] as const,
 }
 
 export function useBoot() {

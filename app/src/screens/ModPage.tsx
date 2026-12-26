@@ -1,17 +1,20 @@
+import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link2, ArrowLeft, BookOpen, Download, ExternalLink, History, Play, Puzzle, ShieldAlert, ShieldCheck, Trash2 } from 'lucide-react'
-import { api, compareVersions, latestVersion, modSummary, tr } from '../api'
+import { Link2, ArrowLeft, BookOpen, Download, ExternalLink, History, MessageCircleWarning, Play, Puzzle, ShieldAlert, ShieldCheck, Trash2 } from 'lucide-react'
+import { api, compareVersions, latestVersion, modSummary, tr, type Text } from '../api'
+import { checkedRegistry, extraText, modDescription, releaseTranslation, usageText } from '../i18n/catalog'
+import { OriginalText } from '../components/OriginalText'
 import { buildName, modFit, modStatus, useCatalog, useInstalled, useRefresh } from '../hooks/data'
 import { useFlow } from '../flow/context'
-import { modLink } from '../links'
+import { issuesPage, modLink } from '../links'
 import { TrustBadges } from './Discover'
 import { Toggle } from '../components/Toggle'
 import { ModImage } from '../components/Visuals'
 import { PopularityFacts } from '../components/Popularity'
+import { Community, CommunityChip } from '../components/Community'
 import { Extras } from '../components/Extras'
 
-/** Release notes from GitHub are markdown; show them as clean text (never as HTML). */
 /** "GitHub" for github.com, otherwise the site's own name (git.gtahub.st). */
 function hostLabel(url: string): string {
   try {
@@ -22,6 +25,7 @@ function hostLabel(url: string): string {
   }
 }
 
+/** Show author-supplied Markdown as plain text, never as HTML. */
 function plain(md: string): string {
   return md
     .replace(/\r\n/g, "\n")
@@ -37,6 +41,39 @@ function date(iso: string | undefined, lang: string): string {
   if (!iso) return ''
   const d = new Date(iso)
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(lang, { year: 'numeric', month: 'short', day: 'numeric' })
+}
+
+function ReleaseNotes({ notes, version, official }: { notes: Text; version: string; official: boolean }) {
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language
+  const [original, setOriginal] = useState(false)
+  const { data } = useQuery({
+    queryKey: ['release-translation', notes, lang, official],
+    enabled: lang === 'zh-CN' && official && !!notes.en,
+    queryFn: () => releaseTranslation(notes, lang, official),
+    staleTime: Infinity,
+    retry: false,
+  })
+  const source = tr(notes, 'en')
+  const localized = plain(data?.text ?? tr(notes, lang))
+  const canSwitch = lang === 'zh-CN' && source && plain(source) !== localized
+  const showSource = canSwitch && original
+  return (
+    <section className="panel release-notes">
+      <h2>
+        <History size={18} />
+        {t('mod.changelog')}
+        <span className="muted small">{version}</span>
+        {canSwitch && (
+          <button type="button" className="btn-link small view-original" onClick={() => setOriginal(!original)}>
+            {t(original ? 'mod.showTranslation' : 'mod.showOriginal')}
+          </button>
+        )}
+      </h2>
+      {!showSource && data?.summary && <strong className="small">{t('mod.highlights')}</strong>}
+      <p className="pre">{showSource ? source : localized}</p>
+    </section>
+  )
 }
 
 export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void }) {
@@ -60,6 +97,10 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
   if (!mod) return <div className="page">{back}</div>
 
   const e = mod.entry
+  const official = checkedRegistry(mod)
+  const description = modDescription(mod, lang)
+  const usage = usageText(e.how_to_use, lang, official)
+  const issues = issuesPage(e.homepage)
   const v = latestVersion(e)
   const status = modStatus(mod, installed.data)
   const choices = e.versions.filter((x) => x.available !== false).sort((a, b) => compareVersions(b.version, a.version))
@@ -85,14 +126,16 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
         <span className="eyebrow">{e.kind === 'framework' ? t('discover.helper') : e.category[0] ? t(`categories.${e.category[0]}`, { defaultValue: e.category[0] }) : t('discover.modLabel')}</span>
         <h1>{e.name}</h1>
         <p className="lead">
-          {modSummary(mod, lang)} <span className="muted">· {t('discover.by', { author: e.author })}</span>
+          <OriginalText source={tr(e.summary, 'en')}>{modSummary(mod, lang)}</OriginalText>{' '}
+          <span className="muted">· {t('discover.by', { author: e.author })}</span>
         </p>
         <TrustBadges mod={mod} buildId={installed.data?.build_id} build={build} />
+        {mod.source_id === 'official' && <CommunityChip modId={e.id} buildId={installed.data?.build_id} build={build} />}
         {fit.fit === 'likely' && <p className="fit-note">{t('fit.likelyHelp', { via: fit.via, build })}</p>}
         {fit.fit === 'broken' && <p className="fit-note">{t('fit.brokenHelp', { build })}</p>}
         {v?.installer && !im && <p className="fit-note">{t('mod.installerNote')}</p>}
         {(v?.launch?.length ?? 0) > 0 && !im && (
-          <p className="fit-note">{t('mod.programNote', { programs: v!.launch!.map((l) => tr(l.label, lang)).join(', ') })}</p>
+          <p className="fit-note">{t('mod.programNote', { programs: v!.launch!.map((l) => extraText(l.label, lang, official)).join(', ') })}</p>
         )}
         {im && installed.data?.state.pinned?.includes(mod.key) && v && compareVersions(v.version, im.version) > 0 && (
           <p className="fit-note">
@@ -162,7 +205,7 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
                     onClick={() => flow.run(t('common.loading'), () => api.launchProgram(im.key, i))}
                   >
                     <Play size={18} />
-                    {tr(p.label, lang)}
+                    {extraText(p.label, lang, im.source === 'official')}
                   </button>
                 ))}
               {im.installer ? (
@@ -188,18 +231,22 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
 
       <div className="mod-columns">
         <div>
-          {tr(e.description, lang) && (
+          {description && (
             <section className="panel">
-              <p className="pre">{plain(tr(e.description, lang))}</p>
+              <p className="pre">
+                <OriginalText source={plain(tr(e.description, 'en'))}>{plain(description)}</OriginalText>
+              </p>
             </section>
           )}
-          {tr(e.how_to_use, lang) && (
+          {usage && (
             <section className="panel">
               <h2>
                 <BookOpen size={18} />
                 {t('mod.howToUse')}
               </h2>
-              <p>{tr(e.how_to_use, lang)}</p>
+              <p className="pre">
+                <OriginalText source={tr(e.how_to_use, 'en')}>{usage}</OriginalText>
+              </p>
             </section>
           )}
           {im && (() => {
@@ -229,15 +276,11 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
               <img src={big} alt="" />
             </div>
           )}
+          {mod.source_id === 'official' && (
+            <Community modId={e.id} version={im?.version ?? v?.version} build={build} buildId={installed.data?.build_id} installed={!!im} />
+          )}
           {shown?.changelog && tr(shown.changelog, lang) && (
-            <section className="panel">
-              <h2>
-                <History size={18} />
-                {t('mod.changelog')}
-                {shown !== v && <span className="muted small"> · {shown.version}</span>}
-              </h2>
-              <p className="pre">{plain(tr(shown.changelog, lang))}</p>
-            </section>
+            <ReleaseNotes key={shown.version} notes={shown.changelog} version={shown.version} official={official} />
           )}
         </div>
         <aside className="panel trust-panel" aria-label={t('mod.trust')}>
@@ -294,6 +337,18 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
             {t('mod.viewOnGithub', { host: hostLabel(e.homepage) })}
             <ExternalLink size={15} />
           </button>
+          {issues && (
+            <button
+              type="button"
+              className="btn-ghost"
+              style={{ width: '100%' }}
+              title={t('mod.reportHelp', { host: hostLabel(issues) })}
+              onClick={() => void api.openLink(issues)}
+            >
+              <MessageCircleWarning size={15} />
+              {t('mod.report')}
+            </button>
+          )}
           {mod.source_id === 'official' && (
             <button
               type="button"

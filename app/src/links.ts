@@ -1,5 +1,5 @@
 /** aviary:// links: what a clicked link asks the app to show. Never installs by itself. */
-export type AppLink = { kind: 'mod'; id: string } | { kind: 'list'; text: string }
+export type AppLink = { kind: 'mod'; id: string } | { kind: 'list'; text: string } | { kind: 'login'; code: string }
 
 export function parseLink(raw: string): AppLink | null {
   const m = /^aviary:\/\/([a-z]+)\/?(.*)$/i.exec(raw.trim())
@@ -14,11 +14,22 @@ export function parseLink(raw: string): AppLink | null {
     const code = decodeURIComponent(rest).replace(/^AVIARY-LIST:/i, '')
     return /^[A-Za-z0-9_-]{8,}$/.test(code) ? { kind: 'list', text: `AVIARY-LIST:${code}` } : null
   }
+  // Back from signing in; the app only accepts it when it started that sign-in itself.
+  if (kind === 'login') return /^[\w-]{20,64}$/.test(rest) ? { kind: 'login', code: rest } : null
   return null
 }
 
 /** The https page that hands a link to the app (GitHub and Reddit do not open aviary:// links). */
 export const LINK_PAGE = 'https://aviary.at/open/'
+
+/**
+ * Where a player can report a problem with a mod: the issues page of its own repository.
+ * Null when the mod's page is not a repository on a host that has one.
+ */
+export function issuesPage(homepage: string): string | null {
+  const m = /^https:\/\/(github\.com|git\.gtahub\.st)\/([^/?#]+)\/([^/?#]+?)(?:\.git)?\/?$/i.exec(homepage)
+  return m ? `https://${m[1].toLowerCase()}/${m[2]}/${m[3]}/issues` : null
+}
 
 export const modLink = (id: string) => `${LINK_PAGE}?mod=${encodeURIComponent(id)}`
 /** Takes the short code: the long one makes links that browsers and Discord cut off. */

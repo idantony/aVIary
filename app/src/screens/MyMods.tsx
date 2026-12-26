@@ -1,6 +1,7 @@
+import { extraText } from '../i18n/catalog'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { api, toUiError, tr, type InstalledMod, type UiError } from '../api'
+import { api, toUiError, type InstalledMod, type UiError } from '../api'
 import { EmptyIcon, Loading, ModArt, ModImage } from '../components/Visuals'
 import { Download, FolderOpen, History, MoreHorizontal, Play, Trash2, Wrench } from 'lucide-react'
 import { ErrorBox } from '../components/ErrorBox'
@@ -185,11 +186,11 @@ export function MyMods({
                       key={p.path}
                       type="button"
                       className="btn-secondary small"
-                      title={tr(p.label, i18n.language)}
+                      title={extraText(p.label, i18n.language, m.source === 'official')}
                       onClick={() => flow.run(t('common.loading'), () => api.launchProgram(m.key, i))}
                     >
                       <Play size={14} />
-                      {tr(p.label, i18n.language)}
+                      {extraText(p.label, i18n.language, m.source === 'official')}
                     </button>
                   ))}
                 {m.installer ? (

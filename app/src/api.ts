@@ -1,6 +1,6 @@
 // Typed wrappers around the Rust commands. Types mirror the serde shapes in aviary-core.
 import { invoke } from '@tauri-apps/api/core'
-import zhSummaries from './i18n/summaries.zh-CN.json' with { type: 'json' }
+export { modSummary, tr } from './i18n/catalog.ts'
 
 export type Text = Record<string, string>
 export type Trust = 'checked' | 'signed' | 'unverified'
@@ -274,6 +274,37 @@ export interface SourceView {
 }
 
 /** What a failed command returns. `kind` picks the message and button in the UI. */
+export type SignInSite = 'github' | 'discord' | 'fluxer'
+
+export interface CommunityState {
+  /** Whether this version of aVIary has comments and votes. */
+  on: boolean
+  me: { name: string; provider: string; admin: boolean } | null
+}
+
+export interface ModComment {
+  id: number
+  name: string
+  provider: string
+  body: string
+  build: string | null
+  version: string | null
+  at: number
+  mine?: boolean
+}
+
+export interface ModCommunity {
+  /** Per build. */
+  votes: Record<string, { yes: number; no: number }>
+  my_votes: Record<string, boolean>
+  comments: ModComment[]
+  /** All visible comments, not only this page. */
+  total: number
+  more: boolean
+}
+
+export type ReviewComment = ModComment & { mod: string; hidden: boolean; reports: number }
+
 export interface UiError {
   kind: string
   detail: string
@@ -316,6 +347,21 @@ export const api = {
   previousVersion: (key: string) => invoke<string | null>('previous_version', { key }),
   uninstall: (key: string, cascade = false) => invoke<Report>('uninstall', { key, cascade }),
   setPinned: (key: string, pinned: boolean) => invoke<void>('set_pinned', { key, pinned }),
+  communityState: () => invoke<CommunityState>('community_state'),
+  communityRead: (modId: string, before?: number) => invoke<ModCommunity>('community_read', { modId, before: before ?? null }),
+  communityWrite: (modId: string, body: string, build?: string, version?: string) =>
+    invoke<ModComment>('community_write', { modId, body, build: build ?? null, version: version ?? null }),
+  communityRemove: (id: number) => invoke<void>('community_remove', { id }),
+  communityReport: (id: number) => invoke<void>('community_report', { id }),
+  communityVote: (modId: string, build: string, version: string | undefined, works: boolean | null) =>
+    invoke<void>('community_vote', { modId, build, version: version ?? null, works }),
+  communityProviders: () => invoke<string[]>('community_providers'),
+  communityLogin: (provider: SignInSite) => invoke<void>('community_login', { provider }),
+  communityFinish: (code: string) => invoke<{ name: string }>('community_finish', { code }),
+  communityLogout: () => invoke<void>('community_logout'),
+  communityForget: () => invoke<void>('community_forget'),
+  communityReview: () => invoke<{ comments: ReviewComment[] }>('community_review'),
+  communityDecide: (id: number, show: boolean, ban: boolean) => invoke<void>('community_decide', { id, show, ban }),
   takeLinks: () => invoke<string[]>('take_links'),
   modLists: () => invoke<ListsView>('mod_lists'),
   saveList: (name: string, mods?: string[]) => invoke<ListsView>('save_list', { name, mods: mods ?? null }),
@@ -342,27 +388,6 @@ export const api = {
   storage: () => invoke<{ library_bytes: number }>('storage'),
   cleanUp: () => invoke<{ library_bytes: number }>('clean_up'),
   diagnostics: () => invoke<string>('diagnostics'),
-}
-
-function chineseText(text: Text): string | undefined {
-  return text['zh-CN'] || text['zh-Hans'] || text.zh || text['zh-cn']
-}
-
-/** Text in the current language, falling back to English. */
-export function tr(text: Text | undefined, lang: string): string {
-  if (!text) return ''
-  return (lang === 'zh-CN' ? chineseText(text) : text[lang]) || text.en || Object.values(text)[0] || ''
-}
-
-// Match only unchanged strings from the checked aVIary registry. Prefer the author's
-// own Chinese text and never alter the signed catalog, IDs, or install instructions.
-export function modSummary(mod: CatalogMod, lang: string): string {
-  const text = mod.entry.summary
-  if (lang === 'zh-CN' && mod.source_id === 'official' && mod.trust === 'checked' && !chineseText(text)) {
-    const translations: Text = zhSummaries
-    if (Object.hasOwn(translations, text.en)) return translations[text.en]
-  }
-  return tr(text, lang)
 }
 
 export function compareVersions(a: string, b: string): number {

@@ -1,8 +1,9 @@
+import { extraText } from '../i18n/catalog'
 import { useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import { listen } from '@tauri-apps/api/event'
 import { HardDriveDownload, Square, Trash2 } from 'lucide-react'
-import { api, tr, type ExtraSpec, type InstalledMod } from '../api'
+import { api, type ExtraSpec, type InstalledMod } from '../api'
 import { Dialog } from './Dialog'
 import { useRefresh } from '../hooks/data'
 import { bytes } from '../bytes'
@@ -73,8 +74,8 @@ export function Extras({ mod, specs }: { mod: InstalledMod; specs: ExtraSpec[] }
         const busy = !!mine && !mine.done && !mine.error
         return (
           <div key={spec.id} className="extra">
-            <h3>{tr(spec.label, lang)}</h3>
-            {tr(spec.about ?? {}, lang) && <p className="pre">{tr(spec.about ?? {}, lang)}</p>}
+            <h3>{extraText(spec.label, lang, mod.source === 'official')}</h3>
+            {extraText(spec.about, lang, mod.source === 'official') && <p className="pre">{extraText(spec.about, lang, mod.source === 'official')}</p>}
             <p className="muted small">
               {t('extras.size', { size: bytes(spec.disk_mb * 1024 * 1024, lang) })}{' '}
               {rec ? t('extras.ready', { date: new Date(rec.installed_at).toLocaleDateString(lang) }) : t('extras.notYet')}
@@ -124,7 +125,7 @@ export function Extras({ mod, specs }: { mod: InstalledMod; specs: ExtraSpec[] }
       })}
       <Dialog
         open={!!ask}
-        title={ask ? t('extras.confirmTitle', { name: tr(ask.spec.label, lang) }) : ''}
+        title={ask ? t('extras.confirmTitle', { name: extraText(ask.spec.label, lang, mod.source === 'official') }) : ''}
         onClose={() => setAsk(null)}
         actions={
           <>
