@@ -57,6 +57,7 @@
   "Each gun, the gas and brake pedals, starting a car or motorbike and more get their own trigger feel on a DualSense or DualSense Edge, with an in-game menu: 5 colour themes, size and position.": "为不同枪械、油门、刹车、启动车辆等操作提供各异的 DualSense 或 DualSense Edge 扳机反馈。游戏内菜单支持 5 种配色以及大小和位置设置。",
   "Each player needs their own copy of the game with VISE. It is a mirror of gitlab.com/vicetwice/vicetwice.": "每名玩家都需要自己的游戏副本并安装 VISE。这是 gitlab.com/vicetwice/vicetwice 的镜像。",
   "Eat too much and sleep and they gain a stage; train and eat less and they lose one. Body, face and clothes follow, with a body editor, belly physics and garment fit settings. Stages are kept per save slot. Made and tested under VODKA. Don't use Kerosene's own Wardrobe > Body Shape for Jason and Lucia at the same time.": "吃得过多并睡觉会让体型增加一级，训练并减少进食会降低一级。身体、面部和服装随之变化，提供体型编辑器、腹部物理效果及衣物贴合设置。各存档槽位独立保存等级。在 VODKA 下制作并测试。请勿同时使用 Kerosene 自带的 Wardrobe > Body Shape 来调整杰森和露西娅。",
+  "English by default; F4 → Language for French. Zombie voices are not included; you can add your own WAV files (see its README).": "默认使用英语。按 F4，进入 Language 可切换为法语。模组不含丧尸语音，可自行添加 WAV 文件，方法见 README。",
   "English despite the name. Playtest version.": "虽然名称如此，界面使用英语。此为试玩测试版。",
   "Every shot explodes where it lands. It uses your real bullets and gives none for free. An early test version: copy your save first, and turn off other cheats for ammo or explosive bullets.": "每次射击都会在命中处产生爆炸。消耗实际弹药，不会免费补充。此为早期测试版，请先复制存档，并关闭其他弹药或爆炸子弹作弊功能。",
   "Experimental (alpha). A VISE plugin with its own in-game panel.": "实验性 alpha 版本，是带有独立游戏内面板的 VISE 插件。",

@@ -6810,5 +6810,134 @@
   "19b0e78858d16b80853e94a973573f1778712d5003e192d9999ade2df4aab92b": {
     "summary": true,
     "text": "2026 年 12 月 26 日首次发布 VN Stocks 0.1.0，基于 Pump & Dump 分支制作独立手机股票应用。使用独立应用 ID vnstocks、图标、存档键 vnstocks.ledger.v1、快照标识 VNS2、VNST、目录 %LOCALAPPDATA%\\VNStocks 及 VNStocks.asi，避免与 Pump & Dump 冲突。离线市场提供器 src/providers/vn30.rs 包含截至 2026 年 12 月 25 日验证的 25 只 HOSE VN30 成分股，原文在股票列表处截断。"
+  },
+  "4e9691aecbd09b344bbc3934c03ab97481c836ed100dcb11f75ce7a892a3e435": {
+    "text": "Driving Overhaul 0.3.0 新增五种图片式 HUD，与原有绘制式样式并存，所有读数均可在游戏内调整位置，变速箱和辅助驾驶沿用 0.2.x。M5 dial 使用 dial_m5.png，显示单个 BMW M5 速度表。BMW M5 cluster 使用 dial_cluster.png，包含车速、转速、燃油指针及分段栏时钟。M5 twin 使用 dial_m5.png 和 dial_tacho.png，新增带燃油百分比及时间的转速表，并成为默认样式。AMG dial 使用 dial_amg.png，包含 330 km/h 速度表、0–8 转速表、挡位与油量条。另有使用 dial_amg2.png 的 AMG cluster。",
+    "summary": true
+  },
+  "d3210031d33f05d9e508b13e65ee946d68b6ad868ca6c5237fc9f59e2208bd0a": {
+    "text": "冰箱里的食物现在会用完。\n\n修复安全屋食物可无限重复拿取的问题，拿走后会从冰箱或厨房橱柜中移除。手柄 Back，即 B 或 Circle，不再关闭整部手机，而是返回上一页。Homestead 的冰箱现在显示你拥有的食物，只有家中没有食物时才显示免费饮料。\n\n新增比商店贵 80% 和 200% 两档价格。在带橱柜的安全屋中，薯片和能量棒放在橱柜，饮料放在冰箱。\n\n更新时关闭游戏，解压并再次运行 Install.cmd，订单和设置保留。已在 LMB 0.8.1 与 VISE 1.0.0 上游玩测试。"
+  },
+  "28576fa85178eef983494b82c5386eda25ffdf01a782b7d19c6b56fbc118e7d6": {
+    "text": "修复 VISE 下射击和高速驾驶造成的严重掉帧。旧版每次击中新人物、车辆或墙壁，或处理高速载具时，都可能因请求全体人物列表耗时 50–110 毫秒，每秒多次触发。现在改为直接向游戏查询命中目标。作者在同一场景射击 12 人的测试中，平均帧率从 42 恢复到 76 FPS，与未装模组相同。原版 ViceHook 未有此问题，行为不变，伤口、断肢和设置与 1.4.2 相同。感谢 Feng-hua-A 的详细报告，仅在一台 RX 9070 XT 电脑测试。",
+    "summary": true
+  },
+  "1d6f2e95fe9614d066e02d5270a90df9098e3413352ff463a438baafacd1cb3b": {
+    "text": "重写 Module 2 的实现逻辑。"
+  },
+  "9d5f6878a85f8c503f7c87434ec5afc3f6b20c7e77cfdf680d54e51b71ed1207": {
+    "text": "修复短暂猛拉就立即断线的问题，现在需持续超过张力限制收线约 1.5 秒才会断，松开即可缓解，用鱼竿引导鱼不计入。鱼饵在水中时新增张力条，绿色正常、黄色注意、红色需松手，支持摇杆、长按收线、键盘和鼠标。修正 Salt Fish、Candy Fish 的名称，安装器可识别 Vodka Continued、Tequila 和带 bin 文件夹的运行器。若此前将 LINE_SNAP 设为 off，新文件会重新设置此项，但原文中的目标值已截断。",
+    "summary": true
+  },
+  "9e6d4657abee4e9e26f9139ce1549d30a7679692f2124324945e3fdbec795cb1": {
+    "text": "新增武器图片，菜单右侧可显示 117 种中的 113 种原生图片，Pistol、Shotgun、Assault Rifle 和 Binoculars (default) 没有图片。资源由游戏自行加载，Flamingo 不附带图片。全部 113 张已在游戏 1.0.2.1 与 VISE 1.0.1 中实测，每张显示耗时少于 0.2 秒，未测试 VISE 0.9.10。除此之外与 1.2.0 相同。需 VISE 0.9.10+，仅限故事模式，不要与联机模组同用，尝试前请复制存档。",
+    "summary": true
+  },
+  "78cdd11497a280bd605779d74592b19421fbf0d9f01d9173b78ad820d0358b73": {
+    "text": "大幅扩展 Discord 状态，新增当前活动、所乘载具、收听电台、杰森或露西娅、通缉星级、显示内容设置及法语。活动可区分探索、驾驶、骑摩托、骑自行车、飞行、航行和游泳，并放在地点前。载具品牌与型号读取游戏原生文本，模组仍不附带游戏文本。车内收听的电台会替代街道名称显示，例如 ♪ AfroBank FM。",
+    "summary": true
+  },
+  "88c6ec78c030e40bc39141d665cd7f2da286b5cca18ced1d073679d8c6744f47": {
+    "text": "修复游戏长时间停留在主菜单，或加载超过 2.5 分钟时，模组无法启用的问题。"
+  },
+  "1f4a7653458434fdc7a6a5e8b720f58dae7d80a811c50dea57071bd4ca541a48": {
+    "text": "v1.3.1 新增理发店与美容店的 (Owned) 标记。earned 模式中已经解锁的造型，会在店内名称后显示 (Owned)，家中镜子的名称则保持简洁，不添加此标记。"
+  },
+  "c4c87ed4e425980bb8e7123205f1d1e6878cacf3757ff92ea7718c4aeda05a36": {
+    "text": "v1.3.0 新增杰森支持。购买杰森的 65 种理发店发型或 39 种胡须造型后，会永久解锁到家中镜子中，免费使用，并按动态原生子菜单分类。\n\nearned 模式沿用 300% 解锁价和 50% 再次应用价，也可在 home-makeup.ini 的 [Hair] 中选择 all 或 off。染发和 Creative Styles 仍为理发店专属。\n\n统一露西娅发型、杰森发型及胡须的子菜单和解锁处理，成本及解锁槽位上限扩至 512。"
+  },
+  "22e27adb9911e2c83a8cb1f31a7ee155e2a167e0a864d854ce8910d6c347c3ee": {
+    "text": "Homestead 0.5.0 新增三处住宅、可玩的街机、枪柜和 17 种动物。Peacock Bay Houseboat 售价 $350,000，含两间卧室、两个淋浴间、上下甲板冰箱及露天上层甲板电视，并附码头停车场两个车位。Ocean Beach Condo 售价 $65,000，为顶层带家具的两卧公寓，楼后附一个车位。该公寓和 10th Ave Apartment 中，H 也可移除固定厨房、浴缸、马桶和洗手池等设施。另有 Waning Sands Trailer，后续细节未显示完整。",
+    "summary": true
+  },
+  "449a21b7c140658b5e707350710554eaaba06817ad5e4d5b654a61d308718127": {
+    "text": "Honor Editor 1.1.1 新增隐藏原生弹窗的指引，Easy Setup 可识别更多运行器。做坏事后右侧仍可能出现小表情，但不会改变已选档案，Honor Editor 会维持该档案。可在游戏 Settings › UI › HUD Notifications › Criminal Profile › Off 关闭。安装器支持 VISE 1.0.1 识别的 60 多种运行器，新增 CoinTosser、LMB、Hustler、Yotikz、ViBox、Dagorhir、Off-Record、GhostX、Sludgemu、JBox 等，也能识别在 Coroq 中添加的 VISE for Kelvaroq hook。",
+    "summary": true
+  },
+  "cd317ea5eb3c85e1b658d7084450739116069ebccc62de57dcfb4e1ae6323f95": {
+    "summary": true,
+    "text": "适用于 GTA VI 1.0.2.1。车身高度、终传比和轮胎宽度改用厘米、传动比和毫米显示。前后车高可分别调节，滑条中点为 0 厘米。新增抓地力分配、低速抓地力损失、悬架行程、重心、车轮质量、ABS 分配、换挡延迟和惯性选项。完整菜单只在可调校的车辆加载后显示，其他时候仅显示提示。重新划分常规、轮胎抓地力和传动系统等分组，移除车轮分区和挡位图。安装、操作和构建方法见 README。"
+  },
+  "fb7feedba6c5158643943c616c8ba7a8c77226fbf95fa289a8dcf316eeaaa836": {
+    "summary": true,
+    "text": "Leonida-Map-Tracker 1.44 是 Dimouch-Mod 基于 LeonidaInteractiveMap 1.0.0（MIT）制作的非官方法语版。修复 PengVIn 搭配 VISE 时，游戏标记不显示模组图标的问题（#28）。仅适用于游戏版本 1794606036（Xbox Series 1.0.2.1）。VODKA 推荐搭配 VISE 0.9.10，也支持 ViceHook 0.10.0 或 0.3.3。作者仅在一台设备上测试，使用风险自负。"
+  },
+  "fe6e434b833a439146076c5f5696a6ff133c1b7f5a807e57edfaca60fc8ba5f9": {
+    "summary": true,
+    "text": "四张地图的竞技场内都加入了带碰撞体积和地图标记的 3D 神秘宝箱。走到箱子旁按 E（手柄方向键右）花费 $1,500 抽取武器。F4 菜单只显示距离和刷新时间。武器模型会在箱子上方轮换，抽中后须在 12 秒内再按 E 领取，否则会消失。联机时所有玩家看到相同的宝箱、抽取过程和武器，每次仅一人可操作。"
+  },
+  "8370def1672d254557ed998c18f252a4705fd32591f0695e7c746b7cc777579a": {
+    "summary": true,
+    "text": "Install-Local-Radio.cmd 现会一次性下载并解压官方目录版 yt-dlp_win.zip，减少单文件程序反复解压到 %TEMP% 的开销。作者称启动速度约为原来的 3 倍。已有用户重新选择 [1] Install / Update 即可迁移。local_radio.asi 改为批量解析播放列表链接，并通过原生 C++ WinHTTP 下载，减少逐曲启动进程的次数。"
+  },
+  "655e5145bc3c401a1ae9de4a40d6b5be45e7e0b0b6dbacf84db496573cd2484b": {
+    "text": "修复移除角色模组后，部分存档中露西娅头部或身体消失的问题。在非过场动画期间步行时，如果连续 6 秒检测到相同的头部缺失状态，模组会恢复她原来的头部、眼睛、牙齿、眉毛、睫毛和皮肤，身体缺失时也会补回。原有服装、头发和仍存在的身体部位都会保留。如果没有衣物，会补上一套基础服装。模组会检查修复结果，并提示你另存到新的存档槽。不会修改完整外观，最多尝试两次。"
+  },
+  "879a3f09dceb32e9c8c6d3b26fcc2e68415a220a64ffbf9ee89b372c285b7374": {
+    "summary": true,
+    "text": "Mission Control 重制并更名为 Nexus Toolkit，目前为测试版。可跳过或重玩任务、检查点和过场动画。附近的门可分别设置自动解锁和靠近时开门。新增载具选择、换座、移除追踪器、水上驾驶和交通控制等功能。步行时可二段跳、三段跳、空中冲刺、水上行走和返回指定位置。还可随时免费使用理发、美甲、纹身、服装和改装商店，并提高战利品携带量。"
+  },
+  "a9de34f0f6c3d21427a88b3eeea79435dcc70544320e7c1a07c67ca9c79f5a78": {
+    "text": "遮挡条现在会随镜头移动并向下延伸至脚部。只为镜头可见的身体部位绘制遮罩，避免遮挡条横跨墙壁、门和实体物件。Modesty.ini 新增 Lower 选项调节向下延伸的距离，Debug 选项可显示遮罩及骨骼轮廓。"
+  },
+  "041d88e0491e7f8f80213e2793726f41a935671b3347ed61eb8c469b3ad95fee": {
+    "summary": true,
+    "text": "启用 No Honor 时，即使右侧出现负面行为表情提示，杰森和露西娅仍会保持 Professional 状态。要隐藏提示，请在游戏中选择 Settings → UI → HUD Notifications → Criminal Profile → Off。Easy Setup 现可识别 VISE 1.0.1 支持的 60 多个运行器，包括 CoinTosser、LMB、Hustler 等，还能检测 Coroq 中手动添加的 VISE for Kelvaroq。设置完成后会显示关闭提示的方法。"
+  },
+  "d43fb00c6b0fc7c1c1b8df9ac7fe75d11e371faa82341bd44889063fbf571162": {
+    "summary": true,
+    "text": "启用 No Relationship 时，即使右侧出现关系受损提示，杰森和露西娅仍会保持 Hot Together 状态。要隐藏提示，请在游戏中选择 Settings → UI → HUD Notifications → Relationship → Off。Easy Setup 现可识别 VISE 1.0.1 支持的 60 多个运行器，包括 CoinTosser、LMB、Hustler 等，还能检测 Coroq 中手动添加的 VISE for Kelvaroq。设置完成后会显示关闭提示的方法。"
+  },
+  "c15ebbc129f4f16c84230697aae69c8cfdcc0cad9b28525b08105375a7f10524": {
+    "text": "公寓等场景的第三方收音机选择自电台后，可正常播放本地音乐和网络广播。外部播放和下车不熄火续播支持曲名与轮盘操作提示，歌词仍只在玩家自己的电台上显示。\n\n自电台统一使用游戏原生混音并跟随游戏电台音量。移除独立播放器及「音频输出」选项，旧配置中的 AudioMode 会被忽略。RadioManager 桌面试听不受影响。\n\n电台字幕与警用字幕可分别调整至 75%–200%，每次调整 5%，按键盘或手柄 X 恢复 100%。两类字幕从屏幕中线分别向下、向上扩展，过长的文字会自动换行或缩小。设置菜单会拦截按键，避免左右键等操作同时影响游戏。"
+  },
+  "8df1722162d27552bfecdeac4e7400b74628919baf8600861b2e8c62eb252239": {
+    "summary": true,
+    "text": "修复 2.1.1 中英语模式的卡片说明仍为俄语的问题。已翻译 3,552 条独立文本，涵盖描述、获取地点、出现条件、警告和子任务。卡片、弹出提醒、提示文字和收藏品类别名称现可显示英语，缺译时回退到俄语。英语模式也支持按英文描述搜索。"
+  },
+  "5588de162ccac565e63f65198105b607b98b49e35421fdaccf534a115071a408": {
+    "text": "Real Apps VI 1.8.0 清理 36 个方形应用图标的外缘，使其贴合方形选中框，消除圆角遮罩边缘瑕疵。新增两个 Cash App 图标 real_apps_vi_cashapp_premium.dgtex 和 _small.dgtex，将紫色银行图标改为 Cash App。更新全部 8 张应用壁纸，适配更紧凑的灵动岛顶部状态栏，与 Real iPhone 1.3.0 配套。相关素材贡献来自 JustBlan1984。脚本头注释、VERSION 和 vise.mod.json 同步为 1.8.0。安装说明已截断。",
+    "summary": true
+  },
+  "c37d585699013f4b57705a462b55ba279b904d357c478f8f86bade0d6f936b67": {
+    "text": "Real Florida Overhaul 3.2.0 同步更新 Real iPhone 1.3.0、Real Apps VI 1.8.0、Real Brands VI 1.14.0、Real Miami Signs 2.3.1 和 Real South Florida 1.11.3。JustBlan1984 改进 iPhone 18 Pro 屏幕、边框、方形选中框及灵动岛布局。更新 prop_am_smartphone_01a.zft，新增圆角全玻璃 le_screen_b_smartphone_01a.zdr，消除屏幕与边框间隙。新增 46 份经原版验证的原生 .zmt 布局，使用 32 位 JOAAT 查找哈希，包括更小的顶部状态栏 phone_home_main_onf7cxa.zmt 和白色圆角方形选中框。后者文件名在 phone_app_tile_ysmc4 处截断。",
+    "summary": true
+  },
+  "d1399199d7bbfadf8886612e1599bb95a0cfd2372eb655dae0482a9399ee77bc": {
+    "text": "Real iPhone 1.3.0 重做 iPhone 18 Pro 全玻璃屏幕、方形选中框和灵动岛界面，贡献来自 JustBlan1984。更新 prop_am_smartphone_01a.zft，新增 le_screen_b_smartphone_01a.zdr，实现圆角、无边框间隙及铺满屏幕的缩放。新增 46 份经原版验证的 .zmt 布局，包括更紧凑的 phone_home_main_onf7cxa.zmt 状态栏、带右上通知徽章的 phone_app_tile_ysmc48r.zmt 白色圆角选中框，以及将标题移到灵动岛下方的 44 个应用屏幕。全部 14 张壁纸适配新顶部栏，后续边缘清理说明已截断。",
+    "summary": true
+  },
+  "a66ff7e8a5819d70942e120c7ed4e857e827be800536b56d2a9cebc123a49c2f": {
+    "text": "Relationship Editor 1.0.1 增加隐藏游戏关系弹窗的说明，并让 Easy Setup 识别 VISE 1.0.1 支持的 60 多种运行器。新增 CoinTosser、LMB、Hustler、Yotikz、ViBox、Dagorhir、Off-Record、GhostX、Sludgemu、JBox 等，也能找到 Coroq 中手动添加的 VISE for Kelvaroq 钩子。游戏仍可能提示关系受损，但编辑器锁定的关系值不会改变。要隐藏提示，进入 Settings › UI › HUD Notifications › Relationship › Off。安装完成后会用彩色文字说明操作，后续平台说明已截断。",
+    "summary": true
+  },
+  "0d034e252709ef5172653497b5944af5516ad7c9260c62c58b4c6d668cc53929": {
+    "text": "RubbleRollback 0.9.3 新增液压货厢音效。升降货厢时液压泵发声，音调随方向、速度和载荷改变，停止时播放短促泄压声。在行程两端持续按住控制不会让泵继续发声。货厢操作和油缸行为不变，感谢 nfcintra 在 issue #1 中提出建议。下载文件为 RubbleRollback-0.9.3.zip，适用于 Windows x64、GTA VI 1.0.2.1，基于 VISE 0.9.10 构建。安装或更新前关闭游戏，需复制包内 plugins/RubbleRollback.asi，后续目标位置说明已截断。",
+    "summary": true
+  },
+  "6fac57854d2ce68c0b23440031eef504569d5dfd7a480976a8deb835d3d75ae2": {
+    "text": "ShutterSix 0.11.2 是基于 0.11.1 的轻量兼容补丁，标题列出 Tequila 0.7.1 原生 PC 渲染器兼容及可选更新检查。可见说明提到 Windows 安装器内含配套应用，并保留 12 种手持动作姿势。上游另外提供官方影片、ShutterSIX MCP 演示，以及英语、法语交互展示指南。原文在介绍 0.11.1 内容时截断，没有更多可确认的具体修复细节。",
+    "summary": true
+  },
+  "9d0ffd066b52fa8ed447c236961edcf941269d7e36fa3fa32eac8cd626e05959": {
+    "text": "修复飞行时站立或在空中行走却没有动画、也无提示的问题。此前飞行动画连续被游戏丢弃后会放弃加载，现在会持续重试直到播放。移除 VODKA 0.9.0 和 Tequila 进入游戏黑屏的一项已报告原因，但作者未能在这两个环境亲自测试，仍需反馈。安装器新增 Tequila、RIRIN 识别，选择压缩包内的文件夹时会提示先解压。游戏完全无法读取动画或旧 ViceHook.dll 阻碍运行时，现在有明确提示。后续修复章节已截断。",
+    "summary": true
+  },
+  "0632665c2cdabef4eaa650227f347462c5c3469acb0d7c4aab8cd9b4a0025dfe": {
+    "text": "新增 Natural RC Drive，包含真实极速、高速随车速减弱的转向，以及滑行和倒车转向。站在载具上随车移动时，碰撞会以布娃娃状态将角色甩出。ZeroDay Contract Target 增加红色横幅与蓝色、红色 AOE 范围环，另加入自定义音效并简化 README。"
+  },
+  "d1c5b03dc06a230523346201920b7ea273dcc90a1ceabe7febeb6b527a0d9090": {
+    "text": "提供 VI Ammo Capacity 1.0.0 至 1.0.1 的完整对比日志链接，未直接列出功能变化。安装时先确认已安装 VISE，再将 vi-ammo-capacity.asi 和 vi-ammo-capacity.ini 解压到运行器的 plugins/ 文件夹。在 .ini 中自定义弹药上限，随后启动游戏。"
+  },
+  "54953303fc8914e55d8b003925929f0f628797a3cb059675328c8aea98dbafc7": {
+    "text": "现在约每 100 处普通住宅中有 80 处上锁。门前显示 Break open 时，按住 Shift 和 W 破门进入。商店等场所保持开放。若想让全部住宅开放，在 mods\\addon-packs\\settings.ini 中设置 locked_homes = 0。另外，建筑准备完成的提示现在可以正常显示，其他模组也能锁定或解锁建筑。"
+  },
+  "86789bb1c68218bc2ccdbe05b46104f78075b7b0a488433f800d3603975b190a": {
+    "text": "ViceX 2.1.1 修复玩家报告的问题。Windows 用户下载 ViceX-2.1.1.zip，校验值见 SHA256SUMS.txt，Source code 文件仅含源码。已有安装需关闭游戏后运行 update.bat。首次安装先完整解压，关闭游戏，运行 install.bat 并选择运行器，原选项保留，进入游戏按 F4。修复 Riot mode、Zombies、Fight you 让人物开战后可能崩溃，以及 Cruise around 无法结束。可见停止操作包含 Stop autopilot、W、A、S、D、Space、F，后续手柄说明已截断。",
+    "summary": true
+  },
+  "7cd77e6f8c48458829dd44ac3a80dd6d92a09b38d63be67ae32757cb9b97599a": {
+    "text": "VIStancer 1.3.2 适用于 GTA VI 1.0.2.1 和 VISE，由 Bepsi 独立制作，与原 VStancer 团队无关联。改善 VI Persistence 60 Cars 及其他持久化模组重新同步改装时的调校保存。每 0.50 秒监视每个车轮的全部字段，包括 tyre_radius、rim_radius、vis_width、track_offset、hub_offset、camber_rad、susp_height、hydraulic_raise，避免外倾角、外抛和轮宽被清除。新增离车后持续 8 秒的停放车辆监视，每 0.50 秒检查，并在持久化模组重置调校时恢复。后续说明已截断。",
+    "summary": true
   }
 }
