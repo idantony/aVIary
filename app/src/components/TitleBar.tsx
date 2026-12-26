@@ -2,12 +2,14 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { Copy, Minus, Square, X } from 'lucide-react'
+import { useBoot } from '../hooks/data'
 import { BrandMark } from './Visuals'
 import { UpdatePill } from '../update/UpdateNotice'
 
 /** Our own window frame: brand, a drag area, optional centre content (search) and window buttons. */
 export function TitleBar({ children }: { children?: ReactNode }) {
   const { t } = useTranslation()
+  const version = useBoot().data?.version
   const win = getCurrentWindow()
   const [maximized, setMaximized] = useState(false)
 
@@ -24,6 +26,7 @@ export function TitleBar({ children }: { children?: ReactNode }) {
       <div className="titlebar-brand">
         <BrandMark size={22} />
         <span className="titlebar-name">aVIary</span>
+        {version && <span className="titlebar-version">v{version}</span>}
       </div>
       <div className="titlebar-drag" data-tauri-drag-region />
       {children && <div className="titlebar-search">{children}</div>}

@@ -6518,5 +6518,297 @@
   "b003f79796f2521118d3c3964ed5534e8686cf323a6e19c7e051786eadfb07e2": {
     "text": "提供离线单人重力枪，支持车辆、人物和物体，选指虎后按住右键吸取携带。",
     "summary": true
+  },
+  "b8c1a425518faeb3f70f25719f2c44906afe4f8786d6c019f1b9588368998a68": {
+    "summary": true,
+    "text": "伙伴现在可以代你抢劫商店，全部设置集中到暂停菜单页面。店内长按 D-pad right 打开伙伴菜单，再按 R2，Xbox 按 RT，伙伴会打碎展示柜装包，没有展示柜则清空收银台，包满后交给你。再次按键或下达其他命令可停止。抢劫时按住 L2/LT 看向伙伴，再按 R2/RT 可催促加速，但每五次会漏拿一次。持枪时 R2 仍负责射击，需要其他按钮。"
+  },
+  "ce5b40208fba1900094e4cc3a0e9657ac83f47f0d074c5f12f85448c22c8bc55": {
+    "summary": true,
+    "text": "新增指定伙伴坐副驾。在模组菜单开启 Send partner to the passenger seat，长按 D-pad right 后按 L2，Xbox 按 LT。步行时伙伴会去你上次使用车辆的副驾等待，正在驾驶时会让座，You Drive 可让其重新驾驶，已坐副驾则下车。玩家自己在车内、任务或过场中不提供此选项。关闭游戏后替换 plugins 中的 better_crims.asi，保留设置，需 GTA VI 1.0.2.1 和 VISE 0.9.9。"
+  },
+  "c0dde6bebd8fc348d014183a123812131346f3cb2211814e7032f9263ecb960e": {
+    "summary": true,
+    "text": "新增 R3 第一人称，需先开启默认关闭的 First person with R3。步行时点击 R3 切换第一或第三人称，长按仍为回望。瞄准时依次切换第三人称、机瞄或瞄准镜、低持枪第一人称，再返回。停止瞄准后保留第一人称，直到再次点击 R3。第一人称前方紧贴墙壁时无法开枪。已知安全屋附近可能出现枪械位置错误。关闭游戏后替换 better_crims.asi，设置保留。"
+  },
+  "c268133e74407c1c2d8b803878190434eaa2b40bf38fdff5a086eb6dd8f814e4": {
+    "summary": true,
+    "text": "首次公开发布。可为两位主角的每个长枪槽位指定常用武器，玩家取枪时伙伴也会取枪，后备厢轮盘可一键装备两把。换上警方不认识的衣服时伙伴会跟随换装，玩家戴全面罩时伙伴会补上帽子和眼镜。支持将装满的储物包交给伙伴，以及一起将包放入后备厢。关闭游戏后把 better_crims.asi 放入运行器 plugins 文件夹，需 GTA VI 1.0.2.1 与 VISE 0.9.9。"
+  },
+  "e0e619c5c7dbe48f968365112c2a0a5601fe6ee208b4654ea380daa67c914aae": {
+    "summary": true,
+    "text": "新增船上生活。Rhode、Torlan、Sea Enchantress、Dibnah、Yakuruna 和 Shasa 可睡眠恢复精力，也能躺在床上用手机，Rhode 与 Torlan 支持两位主角共用床。20 艘船提供原生 Loadout 取枪和 Storage 存包提示，其中七款可装十个包，其余四个。包会随收船、载入存档和重启游戏保留，载有包的船会显示原生地图徽标。"
+  },
+  "7257f8eda5275dc1bd6e8fac5f3e19a5f98f49883aee9a9af3f27998c3a650d1": {
+    "summary": true,
+    "text": "新增应用内更新。每次游戏会话检查一次新版，下次打开 Diamond Casino 时提供 Update now、Later 或 Skip this version，未经同意不会安装。可在 plugins/DiamondCasino.ini 设置 updates=0 关闭检查。安装或更新时先关闭游戏，将 DiamondCasino.asi 放入 VISE 的 plugins 文件夹并替换旧文件，再载入故事模式，通过手机打开 Diamond Casino。"
+  },
+  "724bc3fbbfae3b547132e887d50c3a5cac8ff2b6e10487ad2bab042a6868b831": {
+    "summary": true,
+    "text": "首次发布手机 Diamond Casino 应用，大厅显示银行余额。提供六副牌的二十一点，支持要牌、停牌和加倍，庄家所有 17 点停牌，黑杰克按 3 比 2 赔付。三滚轴老虎机最高返还下注额 100 倍，Crash 提供实时倍数、兑现与最近四局。使用故事模式银行账户下注，范围为 $100–$100,000。收起手机会自动结算，载入存档会放弃当前局。支持键鼠和手柄。"
+  },
+  "a73db677ca08c5d297eabdc1345b8eef82f6ecd0912b2a0b984f49b6e39209a2": {
+    "summary": true,
+    "text": "适用于 GTA VI 1.0.2.1，仅限故事模式。许多功能虽通过自动化测试，尚未实机确认，请先备份存档。将 DiVIne.asi 放到 vodka.exe 旁的 mods，按 F3 或 D-pad left + R1 打开。新增改装店实时配件预览，Enter 确认；枪械工坊可调整配件、迷彩和颜色并保存配装。可切换其他人物或动物，再恢复杰森或露西娅，但替换期间不要从暂停菜单保存。"
+  },
+  "04f8a87e79c824550fd38a002c32353e9bf4a1847bdfc868d375144f5eedd9bb": {
+    "summary": true,
+    "text": "修复部分启动时因加载稍晚而误报无法绘制龙的问题，也支持游玩中按 Insert 加载。确实来不及时会明确提示关闭并重启游戏。日志新增显卡、驱动、程序和 ViceHook 版本信息，便于排错。目前不要与 Snowfall 等直接绘制画面的模组同时使用，早期版本组合测试曾导致显卡停止响应并关闭游戏。"
+  },
+  "bb29ac677d224cce3a889b42ebcdf6c87155cb75719d0d03ed32a892a70e191f": {
+    "summary": true,
+    "text": "修复飞行时镜头突然贴近龙身并停留，以及变身前角色在空中短暂停顿的问题。暂时不要与 Snowfall 等直接绘制画面的模组同时使用，早期组合测试曾导致显卡停止响应并关闭游戏。更新时关闭游戏，将 DragonMode.asi 和 DragonMode 文件夹覆盖旧版，设置会保留。新安装也需将两者一起放入模组目录。"
+  },
+  "d36ea22cd94a752c31e4756b73b40de91f97e277d24bc20715a797e66adb9e47": {
+    "summary": true,
+    "text": "修复初版两处问题，1.0.0 用户建议更新。飞行中不再短暂出现位置或大小错误的第二条龙，白天龙身光照和地面阴影不再闪烁。仍有飞行时镜头偶尔贴近龙身并停留的问题，尚待后续处理。关闭游戏后用新版 DragonMode.asi 和 DragonMode 文件夹覆盖旧文件，已有设置保留。"
+  },
+  "e7e5f469e4e7f242b9cc075b4c0f732a7c7def4c39c64123ac36c34868fcd3ac": {
+    "summary": true,
+    "text": "首次发布，可变身为龙，步行、起飞、飞行、喷火、掀空街道，也可随时恢复人物。关闭游戏后将 DragonMode.asi 与 DragonMode 文件夹放到 mods 中，与 ViceHook.dll 并列。启动后到室外按 End，或同时按 LB 和 D-pad down 变身。Delete 或 LB 加 D-pad right 打开菜单，这两组按键都能在 Buttons 中修改。完整操作与已知问题见 INSTALL.md 和 README。"
+  },
+  "58365a9c4b936ac8d2a668148d51ec3d390c0580c383fbfd6b928f899d7776a1": {
+    "summary": true,
+    "text": "优化附近有人时的规律性帧时间尖峰。旧版每秒五次一次性扫描所有附近人物，现在改为每帧分批处理，减少 CPU 受限时的顿挫。持刀及附近有高速载具时也降低开销，暂时无法准备的资源不再无间隔反复请求。伤口、断肢和设置与 1.4.1 相同。使用 ViceHook 安装时，先关闭游戏，将 EnhancedGore.asi 放到 ViceHook.dll 所在的 mods 文件夹。"
+  },
+  "3771e1bf02441082a2d66712f6aaa581d2da48740350d9aebf57cbf3ef8442d7": {
+    "summary": true,
+    "text": "根据首次实机测试修复多项问题。缩短被截断的右侧说明，Help 拆成更多小节；修复键盘 Q 无效，以及 E 离开页面时误改数值或时间。移除无效的 Maximum Health，Maximum Stamina 上限设为游戏允许的 100。无法再携带手枪时改为提示 Two handguns at most。上述修复的最终版本仍未经实机测试，完整验证范围见 README。"
+  },
+  "64cd5b563b5dc0b4352910b57a992d8e3849637f1d124699011489136787e2e1": {
+    "summary": true,
+    "text": "钱包上限限制为游戏允许的 $20,000，避免旧版超额后商店拒收现金。Player 中的 Set Wallet to $20,000 替代原加钱选项，也可修复超额钱包，但超出部分会直接移除，不会存入银行。此改动尚未经实机测试，请先复制存档。需 VISE 0.9.10+ 和游戏 1.0.2.1，仅限故事模式，不要与联机模组同用。"
+  },
+  "ba285de732e342c5383dc425f634c091639999997d5081db4217a63580b276e1": {
+    "summary": true,
+    "text": "新增保存并随处生成自有载具、让路人和警方不注意玩家的 Sneaky，以及 1.5 倍和 2 倍游戏速度。新增故事模式锁定，若游戏报告支持多人或无法明确判断，模组会停用至下次启动，该判断不联网。新增功能尚未经实机测试，请先复制存档。需 VISE 0.9.10+ 与游戏 1.0.2.1，仅限故事模式，不要与联机模组同用。"
+  },
+  "e4950df0d9f56f2c1d05c9471b1e625800e3dfe18059f4f54b94fe754a28af35": {
+    "summary": true,
+    "text": "菜单打开时游戏时间几乎停止，关闭后恢复，速度和天气设置也在此时应用。Escape 或 Start 直接关闭模组菜单，避免原生暂停菜单覆盖。清除通缉现在同时清除犯罪记录、目击者、身份识别和当前车辆热度，适用于 F3、菜单与 Never Wanted。可通过 Mangrove 安装，或将 flamingo.luau 放入运行器 scripts，需 VISE 0.9.10+。这些变化尚未经实机测试。"
+  },
+  "47d9e731fa7fdcde61c48b17a57c18ba7c6b6a575c496e90d230260d1550bcd5": {
+    "summary": true,
+    "text": "适用于通过 VODKA 与 VISE 运行的 GTA VI 1.0.2.1，可将相机照片设为手机主屏幕和锁屏，并显示游戏时间、天气和提醒。2.0.0 前名为 Phone Wallpaper，2.0.1 起文件也采用 FramedVI 名称。仅测试过一组模组组合，手柄使用 XInput 模拟，尚未测试实体设备。其他模组、运行环境版本及输入设备可能不兼容，异常时应移除。"
+  },
+  "87b98942e1879b309c3aad9ea4ddd43e321ca177a4daa0d6b87cc8a7a5977938": {
+    "summary": true,
+    "text": "适用于通过 VODKA 与 VISE 运行的 GTA VI 1.0.2.1，可将相机照片设为手机主屏幕和锁屏，并显示游戏时间、天气和提醒。2.0.0 前名为 Phone Wallpaper，本版起文件也更名为 FramedVI。仅测试过一组模组组合，手柄使用 XInput 模拟，尚未测试实体设备。其他模组、VODKA/VISE 版本和输入设备可能不兼容，异常时应移除。"
+  },
+  "384a36ee9c1a8bc5ae7e9d3c6f6607fa6a954716b28a2b2b60a17d0eedd5fd96": {
+    "summary": true,
+    "text": "新增可热重载的 AlternateKey，默认 1，将加油提示绑定到备用交互按钮，避免靠近车门或摩托车时误上车。新增可选长按加油，设置 HoldToRefuel = 1，HoldDurationMs = 550，长按交互键后开始倒油，松开立即停止。重整世界交互提示初始化和长按检测，进一步区分上车输入与加油动作。"
+  },
+  "fd0e0034b5c995f9a72b98e38cd0ff3bed55a5399bc4c7af09f761030fa826a4": {
+    "text": "v0.1 首次公开发布。可从油桶按实际升数实时向载具油箱加油，自动识别油箱盖，过滤电动车，并在加油过程中保护输入，避免其他操作干扰。"
+  },
+  "9b465059cdedbabaa6f99dada9bac9a52dbc3e032495e5fb38efa5a3651b5dbc": {
+    "summary": true,
+    "text": "新增最近地点、自动驾驶、撤销和路线命名。地图新标签可查找 20 类已发现地点，点击导航或用加号设为首站。设好路线后点击 Auto drive 并关闭地图，车辆会沿路线行驶，不进入电影镜头，转向、持续刹车、拉手刹或下车可接管。显示全程距离与时间，支持撤销最近 20 次路线修改，并可通过保存项旁的笔形按钮命名。"
+  },
+  "b9726bc489e886f222b6f58e98fe7a0dcb4241862c05c66740ca57a13b68523e": {
+    "summary": true,
+    "text": "实验性 Quest 3 VR 模组，使用 Virtual Desktop，仅支持游戏 1.0.2.1。包含模组 0.9.187、host 0.5.48、HUD 0.2.4 和启动器 0.2.2。VODKA 或 vodka-continued 可解压完整包，连接头显后运行 GTA6-VR.exe，选择 3D 并按 Play。先删除 VODKA mods 中旧 vivr 文件；程序未签名，Windows 首次可能提示。larp 或不使用启动器时也提供手动安装。"
+  },
+  "6e89557623a7efc084f1ddbefcba767d5eeeccf96c03aa3f0c19ecb2440a3f3c": {
+    "text": "v1.3.2 修复全部样式模式下的杂志发型。设置 hair_styles = all 后，家中镜子现在会正确解锁 Magazine Hairstyles，与 salon_styles = all 解锁 Magazine Makeup 的行为一致。"
+  },
+  "5f77fb45d4e1a61a3f7ac8c2e4a378ba59ad356e91b6db69f44839ee525e9142": {
+    "summary": true,
+    "text": "PengVIn 下关闭 VISE 页面后，会将画面流和直接触控交还原生手机，不再收起手机。静态页面可持续显示，动画页面跟随查看端帧率，停止绘制时保留最后画面。浏览器控制新增四个方向键，与 Select、Back 并列。可经 PengVIn 社区列表安装 0.5.3，手动使用 Linux 包；发行包包含对应 Android 应用、浏览器中继和 Vodka 包。"
+  },
+  "252428a2f104aef5fcfb475b9d8f9e69398f1d4fab40ba5462fea7d68973bb5e": {
+    "text": "更新 Android 配套应用和中继，新增手机音效、待机预览、横屏查看，以及确保控制作用于当前显示页面的检查。VISE 菜单适配器仅适用于 PengVIn。"
+  },
+  "10b811f8181bff073203d91f92fe3b231d0a7acfc4291a461e0ae0d83b8eb361": {
+    "text": "修复某些 VISE 环境对游戏函数使用不同名称时，模组拒绝启动的问题。"
+  },
+  "cbb6e8ec5a440b22d51a78684ac2d6a43b92dccb28f91fa606a8e8ce3dd4fc5c": {
+    "text": "修复杰森与露西娅同住一间房时，只有当前操作角色睡醒恢复精力的问题，两人现在都会恢复。修复选择当前小时内的起床时间却睡近一整天，以及时钟回拨后整夜睡眠可能不计入的问题。更新前关闭游戏，替换 Motels.dll，保留存有设置的 Motels.ini。已在 Vodka 0.9.0 和 larp-more-better 0.8.1 测试。"
+  },
+  "5fae0b8fcdca9f6e13654c71977bd8c0737eaffe89162d7b03634b1ff2d65780": {
+    "summary": true,
+    "text": "F4 菜单 Close 上方新增 SUPPORT ME · BUY ME A COFFEE 支持作者按钮，点击会在浏览器打开捐助页面，模组仍免费且没有付费锁定。除此之外与 1.7.0 相同，1.7.1 和 1.7.0 使用相同网络版本，可一起合作游玩。按钮仅在游戏外测试。更新时关闭游戏，将压缩包 mods 内容合并到 vodka.exe 旁的 mods 并替换文件。"
+  },
+  "8797751d4e2dcf337fc90ea657d16ee9211187dbe174754e0a424dbd8d9abc7b": {
+    "summary": true,
+    "text": "小幅更新，在 F3 菜单和 Setup 中新增 Support me: buy me a coffee 按钮，打开浏览器中的支持作者页面，模组仍免费。LeonidaVoices-Setup.exe 适用于任意显卡，安装或更新后会在游玩时保持打开。手动安装提供两种包，NVIDIA 包用于 RTX 20 系列或更新显卡，另一包用于 AMD、Intel 或较老的 NVIDIA。"
+  },
+  "1cd6e89f5666b9704d0f8fca5ed3e11206cf12db1b4d1f3fa943b797acad7055": {
+    "summary": true,
+    "text": "修复高分屏 HUD 模糊，叠层独立采用逐显示器 DPI 感知，在 1440p、1600p 和 4K 屏幕按原生像素显示，避免 Windows 位图放大。开启 VISE 的 enable_overlay = true 后，进度和音量条直接绘入游戏帧，Game Bar、ShadowPlay 与 OBS Game Capture 可正常录制，并自动串联其他 VISE 插件。"
+  },
+  "2a1f330accc4f00b8a436466377b9049ce521be40dbb4fc1a6916a6cc6999903": {
+    "text": "新增 ImmersiveLights 1.0.0，发动机运行且车辆停稳时保持刹车灯亮起，模拟等红灯时踩刹车。Ctrl+Shift+L 切换，设置位于 plugins\\ImmersiveLights\\ImmersiveLights.ini 和 VISE Menu。RealisticDamage 1.0.1 调低默认变形，玩家车辆由 2.25 倍改为 2 倍，其他车辆由 3.5 倍改为 3 倍，保留已保存设置。其他模组不变。关闭游戏，将安装包解压到含 vise_core.dll 的 VISE 文件夹，再启动游戏，详情见 README。"
+  },
+  "88f6c27d7e63bd47af5b5c7ee2a51af79eb2b69c06045e5f0d7bb3804bfeb4b9": {
+    "summary": true,
+    "text": "新增 RealisticDamage 1.0.0，玩家车辆默认变形约 2.25 倍，周围车辆 3.5 倍，可分别调整为 0.5–20 倍，各车型保留自身刚度。保险杠、车门和引擎盖可脱落，车轮可弯折或断裂。发动机低于游戏 70% 损伤警告阈值后会持续衰退，默认约七分钟，最终挣扎 15 秒后熄火，不起火且修好前不能重启。默认不影响任务车，Ctrl+Shift+D 切换。"
+  },
+  "7a40901c272c60ed19e07cd5192fb0aa0174003899b35e613ffa8f9386fdd8a4": {
+    "text": "AutoIndicators 1.0.1 和 RadioVolume 1.0.1 修复 VISE 热重载将设置写入隐藏 plugins\\.vise-hot，导致编辑正常 INI 不生效的问题。配置现在固定放在 plugins\\AutoIndicators\\AutoIndicators.ini 和 plugins\\RadioVolume\\RadioVolume.ini，首次启动会迁移 1.0.0 保存的设置。安装时关闭游戏，将安装包解压到含 vise_core.dll 的 VISE 文件夹，再启动游戏，详见 README。"
+  },
+  "3e096942018e7e9e106bbf55a02830f156282c84545eef880cb6cd9f58f7d5b6": {
+    "summary": true,
+    "text": "首次提供两款日常便利模组，适用于 larp 系运行器上的 GTA VI 1.0.2.1，需 VISE 0.8.0+，已测试 larp-more-better 0.7.0-hotfix2 与 VISE 0.9.0。可选择整合包或分别下载 AutoIndicators、RadioVolume。关闭游戏，将安装包解压到含 vise_core.dll 的 VISE 文件夹。AutoIndicators 按原生导航数据，在转弯、出口或岔路前数秒自动打灯，通过后关闭。"
+  },
+  "23e6e233aedadaf067264b2a129052639d7e00a0cfda36a85917aeee5533a07c": {
+    "text": "可混搭整套服装、上装、外套、下装、鞋和袜子。提供五个角色配置档案，支持导入、导出和分享码。修复 Mandy 与 Vicki 的问题，并新增一键 Full Restore。"
+  },
+  "169c195408b32a0e6ca9e3be83695fdfff7b27b96037e744d5d225dbd3d942df": {
+    "summary": true,
+    "text": "在 Player → Outfit Studio 高亮造型即可先试穿，同一界面浏览服装、发型、颜色、美甲和纹身，确认后穿上，Back 取消，狭小空间会检查镜头与墙体。新的 Unlock All 授权由 Mango 自行维护美容服务状态，避免游戏把所有选项标记为已应用，但无法修复存档中已有的错误标记。修改前保留备份。"
+  },
+  "b27e64a3ee0c6be2ec1a9461a8496d0ec6ee961557d1ac856dfdbaeb24ccf9a5": {
+    "summary": true,
+    "text": "改为向游戏查询每种战利品实际占用空间，不再使用固定列表，因此预计可正确填满容量扩展模组的背包，但作者尚未在游戏中组合测试。Molly、Acid、Shrooms 等此前未实测的物品，也改按真实体积计算。新增合并拖车内的包，例如通过 Hitch Your Stash 存放的包，可见说明提到需站在拖车 12 米范围内。"
+  },
+  "c16ea8230d417f630672fccedaacd9448cb882b57a0d8dfdaee492aebfe915fc": {
+    "summary": true,
+    "text": "改进性能、自定义、稳定性与跨平台支持，新增 Windows/Linux 自动发行构建并共享运行逻辑。优化英语成就名称与描述、主题渲染性能，以及 Hub 导航、滚动和鼠标交互。导航音效可独立设置，键盘和手柄快捷键为可选，更新游戏内社区贡献名单。修复方向包括更可靠地保留成就进度，以及阻止 Backspace 输入穿透回游戏。"
+  },
+  "9a4e5764ffa7187837e8f52699e26e7b952294014ab1b9538f02a9286a761798": {
+    "text": "Mission Control 现已更名为 Nexus Toolkit。新增房门、载具、跳跃、随处使用商店、最高 20 倍物品袋容量、水位和繁忙街道相关功能。"
+  },
+  "756f94a75e3c3358bea0cf9cce01a4120d1ca8c45d02c4bb6709ecfb4beea6aa": {
+    "summary": true,
+    "text": "Modmee Director 0.1.0 为实验性预发布版，可编辑 GTA VI 故事模式影片。F11 录制场景，F12 保留最近 30 秒，F1 打开编辑器。随后可重新进入场景，从任意角度观察，设置镜头、剪辑、改变时间或天气，并导出带声音的 MP4。项目页提供首部成片演示，下载项名为 ModmeeDirector-0.1.0.zip；可见原文在下载链接处截断。"
+  },
+  "ae21936b5e18e1dd5b9526fcbc7ebccfcd0f7c6b25824eb9b3b13b05b675753b": {
+    "summary": true,
+    "text": "修复 Patchbay 仍在运行、玩家却无法移动或打开手机和地图的输入问题。此前持续调用 VISE 搜索手柄，在未连接 Xbox 手柄时可能吞掉键盘或 PlayStation 手柄输入。现在直接通过 Windows 读取手柄，不干预游戏输入，也不再持续扫描全部按键，避免抢走其他模组的按键。另为 Kite 加入人物标记，Patchbay 各种声音可分别调节音量。game_input_fallback = on 的后续说明已截断。"
+  },
+  "fb4a35ae8066d37a2bfc4b5f8ea25231646fca1ebf92388edb72d58037d6bc0d": {
+    "text": "首次发布。玩家腰射、瞄准、单发和全自动射击均获得完全精准效果，包括 M350，开始移动时也不再额外增加打偏概率。原生准星变为单点，仍显示命中和击杀标记。F11 切换精准瞄准，Ctrl+F11 切换点状准星，Alt+F11 切换状态徽章，选择会保存。需要 GTA VI 1.0.2.1 和 VISE 0.5.0 或更新版本。"
+  },
+  "09780e3d261f34f0485e865fa016d38f98b355639c0ef9f52345c1265bd9b130": {
+    "summary": true,
+    "text": "针对 0.6.0 的小幅修复，并检查了 VISE 1.0.1 兼容性。修复角色躺床拿着手机时二维手机自动弹出，现在只在主动打开手机后显示。VISE 1.0.1 可能误报手机已关闭，Phone2D 会先向游戏再次确认，避免车内界面消失。关闭手机后约 1.5 秒不响应手机键是游戏自身行为。已在 LarpMoreBetter 0.8.1、VISE 1.0.1 的步行和停放汽车中测试，其他测试说明已截断。"
+  },
+  "e1d62b7c3cbf68fd3250aacd44a12a4fffe0891eac9c3298bd4e4831318a8015": {
+    "summary": true,
+    "text": "同步 Real Florida Overhaul 3.1.0 发布，将脚本版本头、vise.mod.json 和 Install.bat 更新为 1.7.2。安装前关闭 GTA VI、VODKA 和 Tequila，解压后运行 Install.bat，选择 Install 或 Update。Customize parts 可切换组件，已有其他汽车包时可跳过车名，后续更新会记住选择。基于 VISE 1.0.0+，使用 4,096 个文本标签槽位、数字 0x.zdd 覆盖和 2 GiB 并行 .dgtex 加载。"
+  },
+  "35bdbf681e0d65ef28098b636d9a3a5ae5c7f6df7338b7d54121e38db843ef66": {
+    "summary": true,
+    "text": "更新 Real Miami Signs 2.3.0、Real Brands VI 1.13.0、Real South Florida 1.11.2、Real iPhone 1.2.2 和 Real Apps VI 1.7.2。远景 LOD、SLOD2 可见范围由约 80 m 提升至 350 m 以上，重建并验证 48 个街区包，其中 22 个 SLOD1、26 个 SLOD2，远景库共 289 个 .zdd 包。新增 28 张 far-signs 烘焙纹理，改善远处品牌清晰度，包括将远处紫色 buckme 修正为 Cash App 绿色标志。"
+  },
+  "3526bad2620ebd3a68d006ece3759cf295748398cfd8510dcf7a774ec73491e5": {
+    "summary": true,
+    "text": "同步 3.1.0 发布，将 vise.mod.json 和 Install.bat 的版本更新为 1.2.2。先关闭 GTA VI、VODKA 和 Tequila，再解压并运行 Install.bat，选择 Install 或 Update。Customize parts 可分别开关组件，使用其他汽车包时可跳过车名，选择会供后续更新沿用。此版本基于 VISE 1.0.0+，支持 4,096 个文本标签槽位、数字 0x.zdd 覆盖和 2 GiB 并行 .dgtex 加载。"
+  },
+  "6f755a3752d21da558481bd87ebee2607cfe4d4dadfc9c69fb857bbb7f518644": {
+    "summary": true,
+    "text": "基于 VISE 1.0.0 重做 iPhone 18 Pro 原生主屏幕。app_tile 覆盖将圆形应用选择环改为半径 32 的 UIRectangle 圆角方框，移除圆形阴影，并把通知徽章移至图标右上角。homescreen_main 覆盖将状态栏收至灵动岛旁，收紧应用网格边距和纵向间距，接近真实 iPhone 布局。另新增通过结构校验的 vise.mod.json，以支持 VISE Manager 单文件夹管理；后续说明已截断。"
+  },
+  "236c36ac92c23119f5cac57a44d85106e12cc7e294c3e2b04b0ee96026638083": {
+    "text": "维护更新，刷新安装器元数据和校验值，与 Real Florida Overhaul 2.9.7 保持同步。安装前关闭 GTA VI、VODKA 和 Tequila，解压压缩包后双击 Install.bat，再点击 Install 或 Update，完成后启动游戏。需要 VISE 0.9.5 或更新版本；推荐 VISE 0.9.11+，以使用并行纹理池加载和扩展的文本标签容量。"
+  },
+  "1f9b0d7f869631e303e395ad9098270cf79661fe1be2be4d3c9b717bf259e1ae": {
+    "summary": true,
+    "text": "这是旧版 Redline 1.0.6，上游建议改用包含全部更新的 Redline 1.0.7，以下说明仅供参考。1.0.6 的完整安装包为 449 MB，适合首次安装、缺少声音或不确定现有安装状态时使用，已包含此前 Redline 更新。另提供 10.4 MB 的现有安装更新包，但后续说明已截断。需要另行安装 GTA VI 1.0.2.1 离线故事模式环境及 VISE 0.9.x。"
+  },
+  "3db7da7ec3fe33f5c0c7c541aff75d56d5feaaf050075a156e7cc99f26ee754f": {
+    "summary": true,
+    "text": "回放现在会显示当时使用的载具，新增 22 种外形，包括轿车、皮卡、巴士、越野摩托、船和直升机。回放人物朝向实际行进方向，并有轻微动作。路线宽度可调整为一半至两倍，通过 Native Settings 0.2.2+ 的游戏设置或 ReglagesMods.ini 修改。旧录制仍保留，但缺少具体车型信息，只显示为汽车、摩托、船或飞机。更新操作的后续原文已截断。"
+  },
+  "c5f863fac5dc7416893373f4e21edcd031a6b2179c2edc8f796186a2c1d28fa4": {
+    "text": "仅提供 RewindVI 1.0.0 的完整提交日志链接，没有列出具体更新内容。"
+  },
+  "b95f8093c00a6eeb374117ccfe012b064c200b758e1fd70917bcdeb81d7ee8f9": {
+    "summary": true,
+    "text": "Shrike 2.3.0 为预发布版，是 HelpMe 的独立分支。核心 911 响应、场景、调度导演及 VISE 1.0.0 集成已测试；海岸警卫队、坦克和新增 John Wick mode 位于 Beta 页，仍属可能变化的实验选项。最低版本提高到 VISE 1.0.0，使用内置 VISE::_LAW_*、VISE::_WEAPON_INFO_* 和 VISE::_DOOR_* 重写通缉、武器威胁及房门处理，不再支持 VISE 0.9.x。"
+  },
+  "4021795e9fdea5f94016d61fe2faa431f4a44b5b416be8818de0e4d5edf43dcb": {
+    "summary": true,
+    "text": "Shrike 2.1.0 围绕独立场景事件重建调度，以响应导演替代固定热度阈值，并在新 BETA 页加入海岸警卫队船只。修复嫌疑人追捕和通缉后的警察响应，新增读取安装包清单的 About 页面。每次 911 呼叫或固定地图导航点干扰都有自己的场景，不同地区可并行运行，各有主导单位、升级单位池、威胁及警戒列表、导演和面板页面。"
+  },
+  "c0f9f80bf8fdeece8d659df4a4ed9810b33c6f6f18fc069ebd91740f9bb98783": {
+    "summary": true,
+    "text": "Shrike 2.0.0 改为 VISE 单文件夹安装包，将单脚本拆分为模块，新增导航点调度、手机 Shrike 面板、自动应急支援和警察 AI 修复。手机 Status 页显示单位、热度、威胁及调度卡；Settings 页通过 vise.storage 保存开关，并提供 Reset to defaults。Left/Right 切页，Up/Down 移动或翻页，Enter/A 切换或调度，R/B 关闭。"
+  },
+  "4fb6d3d71c89f5a720947290941c38d89f566f047430c4be3b0f194a0a37f5f2": {
+    "summary": true,
+    "text": "ShutterSix 0.11.1 主要更新安装器和文字，标题注明将配套应用纳入安装器并修复安装器问题。模组本体与 0.11.0 相同，仍包含 12 种手持动作、测试阶段的持械功能和 10 种面部印记。上游提供官方影片、MCP 演示，以及英语和法语交互展示指南；可见原文在具体修复章节标题处截断，因此没有更多可确认的修复细节。"
+  },
+  "7e999355d2923515828faa959f59d477f7044597424dd7726f92a17bedd9cbf5": {
+    "summary": true,
+    "text": "修复加载稍晚却误报当前环境无法绘雪，以及按 Insert 重载全部模组后失效的问题，现在游戏中重载也能生效。真正加载过晚时，会明确提示 Snowfall was loaded too late. Close the game and start it again.，要求关闭游戏后重启。日志增加显卡、驱动、程序及 ViceHook 版本信息。暂时不要与 Dragon Mode 或其他直接向画面绘制内容的模组同时使用。"
+  },
+  "e90e4458a9a3495e9ec460ba090845cd1b03e4cff1aef5f8dbd2bbb5a8f8c83d": {
+    "summary": true,
+    "text": "首次发布街道、屋顶和植物积雪及飘雪，开启后逐渐积雪，关闭后融化。先关闭游戏，下载 Snowfall-Windows-v1.0.0.zip，将 Snowfall.asi 放入 ViceHook.dll 旁的 mods 文件夹。进入世界数秒后开始降雪，Page Down 打开菜单，手柄先按住 LB 再立即按 D-pad left，两种按键均可修改。暂勿与 Dragon Mode 或其他直接绘制画面的模组共用，早期共用测试曾导致显卡停止响应和游戏退出。"
+  },
+  "1ca44d47d98b8020d9ad374ac00af5f00e69899a8b2ded0d12892083c5d0034b": {
+    "summary": true,
+    "text": "扩展冲刺、跳跃和攀越限制解除范围，受限区域可使用原生武器及装备轮盘，并切换降落伞、护甲和头巾显示，但仍须拥有对应物品。FreeAlways 已合并，仅保留一个 ASI。故事任务中默认暂停，Missions = 1 可保持启用。通知改为更大粗体并显示 3.5 秒，NotificationSize 调整大小。Ctrl+F9 切换模组，Ctrl+Shift+F9 记录位置，需要 VISE 0.8.0。"
+  },
+  "6fec109f558daf1bcaebcc4bab61f183bf81924a153a190653c0a4dfa90567e6": {
+    "text": "首次在 aVIary 提供 alpha 版本，包含五档强度、停放车辆处理，以及按住 W 时的速度恢复功能。"
+  },
+  "d28c1856ac2f849729150ff5eb6ea4f6c613cc3ce958557c592ab06ea1b9e25b": {
+    "summary": true,
+    "text": "VexMenu 0.15.0 已在 Vodka 0.5.5、GTA VI 1.0.2.1 离线故事模式测试。相比 0.12.0-alpha，新增实验性锁闭室内开放功能，在 Mundo 页操作，需距带铰链房门不超过 4 m，双扇门分别处理，室内必须已加载，避免任务中使用。场景编辑器可放置物件、调整镜头，并隐藏界面拍摄；角色功能可尝试体型和使用衣柜，后续恢复功能说明已截断。"
+  },
+  "51da1d9d9637725ee1cd9d07d5633371b764c59381264989c5b613eb20a28269": {
+    "text": "面向模组作者的更新。其他模组现在可查询玩家所在室内场景及其中的人物，并提供添加自有建筑的指南。现有建筑内容不变。"
+  },
+  "a5917179940adff9725c89df9b0991a8f74bfe7976780e7d985fc47166518239": {
+    "text": "修复人物悬浮问题。此前许多商店及偶尔出现问题的住宅中，有人会站在离地约一米的位置，现在不再发生。"
+  },
+  "f7901f3c20d2e070aaa05d83a493840c18de00426d3c3f82a7708bc12faf8e39": {
+    "text": "新增三处建筑。其中一处是一排四间各有独立房门的小店，分别为建筑商、干洗店、保险办公室和锁匠。另新增 Hook Haven，提供渔具、鱼饵及包船业务，以及经营船只的 East Supply。"
+  },
+  "8e73e016e77041998c916b240e8e79eb6e6ce50107f7ad681851f3fec8137a79": {
+    "text": "仅提供 Car Sleep 从 0.1.0 到 0.1.1 的完整对比日志链接，没有列出具体更新内容。"
+  },
+  "6303b589915704b4c4a693d2e2b0cda08d1f10ec28bccf5158dfe253982d8ecc": {
+    "summary": true,
+    "text": "修复法语游戏在房产应用或地图光标指向码头、需要显示码头名称时崩溃的问题，其他非英语语言也可能受影响。另修复慢速或繁忙电脑上，游戏早于模组准备完成便读取存档，从而丢失码头及停放船只的风险。相关码头数据现在会在模组本身加载期间加入，避免过早读档。后续测试说明在可见原文中截断。"
+  },
+  "431b3e40880edbc76ef57088b7d6ac8544d4f7c0fd9467e963cf72ee881ac035": {
+    "summary": true,
+    "text": "地图现在按原生车库方式展示码头。光标移到码头时可查看售价，或已存船只及空泊位数量，满位时明确显示已满。修复 Rub 'n' Tug Marine 商店在尚未探索对应地图区域时就出现在地图和筛选中的问题，现在需揭开当地地图后才显示。已在两份故事存档副本上测试，进度分别为 5% 和 46%；后续联合测试说明已截断。"
+  },
+  "a45a7e309588da01e88740e672922ce0257f5391a69d98c9abe73d475804cbe0": {
+    "summary": true,
+    "text": "Boat Hoes 可在列表及详情页显示每艘自有船只的真实照片，包括自己的喷漆，需要一并安装 ViceGaragePics 0.3.2 或更新版本。未安装照片插件时仍正常使用原有船只图标。Boat Hoes 同时加入新图标和加载画面。原文后续开始介绍游戏崩溃后再处理模组的修复，但具体条件和结果已截断，此处不作补写。"
+  },
+  "b6e63f75503658d9a5f828e2bf9a8a769a52ec981b43e283add98d59ecb74819": {
+    "summary": true,
+    "text": "修复 LMB 默认 LARP_TLS_ELIDE=1 优化下启动失败、Boats 页缺失的问题。LMB 会改写目标函数中的线程本地数据检查，模组现在只匹配这些检查之前的代码，并同样处理另两个受影响函数。地图中 Rub 'n' Tug Marine 商店的修改限定为游戏实际返回的数据，避免误改后续字节。已在故事存档副本上测试，原文后续 LMB 0.8.1 说明截断。"
+  },
+  "1ec0a816ee7ab694ddfaef51d68a862e50c2f0a6d0dd9597d34fe10d0de00062": {
+    "summary": true,
+    "text": "改善各尺寸载具照片。移除把喷漆冲淡的眩光，让深红车顶等颜色如实显示；原本大到放不进摄影位的车辆也能拍摄，摩托等小车会占据更合理的画幅。升级后会在正常游玩中将全部照片重新拍摄一次。手机 ViceGarage 应用的 Pictures 页新增照片尺寸设置，范围 50%–120%；关于 100% 的后续解释已截断。"
+  },
+  "139046c1fab70d0422813341c2f774ef292f4ba978e4e79043e2e5748d69f02a": {
+    "summary": true,
+    "text": "ViceGarage 应用由覆盖全屏改为直接绘制在手持手机上，像原生应用一样使用，新增独立加载图和图标。Take all pictures again 移到 Pictures 页，开始前会要求确认。Tab、Q 或手柄 LB、RB 切换页签。同套件新增 ViceGarageBoats，提供四处码头、船只商店和送船功能。原文在游戏内测试说明处截断，没有更多可确认的测试范围。"
+  },
+  "1cb46f8f10f672791cb5345c766154edeab64780c0a8c29d6151e6ed35749d89": {
+    "summary": true,
+    "text": "Take all pictures again 从暂停菜单移到手机 ViceGarage 应用的独立 Pictures 页。原暂停页在启用帧生成时不可见，手机应用则可正常显示；配合 ViceGarage 0.4.0，各组件有独立页签。另修复约每 30 秒出现一次、持续约 45 ms 的帧卡顿。原文开始解释保存车辆外观时的触发过程，但后续内容已截断。"
+  },
+  "907315c84fa6944d1dcd1ef57f77c37aa4a723c28a6e96573ef37581d0003e18": {
+    "text": "在游戏送车应用中显示自有汽车照片，仅适用于故事模式。适配 ViceGarage 0.3.1，可处理游戏同时准备超过 8 辆已存汽车的情况，旧版误把 8 辆当作上限，可能停止拍照。需要 VISE 0.8.0 或更新版本，且仅支持游戏 1.0.2.1。更新前关闭游戏，将 ViceGaragePics.asi 复制到 VISE 的 plugins 文件夹并覆盖旧版，不修改存档。"
+  },
+  "fc7969e13bfdb78b3ba0c11e218c4917d6665024b5cd71ee4f51cda0dd70131a": {
+    "summary": true,
+    "text": "VISE 1.0.1 推荐使用 Windows 版 VISE Manager，约 6.2 MB 的原生 Rust、Tauri v2 程序，无需 Python、.NET 或 _internal 目录。支持识别 60 多种运行器、一键安装 Coroq、Kelvaroq、校验自动更新、Mod Hub，以及 vise.ini 和预设管理。Windows 运行器包兼容 Wine、Proton、PengVIn，包含安装脚本、核心及兼容 ViceHook 0.34.0 的桥接，提供 315 个导出。"
+  },
+  "9ae9b3a95ad2b87420fe4413637039bb89bfc3948a466fcfc89c2fc59dd39846": {
+    "summary": true,
+    "text": "仅限 18 岁以上，包含虚构成年人的露骨性内容，未成年人或当地不允许此类内容者不要下载。这是基于 fxceless 的 VISF 0.1.25-wip 制作的非官方分支，原作者不提供支持，可与 VISE、Custom Radio 共用。1.1.0 将结识人物加入原生 Contacts，新增手机消息、Fappages 页面和 10 个动画包；支持同时两位同伴及实验性三人场景，默认关闭，并修复 1.0.0 问题。包内动画共 25 个，后续清单已截断。"
+  },
+  "63bf78aa593c156806214389c924734fd5f59b7f19f69db1ffd5a06727712e20": {
+    "text": "为全部 25 只 VN30 股票加入 24 个交易日的已验证 HOSE 日线 OHLC 蜡烛图，时间范围为 2026 年 11 月 23 日至 12 月 25 日。Market 页加入 24 日微型趋势图，价格使用红绿配色，并显示当日百分比和金额变化徽章。仍完全离线运行。下载 VNStocks.asi，放到 vodka.exe 旁的 plugins 文件夹。"
+  },
+  "4bdf63ac05f0066a8ee6fadc2b01e2f2468f087d62b05746e26792a28f8ef58c": {
+    "text": "修复游戏内 B、Circle、R 返回或退出无效的问题，并增加 Esc 作为键盘返回或退出的别名。下载 VNStocks.asi，放到 vodka.exe 旁的 plugins 文件夹。"
+  },
+  "19b0e78858d16b80853e94a973573f1778712d5003e192d9999ade2df4aab92b": {
+    "summary": true,
+    "text": "2026 年 12 月 26 日首次发布 VN Stocks 0.1.0，基于 Pump & Dump 分支制作独立手机股票应用。使用独立应用 ID vnstocks、图标、存档键 vnstocks.ledger.v1、快照标识 VNS2、VNST、目录 %LOCALAPPDATA%\\VNStocks 及 VNStocks.asi，避免与 Pump & Dump 冲突。离线市场提供器 src/providers/vn30.rs 包含截至 2026 年 12 月 25 日验证的 25 只 HOSE VN30 成分股，原文在股票列表处截断。"
   }
 }

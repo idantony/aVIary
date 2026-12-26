@@ -109,3 +109,16 @@ test('release notes match the exact UTF-8 source, including line endings', async
     assert.doesNotMatch(translation.text, /\uFFFD/)
   }
 })
+
+test('Protagonist Swap Mod keeps its controls, config option and compatibility warning in Chinese', () => {
+  const find = (name, prefix) => Object.keys(load(name + '.zh-CN')).find((key) => key.startsWith(prefix))
+  const description = { en: find('descriptions', 'Lucia and Jason are set separately') }
+  const how = { en: find('usage', 'Load your save and press F5 (controller: RB + D-pad right)') }
+  const mod = { entry: { description }, source_id: 'official', trust: 'checked' }
+  assert.match(modDescription(mod, 'zh-CN'), /请勿与 Vicky Love、Mandy Love/)
+  const translated = usageText(how, 'zh-CN', true)
+  for (const token of ['读取存档', 'F5', 'RB', '方向键右', 'wardrobe_profiles = on', 'protagonist-swap.ini']) {
+    assert.ok(translated.includes(token), token)
+  }
+  assert.equal(usageText(how, 'en', true), how.en)
+})
