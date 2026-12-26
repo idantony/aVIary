@@ -183,9 +183,13 @@ impl Session {
             self.config.active = Some(p);
         }
         if self.config.language.is_none()
-            && let Some(l) = imp.language.filter(|l| l == "nl" || l == "en")
+            && let Some(l) = imp.language.as_deref().and_then(|lang| match lang {
+                "en" | "nl" => Some(lang),
+                "zh" | "zh-CN" | "zh-Hans" => Some("zh-CN"),
+                _ => None,
+            })
         {
-            self.config.language = Some(l);
+            self.config.language = Some(l.to_owned());
         }
         self.config.americas_import = Some(crate::config::ImportChoice::Imported);
         self.refine_builds();

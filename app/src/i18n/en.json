@@ -31,7 +31,10 @@
     "copied": "Copied",
     "on": "On",
     "off": "Off",
-    "save": "Save"
+    "save": "Save",
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore"
   },
   "wizard": {
     "welcomeTitle": "Welcome",
@@ -80,7 +83,10 @@
     "showUnavailable_other": "Show {{count}} mods that can't run on {{build}}",
     "hideUnavailable": "Hide mods that can't run on {{build}}",
     "refresh": "Refresh",
-    "refreshHelp": "Get the newest list of mods"
+    "refreshHelp": "Get the newest list of mods",
+    "sortLabel": "Sort by",
+    "categoriesLabel": "Categories",
+    "modLabel": "Mod"
   },
   "categories": {
     "all": "All",
@@ -91,7 +97,10 @@
     "coop": "Co-op",
     "menus": "Trainers",
     "tools": "Tools",
-    "characters": "Characters"
+    "characters": "Characters",
+    "trainers": "Trainers",
+    "multiplayer": "Multiplayer",
+    "weapons": "Weapons"
   },
   "mod": {
     "howToUse": "How do you use it?",

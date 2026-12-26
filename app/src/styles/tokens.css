@@ -45,6 +45,11 @@
   color-scheme: dark;
 }
 
+:root:lang(zh-CN) {
+  --font-sans: 'Inter Variable', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', var(--font-sans);
+}
+
 :root[data-theme='light'] {
   --bg: #f3f5f9;
   --bg-raised: #eef1f6;

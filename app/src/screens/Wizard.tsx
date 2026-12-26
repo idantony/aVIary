@@ -5,6 +5,7 @@ import { listen } from '@tauri-apps/api/event'
 import { open } from '@tauri-apps/plugin-dialog'
 import { api, toUiError, type AlImport, type Boot, type Detected, type UiError } from '../api'
 import { Loading, SuccessIcon } from '../components/Visuals'
+import { LanguageSelect } from '../components/LanguageSelect'
 import { ErrorBox } from '../components/ErrorBox'
 import { keys } from '../hooks/data'
 import { useFolderDrop } from '../hooks/drop'
@@ -122,7 +123,17 @@ export function Wizard({ boot, onDone, addOnly = false }: { boot: Boot; onDone: 
       <section className="wizard-card" aria-live="polite">
         {stage === 'welcome' && (
           <>
-            <h1>{t('wizard.welcomeTitle')}</h1>
+            <div className="wizard-welcome">
+              <h1>{t('wizard.welcomeTitle')}</h1>
+              <LanguageSelect
+                value={boot.language}
+                onChange={(language) => {
+                  setError(null)
+                  void api.setPrefs({ language }).then(setBoot).catch((e) => setError(toUiError(e)))
+                }}
+              />
+            </div>
+            {error && <ErrorBox error={error} compact />}
             <p className="lead">{t('wizard.welcomeText')}</p>
             <button type="button" className="btn-primary big" onClick={start} autoFocus>
               {t('wizard.start')}

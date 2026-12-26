@@ -8,7 +8,7 @@ import { Toggle } from '../components/Toggle'
 import { Dialog } from '../components/Dialog'
 import { keys } from '../hooks/data'
 import { useAppUpdate } from '../update/context'
-import { setLanguage, resolveLanguage } from '../i18n'
+import { LanguageSelect } from '../components/LanguageSelect'
 import { bytes } from '../bytes'
 
 export function Settings({ boot, onAddGame }: { boot: Boot; onAddGame: () => void }) {
@@ -92,21 +92,10 @@ export function Settings({ boot, onAddGame }: { boot: Boot; onAddGame: () => voi
         <div className="two-col">
         <label>
           <span>{t('settings.language')}</span>
-          <select
-            className="select"
-            value={boot.language ?? ''}
-            onChange={(e) =>
-              void guard(async () => {
-                const v = e.target.value || null
-                setLanguage(resolveLanguage(v))
-                setBoot(await api.setPrefs({ language: v }))
-              })
-            }
-          >
-            <option value="">{t('settings.languageSystem')}</option>
-            <option value="nl">Nederlands</option>
-            <option value="en">English</option>
-          </select>
+          <LanguageSelect
+            value={boot.language}
+            onChange={(language) => void guard(async () => setBoot(await api.setPrefs({ language })))}
+          />
         </label>
         <label>
           <span>{t('settings.theme')}</span>

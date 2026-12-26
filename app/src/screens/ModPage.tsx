@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link2, ArrowLeft, BookOpen, Download, ExternalLink, History, Play, Puzzle, ShieldAlert, ShieldCheck, Trash2 } from 'lucide-react'
-import { api, compareVersions, latestVersion, tr } from '../api'
+import { api, compareVersions, latestVersion, modSummary, tr } from '../api'
 import { buildName, modFit, modStatus, useCatalog, useInstalled, useRefresh } from '../hooks/data'
 import { useFlow } from '../flow/context'
 import { modLink } from '../links'
@@ -82,10 +82,10 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
         {back}
       </div>
       <header className="mod-head">
-        <span className="eyebrow">{e.kind === 'framework' ? t('discover.helper') : e.category[0] ? t(`categories.${e.category[0]}`, { defaultValue: e.category[0] }) : 'Mod'}</span>
+        <span className="eyebrow">{e.kind === 'framework' ? t('discover.helper') : e.category[0] ? t(`categories.${e.category[0]}`, { defaultValue: e.category[0] }) : t('discover.modLabel')}</span>
         <h1>{e.name}</h1>
         <p className="lead">
-          {tr(e.summary, lang)} <span className="muted">· {t('discover.by', { author: e.author })}</span>
+          {modSummary(mod, lang)} <span className="muted">· {t('discover.by', { author: e.author })}</span>
         </p>
         <TrustBadges mod={mod} buildId={installed.data?.build_id} build={build} />
         {fit.fit === 'likely' && <p className="fit-note">{t('fit.likelyHelp', { via: fit.via, build })}</p>}

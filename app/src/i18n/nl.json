@@ -31,7 +31,10 @@
     "copied": "Gekopieerd",
     "on": "Aan",
     "off": "Uit",
-    "save": "Bewaren"
+    "save": "Bewaren",
+    "minimize": "Minimaliseren",
+    "maximize": "Maximaliseren",
+    "restore": "Vorig formaat"
   },
   "wizard": {
     "welcomeTitle": "Welkom",
@@ -80,7 +83,10 @@
     "showUnavailable_other": "Toon {{count}} mods die niet kunnen draaien op {{build}}",
     "hideUnavailable": "Verberg mods die niet kunnen draaien op {{build}}",
     "refresh": "Vernieuwen",
-    "refreshHelp": "Haal de nieuwste lijst met mods op"
+    "refreshHelp": "Haal de nieuwste lijst met mods op",
+    "sortLabel": "Sorteren op",
+    "categoriesLabel": "Categorieën",
+    "modLabel": "Mod"
   },
   "categories": {
     "all": "Alles",
@@ -91,7 +97,10 @@
     "coop": "Samen spelen",
     "menus": "Trainers",
     "tools": "Hulpmiddelen",
-    "characters": "Personages"
+    "characters": "Personages",
+    "trainers": "Trainers",
+    "multiplayer": "Multiplayer",
+    "weapons": "Wapens"
   },
   "mod": {
     "howToUse": "Hoe gebruik je het?",

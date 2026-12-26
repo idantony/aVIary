@@ -1,5 +1,6 @@
 // Typed wrappers around the Rust commands. Types mirror the serde shapes in aviary-core.
 import { invoke } from '@tauri-apps/api/core'
+import zhSummaries from './i18n/summaries.zh-CN.json' with { type: 'json' }
 
 export type Text = Record<string, string>
 export type Trust = 'checked' | 'signed' | 'unverified'
@@ -343,10 +344,25 @@ export const api = {
   diagnostics: () => invoke<string>('diagnostics'),
 }
 
+function chineseText(text: Text): string | undefined {
+  return text['zh-CN'] || text['zh-Hans'] || text.zh || text['zh-cn']
+}
+
 /** Text in the current language, falling back to English. */
 export function tr(text: Text | undefined, lang: string): string {
   if (!text) return ''
-  return text[lang] ?? text.en ?? Object.values(text)[0] ?? ''
+  return (lang === 'zh-CN' ? chineseText(text) : text[lang]) || text.en || Object.values(text)[0] || ''
+}
+
+// Match only unchanged strings from the checked aVIary registry. Prefer the author's
+// own Chinese text and never alter the signed catalog, IDs, or install instructions.
+export function modSummary(mod: CatalogMod, lang: string): string {
+  const text = mod.entry.summary
+  if (lang === 'zh-CN' && mod.source_id === 'official' && mod.trust === 'checked' && !chineseText(text)) {
+    const translations: Text = zhSummaries
+    if (Object.hasOwn(translations, text.en)) return translations[text.en]
+  }
+  return tr(text, lang)
 }
 
 export function compareVersions(a: string, b: string): number {

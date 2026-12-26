@@ -56,7 +56,8 @@
         "installMode": "currentUser",
         "languages": [
           "English",
-          "Dutch"
+          "Dutch",
+          "SimpChinese"
         ],
         "displayLanguageSelector": false,
         "installerIcon": "icons/icon.ico"

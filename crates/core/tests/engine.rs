@@ -98,7 +98,10 @@ fn entry(
             category: vec![],
             summary: text("test mod"),
             description: Text::new(),
-            how_to_use: text("Press F4"),
+            how_to_use: Text::from([
+                ("en".into(), "Press F4".into()),
+                ("zh-CN".into(), "按 F4".into()),
+            ]),
             images: vec![],
             claims: Claims {
                 files: claims.iter().map(|s| s.to_string()).collect(),
@@ -333,6 +336,7 @@ fn full_cycle_leaves_folder_byte_for_byte() {
     assert!(exe_dir.join("mods/Kerosene/kerosene.asi").is_file());
     assert!(!exe_dir.join("install.bat").exists());
     assert_eq!(r.how_to_use["kerosene"]["en"], "Press F4");
+    assert_eq!(r.how_to_use["kerosene"]["zh-CN"], "按 F4");
 
     // Off: every file renamed to .off.
     w.engine

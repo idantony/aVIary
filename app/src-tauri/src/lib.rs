@@ -128,13 +128,32 @@ async fn bootstrap(app: AppState<'_>) -> Res<Boot> {
     blocking(move || Ok(boot_info(&lock(&app.session)))).await
 }
 
+// Missing means leave the setting alone. An explicit null restores the Windows language.
+fn language_choice<'de, D: serde::Deserializer<'de>>(
+    d: D,
+) -> Result<Option<Option<String>>, D::Error> {
+    Option::<String>::deserialize(d).map(Some)
+}
+
 #[derive(Deserialize)]
 struct Prefs {
+    #[serde(default, deserialize_with = "language_choice")]
     language: Option<Option<String>>,
     theme: Option<String>,
     first_run_done: Option<bool>,
     safety_notice_seen: Option<bool>,
     americas_declined: Option<bool>,
+}
+
+#[test]
+fn language_preference_distinguishes_system_from_unchanged() {
+    let pref = |json: &str| serde_json::from_str::<Prefs>(json).unwrap().language;
+    assert_eq!(pref(r#"{"theme":"dark"}"#), None);
+    assert_eq!(pref(r#"{"language":null}"#), Some(None));
+    assert_eq!(
+        pref(r#"{"language":"zh-CN"}"#),
+        Some(Some("zh-CN".to_owned()))
+    );
 }
 
 #[tauri::command]

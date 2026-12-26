@@ -14,7 +14,7 @@ use crate::crypto::sha256_file;
 use crate::error::{Error, Result};
 use crate::guess::{PROXY_NAMES, guess};
 use crate::library::{self, Item};
-use crate::model::{BuildDef, ModKind, ModVersion, compare_versions, localized};
+use crate::model::{BuildDef, ModKind, ModVersion, compare_versions};
 use crate::net::{Http, Progress};
 use crate::paths::{DataDirs, RootToken, Roots, TokenPath};
 use crate::rules::{self, Placement};
@@ -2589,13 +2589,6 @@ fn record(
         .iter()
         .map(|r| helper_key(&cm.source_id, &r.id))
         .collect::<Vec<_>>();
-    let mut how = BTreeMap::new();
-    for lang in ["en", "nl"] {
-        let s = localized(&cm.entry.how_to_use, lang);
-        if !s.is_empty() {
-            how.insert(lang.to_string(), s.to_string());
-        }
-    }
     InstalledMod {
         key: cm.key.clone(),
         id: cm.entry.id.clone(),
@@ -2614,7 +2607,8 @@ fn record(
             .filter_map(|k| TokenPath::parse(k).ok())
             .collect(),
         installed_at: now(),
-        how_to_use: how,
+        // Keep translations from the source, including zh-CN, for offline use.
+        how_to_use: cm.entry.how_to_use.clone(),
         programs: vec![],
         installer: None,
         ini: vec![],

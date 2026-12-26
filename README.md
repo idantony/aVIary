@@ -1,5 +1,7 @@
 # aVIary
 
+[简体中文 · 使用与编译说明](README.zh-CN.md) · This fork adds a Simplified Chinese interface to [aVIary v0.1.15](https://github.com/CrumbleCode/aVIary/releases/tag/v0.1.15).
+
 A friendly mod manager for Windows: browse mods, install them with one click, switch them on and off, update and remove them cleanly. No folders, no READMEs, no DLLs to understand.
 
 aVIary reads a curated, signed list of mods ([aVIary-registry](https://github.com/crumblecode/aVIary-registry)). Mods stay hosted by their own authors on GitHub; every download is pinned by SHA-256. aVIary never contains or downloads game files, builds or runners, and never runs the scripts that come with a mod. A mod's own program (such as a co-op launcher) starts only when you press its button, and a mod's own installer only when you install or remove that mod; both only if they are still the exact file that was checked.

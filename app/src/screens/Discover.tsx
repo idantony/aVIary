@@ -2,7 +2,7 @@ import { useDeferredValue, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { ArrowRight, CheckCircle2, Download, RefreshCw } from 'lucide-react'
-import { api, latestVersion, toUiError, tr, type CatalogMod, type Installed } from '../api'
+import { api, latestVersion, modSummary, toUiError, type CatalogMod, type Installed } from '../api'
 import { EmptyIcon, Loading, ModImage } from '../components/Visuals'
 import { ErrorBox } from '../components/ErrorBox'
 import { buildName, keys, modFit, modStatus, popularity, unavailable, useCatalog, useInstalled } from '../hooks/data'
@@ -36,7 +36,9 @@ export function Discover({ query, onOpen }: { query: string; onOpen: (key: strin
       }
       if (cat !== 'all' && !m.entry.category.includes(cat)) return false
       if (!q) return true
-      return [m.entry.name, m.entry.author, tr(m.entry.summary, lang), ...m.entry.category].join(' ').toLowerCase().includes(q)
+      const categories = m.entry.category.map((c) => t(`categories.${c}`, { defaultValue: c }))
+      return [m.entry.name, m.entry.author, modSummary(m, lang), m.entry.summary.en, ...m.entry.category, ...categories]
+        .join(' ').toLowerCase().includes(q)
     })
     const released = (m: CatalogMod) => latestVersion(m.entry)?.released ?? ''
     const created = (m: CatalogMod) => m.entry.repo_created ?? m.entry.versions.map((v) => v.released).sort()[0] ?? ''
@@ -54,7 +56,7 @@ export function Discover({ query, onOpen }: { query: string; onOpen: (key: strin
       )
     })
     return { mods: sorted, hidden }
-  }, [catalog.data, q, cat, sort, lang, buildId, showAll])
+  }, [catalog.data, q, cat, sort, lang, buildId, showAll, t])
 
   if (catalog.isPending) return <Loading label={t('common.loading')} />
   if (catalog.isError) return <ErrorBox error={toUiError(catalog.error)} action={() => void catalog.refetch()} />
@@ -99,7 +101,7 @@ export function Discover({ query, onOpen }: { query: string; onOpen: (key: strin
           <div className="hero-body">
             <span className="eyebrow">{t('discover.featured')}</span>
             <h2>{featured.entry.name}</h2>
-            <p>{tr(featured.entry.summary, lang)}</p>
+            <p>{modSummary(featured, lang)}</p>
             <TrustBadges mod={featured} buildId={buildId} build={build} />
             <div className="row">
               {modStatus(featured, installed.data) === 'none' && (
@@ -135,14 +137,14 @@ export function Discover({ query, onOpen }: { query: string; onOpen: (key: strin
           <RefreshCw size={15} className={refreshing ? 'spin' : undefined} />
           {t('discover.refresh')}
         </button>
-        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="sort" className="select">
+        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={t('discover.sortLabel')} className="select">
           <option value="popular">{t('discover.sortPopular')}</option>
           <option value="new">{t('discover.sortNew')}</option>
           <option value="updated">{t('discover.sortUpdated')}</option>
         </select>
       </div>
       <div className="toolbar">
-        <div className="chips" role="radiogroup" aria-label="categories">
+        <div className="chips" role="radiogroup" aria-label={t('discover.categoriesLabel')}>
           {CATEGORIES.map((c) => (
             <button key={c} type="button" role="radio" aria-checked={cat === c} className={cat === c ? 'chip on' : 'chip'} onClick={() => setCat(c)}>
               {t(`categories.${c}`)}
@@ -211,7 +213,7 @@ function ModCard({ mod, installed, build, onOpen }: { mod: CatalogMod; installed
           </button>
         </h3>
         <span className="by">{t('discover.by', { author: mod.entry.author })}</span>
-        <p className="summary">{tr(mod.entry.summary, i18n.language)}</p>
+        <p className="summary">{modSummary(mod, i18n.language)}</p>
         <TrustBadges mod={mod} buildId={installed?.build_id} build={build} />
       </div>
       <div className="card-foot">
