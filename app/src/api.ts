@@ -1,4 +1,5 @@
 // Typed wrappers around the Rust commands. Types mirror the serde shapes in aviary-core.
+import type { Counted, FavoriteCounts } from './favorites'
 import { invoke } from '@tauri-apps/api/core'
 export { modSummary, tr } from './i18n/catalog.ts'
 
@@ -65,6 +66,12 @@ export interface ExternalStats {
   downloads?: number
   likes?: number
   checked: string
+}
+
+/** A mod the player gave a star. */
+export interface Favorite {
+  name: string
+  at: number
 }
 
 /** How well a mod fits a build (computed by the engine, including the helpers it needs). */
@@ -367,6 +374,10 @@ export const api = {
   communityFinish: (code: string) => invoke<{ name: string }>('community_finish', { code }),
   communityLogout: () => invoke<void>('community_logout'),
   communityForget: () => invoke<void>('community_forget'),
+  favorites: () => invoke<Record<string, Favorite>>('favorite_list'),
+  favoriteSet: (key: string, name: string, on: boolean) => invoke<Record<string, Favorite>>('favorite_set', { key, name, on }),
+  favoriteSend: () => invoke<Record<string, Counted>>('favorite_send'),
+  favoriteCounts: () => invoke<FavoriteCounts>('favorite_counts'),
   communityReview: () => invoke<{ comments: ReviewComment[] }>('community_review'),
   communityDecide: (id: number, show: boolean, ban: boolean) => invoke<void>('community_decide', { id, show, ban }),
   takeLinks: () => invoke<string[]>('take_links'),
@@ -378,7 +389,8 @@ export const api = {
   exportList: (name: string) => invoke<SharedCodes>('export_list', { name }),
   importPreview: (text: string) => invoke<ImportPreview>('import_preview', { text }),
   launchProgram: (key: string, index: number) => invoke<void>('launch_program', { key, index }),
-  runInstaller: (key: string, uninstall: boolean) => invoke<number | null>('run_installer', { key, uninstall }),
+  /** Says whether the mod is there once its installer closed; null when the list does not tell what to look for. */
+  runInstaller: (key: string, uninstall: boolean) => invoke<boolean | null>('run_installer', { key, uninstall }),
   extraPlan: (key: string, id: string) => invoke<ExtraPlan>('extra_plan', { key, id }),
   installExtra: (key: string, id: string) => invoke<void>('install_extra', { key, id }),
   cancelExtra: () => invoke<void>('cancel_extra'),

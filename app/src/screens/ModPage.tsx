@@ -7,23 +7,14 @@ import { checkedRegistry, extraText, modDescription, releaseTranslation, usageTe
 import { OriginalText } from '../components/OriginalText'
 import { buildName, modFit, modStatus, useCatalog, useInstalled, useRefresh } from '../hooks/data'
 import { useFlow } from '../flow/context'
-import { issuesPage, modLink } from '../links'
+import { hostLabel, issuesPage, modLink } from '../links'
 import { TrustBadges } from './Discover'
 import { Toggle } from '../components/Toggle'
 import { ModImage } from '../components/Visuals'
 import { PopularityFacts } from '../components/Popularity'
+import { FavoriteButton, StarThere } from '../components/Favorite'
 import { Community, CommunityChip } from '../components/Community'
 import { Extras } from '../components/Extras'
-
-/** "GitHub" for github.com, otherwise the site's own name (git.gtahub.st). */
-function hostLabel(url: string): string {
-  try {
-    const h = new URL(url).hostname
-    return h === 'github.com' ? 'GitHub' : h
-  } catch {
-    return 'GitHub'
-  }
-}
 
 /** Show author-supplied Markdown as plain text, never as HTML. */
 function plain(md: string): string {
@@ -194,6 +185,8 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
               {t('discover.update')}
             </button>
           ) : null}
+          <FavoriteButton mod={mod} look="page" />
+          <StarThere mod={mod} />
           {im && (
             <>
               {im.enabled &&
@@ -331,7 +324,7 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
                 <span>{e.license}</span>
               </li>
             )}
-            <PopularityFacts entry={e} />
+            <PopularityFacts entry={e} modKey={mod.key} />
           </ul>
           <button type="button" className="btn-secondary" style={{ width: '100%' }} onClick={() => void api.openLink(e.homepage)}>
             {t('mod.viewOnGithub', { host: hostLabel(e.homepage) })}
