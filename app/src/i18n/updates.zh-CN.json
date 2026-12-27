@@ -7244,5 +7244,110 @@
   "983bcb69cbe4401370c963829c9436102f782851923b35379fe22626074eec7d": {
     "text": "前方 150 米内的转弯处会显示较大的悬浮箭头，在岔路和出口处斜指应靠的一侧。其颜色与路线箭头一致，可单独关闭地面箭头。车辆会在转弯、分岔、驶出或掉头前约 4 秒（30 至 150 米）自动打转向灯，通过后自动关闭。两项功能都遵循游戏导航，开启 On mission routes 后也适用于任务路线。路线数据的定位方法参考了 garuspl 的 GPS HUD。后续改动说明已截断。",
     "summary": true
+  },
+  "37b524c33da1dc332a91a93f164a802373ed2acbfb3b5df47c8060c23096f2ab": {
+    "text": "Auto Drive Unlocked 2.0.0 由 Northstar 和 Polaris 制作，采用 MIT 许可证。设置导航点后可从任意镜头视角自动驾驶，支持陆地载具、船只、直升机和飞机。汽车的 Speed 4 改用模组自带驾驶逻辑，直接操作方向、油门和刹车，每秒十次读取前方最多 220 米道路，从最多约 100 条路径中选择。可通过模组及玩家的驾驶学习各车型的转向、抓地、制动与加速特性，并提前变道寻找空隙，仅在能够及时返回时借用对向车道。原文在大马力车辆的改进条目处截断。",
+    "summary": true
+  },
+  "aac379e52e575df5ae92ddc97849979960ced01903815ed941feeda38a204e11": {
+    "text": "AJR 新增 Darner 支持，并自动识别运行环境配置。同一独立 DLL 可用于 Darner 和 VODKA Continued，无需额外配置。已在 Darner v2026.12.25.01 与 VODKA Continued v1.1.1 中实测。安装时使用 AutoJacketRestore.dll 替换加载器 mods 文件夹中的旧版 AJR DLL，然后重启游戏。"
+  },
+  "155f144e355774f318a58b12525e55817484105d46e00562e15daad0581fddcd": {
+    "text": "AJR 现在可自动恢复杰森与露西娅的外套，也包括与你同行的伙伴。新增自动伙伴识别，已识别的模型无需切换角色。支持独立恢复外套，包括两人同时脱下防弹衣。恢复前会验证角色身份和服装，并改进启动签名校验。兼容 VODKA Continued 1.1.1。安装时先关闭游戏和加载器，下载 AutoJacketRestore.dll，替换加载器 mods 文件夹中的旧版 AJR DLL，再重启游戏。这是独立 Windows x64 DLL。原文末尾的校验段落标题已截断。"
+  },
+  "1750f77dfcba8c3dc95fb474396e87f9479a4692916503f019e0133c21cd9166": {
+    "text": "Auto Jacket Restore（AJR）首次公开发布，可在 GTA VI 中脱下防弹衣后自动恢复先前外套，支持杰森和露西娅。采用独立 Windows x64 DLL，无需 VISE 或配置，58/58 个自动化测试场景通过。已在 VODKA 0.9.2 和 VODKA Continued 1.1.0 Stable 中实测。安装时先关闭游戏和加载器，下载 AutoJacketRestore.dll，替换加载器 mods 文件夹中的旧版 AJR DLL，再重启游戏。SHA-256 为 8bf4892f25f14e4759d52373f39e4616e2e8e4491a303ab0e7699196abca5cfd。原文后续兼容性反馈说明已截断。"
+  },
+  "9bc7fc22175a597c6181095778fb9d24d8f39c220cc7fc2b95b936c88f989ecd": {
+    "text": "修复关闭 BitVice 后手机图标不再响应、必须收起手机才能再次打开的问题。应用内方向键不再同时移动底层手机主屏幕，vise.log 会记录高亮图标及应用打开方式。安装或更新时关闭游戏，将 ZIP 内容解压到 VISE 文件夹并替换文件。由 0.4.1 升级时，新旧版本不得同时运行，请先删除 plugins/mineracao.asi，以及 mods/stream/addon 中的 mineracao_placa_* 文件。原文在后续挖矿数据保留说明处截断。",
+    "summary": true
+  },
+  "555e5438bd5cdeb10e29878c9cca9285c1092cd45ea19b16f8f444ed968cf500": {
+    "text": "新增 13 种语言并跟随游戏设置，包括英语、法语、德语、意大利语、西班牙语、墨西哥西班牙语、巴西葡萄牙语、波兰语、俄语、韩语、日语、繁体中文和简体中文。地区与商店名读取游戏本地化文本，矿机命名键盘支持各语言字母。项目现统一使用英语，便于贡献。关闭游戏后将 ZIP 解压到 VISE 文件夹。由 0.4.1 升级时文件已更名，新旧版本不得同时运行。原文在删除旧文件的路径处截断。",
+    "summary": true
+  },
+  "ab07cee8bc62cc6f03d1311acceacc31d3290f62b73ec1f62c5ca0f12c085dab": {
+    "text": "Coil FSD v1.1.0 适用于 GTA VI 1.0.2.1（VISE / LARP）。将 CoilFSD-v1.1.0.zip 解压到 VISE/LARP 的 bin 文件夹，安装 plugins/fsd-radar.asi、scripts/fsd.luau 和 scripts/lib/fsd_ui.luau。新增特斯拉风格步行人物雷达，只读人物池 0x0ABB6918，人物进入你的车道时以琥珀色高亮。按真实长宽显示汽车、SUV/皮卡、厢式货车/巴士、摩托车、船只/水上摩托的轮廓。改善掉头道路约束及低速排队停车，消除刹车与油门互相争抢，并增加行驶交通间距至 8 米 / 18 米。操作和鸣谢见 README.md。"
+  },
+  "8a52edaf597a46ace57213c71d1ddb9ed587d50a9f7dd0d8777e8e42bbe141d8": {
+    "text": "Coil FSD v1.0.1 适用于 GTA VI 1.0.2.1（VISE / LARP）。将 CoilFSD-v1.0.1.zip 解压到 VISE/LARP 的 bin 文件夹，安装 plugins/fsd-radar.asi、scripts/fsd.luau 和 scripts/lib/fsd_ui.luau。驾驶改用带 K_GPS_ROUTE 的原生自动驾驶，使行驶更平顺、第一人称握方向盘动作更正确。模式可实时切换，不重置当前任务。Smart 超车开关改为仅限 Race 模式、带雷达保护的对向车道防护（0x200）。小屏幕原虚线 S 形轨迹改为琥珀色 GPS 路线带与脉冲方向箭头。操作和鸣谢见 README.md。"
+  },
+  "66ce37b53e6135c5ea198f332726040f90ed75e8a3df1fdc3d8abfe68aaa5576": {
+    "text": "Coil FSD 首次独立发布，适用于 GTA VI 1.0.2.1（VISE / LARP）。将 CoilFSD-v1.0.0.zip 解压到 VISE/LARP 的 bin 文件夹，安装 plugins/fsd-radar.asi、scripts/fsd.luau 和 scripts/lib/fsd_ui.luau。包含无需挂钩的 10 Hz 雷达与直接 GPS 内存读取、实时 Coil FSD HUD 小组件，显示弯曲路面、自适应车道、琥珀色虚线超车 S 形轨迹及 Next-Turn 条带。提供可选 Always-Show 开关、仅在小地图显示的人物圆点标记（0x811F9939），以及支持英语/西班牙语、键鼠/手柄的 F1 设置面板和仅在 FSD 下生效的防漂移。操作和鸣谢见 README.md。"
+  },
+  "7d9b2a74edcb45c54522c573a9610b7fccf373a2cd070c8dd57ac71ddc2e4ee1": {
+    "text": "修复购买造型和 NPC 服装在睡眠、载入或购物后丢失或恢复错误，以及发丝遮脸、鬓角悬浮、脱下的面具帽子眼镜重新出现。纹身店现在会扎起杰森或露西娅自己的发型。模组可在 Larp More Better 0.9、Anachronic 及其他 Hustler 系运行器启动。Larp More Better 0.9 还需将 VISE 升至 1.1.0，Setup 会处理，以恢复暂停菜单 ExtendedShops 项。最低需 VISE 0.9.8，更新后必须重启。原文后续理发店与纹身店细节已截断。",
+    "summary": true
+  },
+  "588829efc3df2d9ab6698e9927e5ddc4fb756f29e547a760a3f7b59f170a01b7": {
+    "text": "此版仅适用于 VISE。使用 ViceHook 时，请改用 3.0.0，仍可游玩 Fully Catered 任务。此版会修复该任务重复出现的存档，但会跳过任务，剧情将按任务已完成的状态继续。先关闭游戏并备份存档，将 FullyUnfucked.asi 放入其他 ASI 所在文件夹，需 VISE 0.7.0+。载入损坏存档，在自由探索中远离餐饮服务车，约 20 秒后出现提示，显示期间按 Page Up。等待 FIXED，期间不要保存或载入，再保存到新槽位。错过提示可按 Page Down 重新检查，原文在此处截断。",
+    "summary": true
+  },
+  "be09f0b5457bcf3c34954a89aa644dd1be44fe7675e9d8775fc8419d469ede10": {
+    "text": "Golden Hour & Neon Vice Lighting Director + Photo Mode Studio v1.0.0 提供不改游戏文件的电影光照、智能日光节奏、湿街光追反射增强及六自由度拍照工作室。需 GTA VI 1.0.2.1 和 VISE 0.9.10+。Alt+L 可循环八种 Leonida 风格并切回 Natural Live，包括 Miami Golden Hour、Neon Vice Wet Night、Vice Pink Dusk、Pastel Keys Sunrise、After-Rain Sunset、Bayou Morning Mist、Midnight Tropical Storm 和 Crisp Ocean Morning。Neon Vice Wet Night 在晴天下提供镜面湿街，不产生雨天帧率开销。原文在平滑过渡细节处截断。",
+    "summary": true
+  },
+  "7c5bca5563e405a5173d0b613f92bfa21e2abf274bf97dbd0f53673262477224": {
+    "text": "Leonida Link 现在可在游戏内提示你。新增通知功能，当 Leonida Tracker 显示新收集品时，游戏会在存档后提示，网页需保持打开并连接，通知可关闭。Windows 版按 F11 打开菜单，支持键盘和手柄，可查看网页连接状态、切换通知及语言。若要改键，编辑模组旁的 leonida-link.ini。PengVIn 的通知开关位于模组设置。更新前关闭游戏，再用新文件替换旧文件。后续下载表在 leonida-link-vicehook 文件名处截断。"
+  },
+  "c31a0b3969fc772b67606d377b917b134187f40ab13ac8c1dfc632c5ed0cffbf": {
+    "text": "Leonida Link 首次发布，将 GTA VI 连接到 Leonida Tracker，游戏存档时自动更新任务、物品和地图进度。Windows 下载 leonida-link-vicehook-1.0.0.zip，需要 ViceHook。Linux PengVIn 下载 leonida-link-pengvin-1.0.0.zip，需要 ABI 1.4 模组支持。每个下载包均包含安装步骤和完整源码。进度跟随存档，拾取物品需等到下一次手动或自动存档后才显示。Windows 和 Linux 版本均通过自动测试，关于 PengVIn 测试替身的后续说明已截断。"
+  },
+  "5f30a3441a9b0ce1ab3bd9f9dcaf0776412f62be81e387fe335e9d5fd88662f7": {
+    "text": "每个角色可保存的服装由 10 套增至 64 套，可自行输入名称，杰森和露西娅都使用游戏原生 Saved Outfits 菜单。修复 ExtendedShops 下打开衣柜可能清空部分已存服装、再存档后永久丢失的问题，第 11 套起现已受保护，前 10 套需使用 ExtendedShops 1.3.1 或更新版本。修复 ExtendedShops 1.3.0 或更早版本配合较新 VISE 时，第 11 套起服装被隐藏的问题。修复 larp 1.4 等运行器的衣柜仍限制为 10 套、日志显示 script shared not found after 4 minutes 的问题。这一项仅经过离线测试，仍需玩家反馈。最后一段在 The hidden outfits 处截断。"
+  },
+  "45c62fbe027b67442aa88495e59b6af4b6b7eae53f15beda65cc37e40827356d": {
+    "text": "安装多个运行器时，安装程序现在会询问选择哪一个。模组本体与 0.71.2 相同，如果已使用该版且只有一个运行器，无需更新。Patchbay SETUP.cmd 会按名称列出所有运行器，例如 Vodka、Tequila，并显示各自的 Patchbay 版本，输入编号选择。此前会直接使用已知运行器，且不显示 VISE 尚未在其中运行过的项目。完成后按 R 返回列表继续处理下一个，菜单中的对应选项为 4。运行器不在列表时，需先安装 VISE，或输入 0 手动选择文件夹。后续对 0.71.2 旧版更新内容的说明在输入问题处截断。"
+  },
+  "78f9c574d5729a501f598f5d4760103728cabaab6ac73cdd01350e7ac5495ab0": {
+    "text": "新增 Follow Closely 开关。开启后，狗会紧跟身后，第一只宠物位于你后方，其他宠物依次排得更靠后，不会跑到前面或四处游荡。基础行走方式不变，持续指定狗前方几米的目标点，约每秒重新下达两次，保留少量活动余地，避免僵硬。因此你行走时它不会停住，并会匹配步行、跑步和冲刺，作者测试的基础行走数值与此前相同。狗稍微向你靠近时，会继续向前，直到你重新拉开距离，而不会被命令往回走。后续解释已截断。"
+  },
+  "7dbec6eebaad72cf9f20c1e4fb0bcc97cdebb34240a613e0082c01a2ec5b2e32": {
+    "text": "宠物生命值、名称和距离是否始终显示现在可切换，新增更透明的名称标签，减少显眼程度和出戏感。每只宠物每隔几秒重新选择跟随偏移，约 70% 时间紧靠你身边、18% 时间在前方、12% 时间在中等距离内游荡。可通过 roam_radius 设置范围，默认为 8 m，离得太远会返回近距离跟随。宠物跟随表现更自然。YouTube 更新展示 https://youtu.be/SPCA1f9qHy4"
+  },
+  "5197c73572663937f507f83effc2af71065f8bc212c50ef3e6f0f8888891de78": {
+    "text": "可生成任意数量的宠物，当前菜单仅有猫和狗。每只宠物可从预设名称中选择重命名，会随你上下车。支持单独选择或群组选取，以及 Follow、Stay、Flee、Wander 指令。菜单还提供复活、治疗、传送到宠物、将宠物带到身边、冻结和删除宠物。群组选取可一键向所有已生成宠物下令。需要 ViceHook.dll 和 GTA VI Xbox 1.0.2.1。安装时将 PetMenu.dll、PetMenu.ini 放入 ViceHook.dll 所在的 mods 文件夹。"
+  },
+  "419ce942bf683cb86d9f1f97b2206270c400ba993d26c8e56bf7a6b4770251a2": {
+    "text": "更新前必须备份存档。使用 0.20.0 保存后，同一存档无法直接回退到旧版 Real Garages VI，自动存档也算。旧版将无法在该存档中打开 Sunshine。请先把存档文件夹复制到安全位置，回退时使用该副本。故事进度不会因此损坏，存档仍可载入，再次升级后停车场和载具也会恢复可用。0.20.0 的 Rafi 可处理汽车内外所有部位，并新增停车场，是目前最大更新。原文另预告会明确说明自身作用的悬挂功能，后续内容已截断。"
+  },
+  "115d67df0b9a3a9b04a8977ad0071a8893497c0974ad2720a862c78b4c546729": {
+    "text": "模组不再修改任何游戏文件，现为一个小型插件，在游戏加载时添加 Durability 页签。新增比 Reinforced 更强的 Braced 保险杠和车身面板，每次新凹痕在 Braced 金属上约保留四分之一，Reinforced 约保留一半。防弹车窗在碰撞中保持完整，原版游戏虽外观看似完整，内部仍会破裂。防弹前挡风玻璃仍在原位时，人物不会被从中甩出。新增 LMB 0.9 支持，Durability 页签、部件及名称可正常显示。后续原文已截断。"
+  },
+  "df50ec6f1fa5096831da75461df6e4fabfa742789b0936b172283e179af1bc9c": {
+    "text": "针对 LMB 的修复，适用于 larp-more-better 0.8 中缺少 Durability 页签，或保险杠、面板未生效的情况。已发布的模组加载器在 LMB 中无法配合本模组工作，安装器现附兼容构建，可选择替换旧加载器并保留备份。修复 LMB 和 larp 的保险杠、面板未减少变形的问题，此前使用启动器自行加载模组时，这部分功能未启用。名称现在直接由插件提供，不再需要 ViceLua，预计也能解决名称空白。后续说明已截断。"
+  },
+  "a2badf0e2158c374b0329762d05421620ee2a482f6680f5d2c313bfa6e99a5ff": {
+    "text": "安装器所需空闲磁盘空间由 12 GB 降至 6 GB，旧值只是过度保守的估算。实测首次安装最多约占 5 GB，重新安装时短暂需要约 5 GB 额外空间。这些空间用于启动器 mods 文件夹中经过修改的 packs.rpf 副本，约 4.8 GB，原始文件绝不会修改。与 0.11.2 相比没有其他变化，模组已正常运行则无需更新。安装时解压压缩包并运行 install.bat，需要 GTA VI 1.0.2.1，请先备份存档。"
+  },
+  "7c885d815619b8bf5491f970da9dd4911c1d07851244f46f39af7a86dc8af7bb": {
+    "text": "VISE 0.9.9 或更高版本与 ViceHook 可以共存，安装器不再拒绝安装。安装器会说明注意事项，并在继续前询问。低于此版本的 VISE 仍会导致安装停止。本模组尚未在游戏内与 VISE 一起测试。\n\n模组无法仅靠 VISE 运行，仍需要真正的 ViceHook，安装器可代为下载。\n\n自 0.11.1 起无其他变化。安装时解压 ZIP 并运行 install.bat。需要 GTA VI 1.0.2.1，安装期间需要 12 GB 可用空间。请先备份存档。"
+  },
+  "6aa58ae3ea7fb9bac5ea3f1d2d7c066de32021ee62a123eff75d779e30e9471b": {
+    "text": "在 GTA VI 1.0.2.1 故事模式中驾驶汽车或摩托车接网约车订单。\n\n需要 [VISE](https://github.com/letilav0/VISE/releases)。已在 Vodka Continued 搭配 VISE 1.0.1 的游戏中测试，其他移植版及更新的 VISE 版本尚未测试。\n\n安装时下载 rydeme-driver-1.0.0.zip，解压到包含 .exe 和 scripts 文件夹的移植版目录。完整指南见 LEIA-ME.md。"
+  },
+  "5177382463e9884428173fc2a7824a88720712c11675914a8b556e05e516a9b3": {
+    "text": "现在只有能腾出至少一个袋子时才会移动战利品。以前即使只是继续装满一个袋子或分开不同种类的战利品，也可能出现操作提示。\n\n需要 GTA VI 1.0.2.1 和 [VISE](https://github.com/letilav0/VISE)，已用 1.0.0 测试。\n\n安装或更新时，将 smart_trunk-1.0.1.zip 解压到包含 VISE 的 scripts 文件夹的目录并替换旧文件，或将 ZIP 拖入 VISE Manager。"
+  },
+  "9b9fb49b7c3a336cdeeb2688fefb6f11f5ebb20ae954d9b1078ea8046acf6626": {
+    "text": "首次发布。\n\n站在汽车后方，按 A（Cross），即可将后备厢内的战利品尽可能装进少量袋子。自动模式可选，默认关闭。\n\n需要 GTA VI 1.0.2.1 和 [VISE](https://github.com/letilav0/VISE)，已用 1.0.0 测试。\n\n安装时将 smart_trunk-1.0.0.zip 拖入 VISE Manager，或解压到包含 VISE 的 scripts 文件夹的目录。\n\n首次使用前请先存档。"
+  },
+  "327838a1b43be787f7ebaa7ba558424cb68ed33dcf099bb93c7db936baff2100": {
+    "text": "变更\n- 下载包附带最新的 VISE 1.1.0，INSTALL.cmd 会更新旧版。部分病毒扫描器会对 VISE 自身的文件发出警告。包内版本来自其 GitHub 页面，未经修改。\n- 已有 VISE 或希望自行获取的用户可下载不含 VISE 的另一个包。\n- 1.2.11 文件于 2026 年 12 月 27 日替换。模组本身未变，仅 VISE 不同。\n\n自 v1.2.10 起的修复\n- 他身旁的开阔水面上可能出现第二个目标标记，那里没有可瞄准的对象。标记实际上落在模组用于制造水迹的隐形船上。现在锁定和拳击也不会再选中那艘船。\n\n自 v1 起［原文在此截断］"
+  },
+  "9e4fce82b331040b7ef325b6377fc544d7c121f5637b34c02b4e31f3a35c7f10": {
+    "text": "R61 Beta · 12 月 26 日 · ViceHook 热修复 · 测试版可能仍有瑕疵。\n\n修复与 ViceHook 0.31 及更新版本的启动冲突。该冲突可能让 Total Pain 停止运行并提示“Another mod is using a part of the game that Total Pain needs.”\n\n已安装？关闭游戏，运行新版 Setup，选择原目录并点击 Update。设置会保留。\n\n首次安装\n1. 从下方 Assets 下载 Total-Pain-R61-Setup.exe。仅支持 Windows x64，游戏和运行器需另行准备。\n2. 关闭游戏并运行 Setup，选择 Vodka、LMB、LarpCity 或 VIctory Su…［原文已截断］"
+  },
+  "f99efc4a7f870bc611253b032b63aa7345507da9a1e5a97f58f8e8b2ce21b3d6": {
+    "text": "领航员现有真人录制的语音。模组内含全部 115 条路书口令，支持“four left”和“left four”两种顺序，无需自行生成。可在菜单的 Rally 下切换。\n\nmake-voice.ps1 -Replace 可改用 Windows 语音，不带 -Replace 则保留录音。\n\n如果制作过自己的语音，请先复制备份 v-*.wav 和 voice.lua，本次更新会覆盖它们。其余与 1.0.1 相同。\n\n安装时关闭游戏，在 ViceHook 目录运行 install.bat -Mod ViceUnleashed-1.1.0.zip。也可手动将 asi\\ViceUnleashed.asi 和 scripts\\viceunleashed 放入 ViceHook.dll 旁的 mods 文件夹。需要［原文已截断］"
+  },
+  "de9198838226ecc19bdd1bdee99af7642de9ff5b7059178f3b1312bd1f462860": {
+    "text": "首次发布将汽车手动换挡和点火键、摩托车翘头和脚启动、带路书口令的拉力赛道、直升机和飞机摄像机整合进一个模组和菜单。\n\n请先移除旧版 Vice Shift、Vice Wheelie、Vice Rally 和 Vice Flight，它们的功能均已内置。移除前请将自行录制的赛段 stage-custom-* 从 scripts\\vice-rally 复制出来。\n\nVODKA 使用 PlayStation 手柄需要 SDL3。请在启动器的 System > Runtimes 安装，再将 Controls > Controller > PlayStation controller input 设为 SDL。\n\n修复模组使用 R1 按键时误做中指动作的问题。驾驶汽车或骑车且没有武器时……（原文已截断）"
+  },
+  "ab857cf14180a4feead0fd552e379d432376c91ced9ef84a14b756fa3e0798e2": {
+    "text": "ViceDrive v1.0.0 提供自动驾驶和安全快速旅行。\n\n面向 GTA VI 1.0.2.1，依赖 VISE 0.9.10+。包含游戏内手机应用 ViceDrive、沿道路行驶的 AI 司机，以及等待碰撞地形加载以避免坠落的安全快速旅行。\n\n原生风格手机应用通过 Alt+U 或手机网格图块打开。多个页面显示在 GTA VI 手机屏幕内，支持键盘方向键 / Enter / Backspace 和手柄十字键 / A / B 操作。\n\nAlt+N 启动沿道路行驶的 AI 司机，可驾车前往地图路标、10 个已验证地标或 5 个收藏地点。提供 4 种驾驶风格（Ctrl+A…［原文已截断］"
+  },
+  "51bb004f5834e66486c06b47c63c3ac0b0796e1c2beec0d6b2d8514b107879d0": {
+    "text": "此下载包与 GTA6-Mods.fr 上发布的版本相同。解压后将 WardrobeFashion.asi 放入 vodka\\mods 或 VISE 的 plugins 文件夹，再按 F3。从 0.3.0 或更早版本升级时，请先删除旧的 viper_wardrobe_fashion.dll。完整步骤见 README。\n\n全新外观采用 2000 年代风格的镀铬、亮粉和深色玻璃。每行都有图片，分页和按钮带光泽，卡片用圆点显示服装颜色。\n\n品牌专区收录游戏中的 90 个品牌，每个品牌都有专为模组绘制的图片和字样，并按产品类型设有页面。其中 31 个品牌还介绍玩家和媒体眼中的现实品牌……（原文已截断）"
   }
 }

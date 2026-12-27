@@ -242,6 +242,7 @@
     "updatesWaiting_other": "有 {{count}} 个待更新模组",
     "kept": "已保留版本",
     "runsOn": "通过 {{host}} 运行",
+    "replacedBy": "更新后将由 {{name}} 替代",
     "offFor": "{{host}} 启用期间停用"
   },
   "settings": {
@@ -343,6 +344,7 @@
     "ownOffForTitle": "启用 {{host}} 时，游戏原有的 {{file}} 会被停用",
     "ownOffForText": "{{host}} 自带 ViceHook，而游戏中只能运行一个。若要重新使用游戏原有的 {{file}}，请停用 {{host}}，{{file}} 会自动重新启用。",
     "hostTitleOwn": "{{host}} 自带 {{helper}}",
+    "replaced": "{{name}} 已替代 {{names}}。",
     "extensionsIn": "已一并安装 {{names}}。你可以在“我的模组”中停用或移除这些扩展。",
     "extensionsFailed": "{{names}} 下载失败。模组本体已安装，你可以在“发现”中重新安装扩展。"
   },

@@ -26,6 +26,7 @@
   "Carry a bag to a back door of a parked car with four or more seats and press F. Press F at the same door to take it back.": "携带一个包走到停放的 4 座或更多座汽车的后车门旁，按 F 存放。在同一车门旁按 F 取回。",
   "Change the numbers in plugins\\vi-ammo-capacity.ini and restart the game.": "修改 plugins\\vi-ammo-capacity.ini 中的数值，再重启游戏。",
   "Circle shifts up, Square shifts down, L1 can be the clutch. F12 opens the menu. On VODKA with a DualSense, set the PlayStation controller input to SDL.": "Circle 升挡，Square 降挡，L1 可用作离合器。F12 打开菜单。在 VODKA 中使用 DualSense 时，将 PlayStation controller input 设为 SDL。",
+  "Close the game. In the installer window, choose a version and pick the same program you use in aVIary. Then start the game, get out of your car, and open Wardrobe Studio in the pause menu. In the Immersive version you visit a store instead.": "先关闭游戏。在安装窗口中选择版本，再选择与 aVIary 中相同的运行程序。启动游戏，下车后打开暂停菜单中的 Wardrobe Studio。若选择 Immersive（沉浸版），请前往商店。",
   "Connect a DualSense and start the game. Press F3 (controller: hold R1 and press D-pad down) for the menu.": "连接 DualSense 并启动游戏。按 F3 打开菜单，手柄则按住 R1 再按 D-pad down。",
   "Connect the DualSense by USB and start the game. F11 opens the settings.": "通过 USB 连接 DualSense，再启动游戏。F11 打开设置。",
   "Connect the controller with USB or the Xbox wireless adapter (not Bluetooth) and drive.": "通过 USB 或 Xbox 无线适配器连接手柄，不支持 Bluetooth，然后驾驶即可。",
