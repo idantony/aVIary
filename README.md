@@ -1,6 +1,6 @@
 # aVIary
 
-[简体中文 · 使用与编译说明](README.zh-CN.md) · This fork adds a Simplified Chinese interface, mod descriptions, usage guides and release highlights to [aVIary v0.1.18](https://github.com/CrumbleCode/aVIary/releases/tag/v0.1.18).
+[简体中文 · 使用与编译说明](README.zh-CN.md) · This fork adds a Simplified Chinese interface, mod descriptions, usage guides and release highlights to [aVIary v0.1.21](https://github.com/CrumbleCode/aVIary/releases/tag/v0.1.21).
 
 A friendly mod manager for Windows: browse mods, install them with one click, switch them on and off, update and remove them cleanly. No folders, no READMEs, no DLLs to understand.
 
