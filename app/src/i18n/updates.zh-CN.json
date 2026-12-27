@@ -6939,5 +6939,8 @@
   "7cd77e6f8c48458829dd44ac3a80dd6d92a09b38d63be67ae32757cb9b97599a": {
     "text": "VIStancer 1.3.2 适用于 GTA VI 1.0.2.1 和 VISE，由 Bepsi 独立制作，与原 VStancer 团队无关联。改善 VI Persistence 60 Cars 及其他持久化模组重新同步改装时的调校保存。每 0.50 秒监视每个车轮的全部字段，包括 tyre_radius、rim_radius、vis_width、track_offset、hub_offset、camber_rad、susp_height、hydraulic_raise，避免外倾角、外抛和轮宽被清除。新增离车后持续 8 秒的停放车辆监视，每 0.50 秒检查，并在持久化模组重置调校时恢复。后续说明已截断。",
     "summary": true
+  },
+  "2be941cbf22834302af475b0cd331d5415b31912ced03b2dd032ecf33a9219be": {
+    "text": "有了开锁枪（snap gun），现在也能打开上锁的住宅。其他模组可以把建筑设为只能用开锁枪打开，还能给酒店和收容所上锁。"
   }
 }

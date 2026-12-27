@@ -442,6 +442,7 @@
   "Wait about half a minute after loading, then open the map or walk into a clothing store.": "载入后等待约半分钟，再打开地图或走进服装店。",
   "Wait for dispatch and press T (LT + D-pad down) to answer a call.": "等待调度通知，按 T 接听呼叫，手柄使用 LT + 方向键下。",
   "Walk over or past someone who is dead, knocked out or badly hurt.": "走过或靠近死亡、昏迷或重伤的人物即可。",
+  "Walk to the door of a home and stand still for a moment: you notice who is in and if there is an alarm. The settings are in HomeInvasions.ini.": "走到住宅门前，站定片刻，就能知道屋里有谁、是否装有警报器。可在 HomeInvasions.ini 中调整设置。",
   "Walk up to a bank teller and press F at the BANK ACCOUNT prompt.": "走到银行柜员面前，在 BANK ACCOUNT 提示出现时按 F。",
   "Walk up to a property or business and use the prompt. Settings are on the Vice Life page of the VISE menu.": "走近房产或商铺，按提示操作。设置位于 VISE 菜单的 Vice Life 页面。",
   "Walk up to the clerk in a clothing store and press the prompt. The \\ key opens the list from anywhere in the store.": "走到服装店店员面前并按提示键。在店内任意位置按 \\ 键也可打开列表。",
