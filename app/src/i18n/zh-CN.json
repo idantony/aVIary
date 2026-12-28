@@ -57,7 +57,7 @@
     "found": "找到了以下游戏。你想使用哪一个？",
     "useThis": "使用此游戏",
     "nothingFound": "未在此处找到游戏运行器。",
-    "nothingFoundHelp": "请选择包含游戏程序的文件夹，例如 larp.exe、vodka.exe、clancy.exe 或 darner.exe 所在的文件夹。文件夹通常以运行器命名，例如 LarpCeption 或 vodka-win64。",
+    "nothingFoundHelp": "请选择包含游戏程序的文件夹，例如 larp.exe、vodka-continued.exe、vodka.exe、clancy.exe 或 darner.exe 所在的文件夹。文件夹通常以运行器命名，例如 LarpCeption 或 vodka-win64。",
     "doneTitle": "完成！",
     "doneText": "已完成游戏设置，现在可以浏览模组了。"
   },
@@ -67,6 +67,7 @@
     "sortPopular": "热门",
     "sortNew": "最新",
     "sortUpdated": "最近更新",
+    "sortName": "名称（A–Z）",
     "install": "安装",
     "installed": "已安装",
     "update": "更新",
@@ -219,6 +220,7 @@
     "title": "我的模组",
     "empty": "还没有模组。去“发现”看看吧。",
     "updateAll": "全部更新",
+    "updating": "正在更新 {{name}}（第 {{n}} 个，共 {{total}} 个）",
     "updateAvailable": "有可用更新",
     "menu": "更多",
     "restorePrevious": "恢复上一版本",
@@ -462,7 +464,13 @@
       "not_switchable": "自带安装程序"
     },
     "shareLinkText": "也可以分享短链接，点击后会在 aVIary 中打开清单。使用链接会安装各模组的最新版，使用上方文字则会保留你选择的版本。",
-    "copyLink": "复制链接"
+    "copyLink": "复制链接",
+    "fromInstall": "从其他运行器导入",
+    "fromInstallHelp": "导入你在 aVIary 中为其他运行器启用的模组。",
+    "fromTitle": "从其他运行器导入模组",
+    "fromWhich": "来源运行器",
+    "fromThat": "以下模组来自「{{name}}」。取消勾选不需要的模组，其余模组会安装到当前运行器并保存为清单。",
+    "fromEmpty": "其他运行器中暂无可导入的模组。"
   },
   "links": {
     "bad": "无法识别该链接。",
