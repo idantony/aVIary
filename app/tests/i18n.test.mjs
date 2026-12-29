@@ -36,7 +36,9 @@ test('Chinese counts render without relying on the English fallback', async () =
     if (!key.endsWith('_other')) continue
     const base = key.slice(0, -6)
     for (const count of [0, 1, 12]) {
-      const label = i18n.t(base, { count, build: 'VODKA' })
+      const place = i18n.t('addmod.place.plugins')
+      const label = i18n.t(base, { count, build: 'VODKA', place })
+      if (base === 'addmod.filesTo') assert.ok(label.includes(place), base)
       assert.match(label, /\p{Script=Han}/u, base)
       assert.ok(label.includes(String(count)), base)
       assert.ok(!label.includes('{{'), base)

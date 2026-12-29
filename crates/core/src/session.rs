@@ -381,7 +381,7 @@ impl Session {
         }
         if self.config.language.is_none()
             && let Some(l) = imp.language.as_deref().and_then(|lang| match lang {
-                "en" | "nl" => Some(lang),
+                "en" | "nl" | "ru" => Some(lang),
                 "zh" | "zh-CN" | "zh-Hans" => Some("zh-CN"),
                 _ => None,
             })

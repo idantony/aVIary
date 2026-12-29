@@ -19,6 +19,7 @@ export function LanguageSelect({ value, onChange }: Props) {
       <option value="zh-CN" lang="zh-CN">简体中文</option>
       <option value="en" lang="en">English</option>
       <option value="nl" lang="nl">Nederlands</option>
+      <option value="ru" lang="ru">Русский</option>
     </select>
   )
 }

@@ -362,6 +362,10 @@ pub fn label_for(exe: &Path, build: &BuildDef) -> String {
         .file_name()
         .map(|n| n.to_string_lossy().to_string())
         .unwrap_or_default();
+    // Suspect keeps its native engine in a folder called just that, which says nothing by itself.
+    if folder.eq_ignore_ascii_case("native") {
+        return build.name.clone();
+    }
     let simple = |s: &str| s.to_lowercase().replace(['-', '_', ' '], "");
     if folder.is_empty()
         || simple(&folder).contains(&simple(&build.name))
@@ -606,6 +610,25 @@ mod tests {
                 "versions/v2.1.0/victory-suspect.exe",
                 "victory-suspect",
             ),
+            (
+                // 3.0 renamed the program and the folder its launcher keeps it in.
+                "Suspect",
+                &["versions/v3.0.0/suspect-classic.exe"],
+                "versions/v3.0.0/suspect-classic.exe",
+                "victory-suspect",
+            ),
+            (
+                // The launcher puts the starter in `native`; it makes the game's program below that.
+                "Suspect3",
+                &[
+                    "native/suspect-native.exe",
+                    "native/native/suspect-native.exe",
+                    "native/native/suspect-native-maker.exe",
+                    "native/native/suspect_native.dll",
+                ],
+                "native/native/suspect-native.exe",
+                "suspect-native",
+            ),
             ("LarpCeption", &["bin/larp.exe"], "bin/larp.exe", "larpcity"),
             (
                 "vodka-rdna",
@@ -654,6 +677,27 @@ mod tests {
             None,
             "the exe at the root is only the launcher of the native program"
         );
+    }
+
+    #[test]
+    fn suspect_native_takes_mods_where_both_its_starts_read_them() {
+        let builds = builds();
+        let b = builds.iter().find(|b| b.id == "suspect-native").unwrap();
+        let exe = PathBuf::from("D:/Suspect/native/native/suspect-native.exe");
+        let install = crate::config::Install {
+            id: crate::config::Install::id_for(&exe),
+            build_id: b.id.clone(),
+            exe,
+            label: "Suspect Native".into(),
+            origin: crate::config::Origin::Manual,
+            mods_dir: None,
+            version: None,
+        };
+        let roots = install.roots(b);
+        assert_eq!(roots.exe, PathBuf::from("D:/Suspect/native/native"));
+        // Not the data folder's own `mods`: Suspect Classic loads that one too.
+        assert_eq!(roots.mods, PathBuf::from("D:/Suspect/native/mods"));
+        assert_eq!(label_for(&install.exe, b), "Suspect Native");
     }
 
     #[test]

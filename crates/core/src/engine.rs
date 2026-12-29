@@ -13,7 +13,7 @@ use crate::compat::Fit;
 use crate::config::Install;
 use crate::crypto::sha256_file;
 use crate::error::{Error, Result};
-use crate::guess::{PROXY_NAMES, guess};
+use crate::guess::PROXY_NAMES;
 use crate::library::{self, Item};
 use crate::model::{BuildDef, ModKind, ModVersion, compare_versions};
 use crate::net::{Http, Progress};
@@ -544,16 +544,14 @@ impl Engine {
                         path: p.clone(),
                     });
                 }
-                for c in &cm.entry.conflicts {
-                    if m.id == *c && !plan.conflicts.iter().any(|x| x.other_key == m.key) {
-                        plan.conflicts.push(PlanConflict {
-                            new_key: step.key.clone(),
-                            new_name: step.name.clone(),
-                            other_key: m.key.clone(),
-                            other_name: m.name.clone(),
-                            path: String::new(),
-                        });
-                    }
+                if at_odds(catalog, cm, m) && !plan.conflicts.iter().any(|x| x.other_key == m.key) {
+                    plan.conflicts.push(PlanConflict {
+                        new_key: step.key.clone(),
+                        new_name: step.name.clone(),
+                        other_key: m.key.clone(),
+                        other_name: m.name.clone(),
+                        path: String::new(),
+                    });
                 }
             }
             // Hotkeys: warning only.
@@ -841,7 +839,7 @@ impl Engine {
                     state.mods.values().any(|m| {
                         m.enabled
                             && !s.replaces.contains(&m.key)
-                            && (cm.entry.conflicts.contains(&m.id)
+                            && (at_odds(catalog, cm, m)
                                 || m.claims
                                     .iter()
                                     .chain(m.files.iter().map(|f| &f.path))
@@ -895,7 +893,7 @@ impl Engine {
             && let Some(a) = alts
                 .iter()
                 .find(|a| !a.sha256.is_empty() && a.sha256 == i.meta.asset_sha256)
-            && !guess(&i.meta.entries).uncertain
+            && !i.placing().guess.uncertain
         {
             v.asset = a.clone();
             return Ok(i);
@@ -909,7 +907,7 @@ impl Engine {
             progress,
         )?;
         for alt in alts {
-            if !guess(&item.meta.entries).uncertain {
+            if !item.placing().guess.uncertain {
                 break;
             }
             // The copy in the library is the file that did not fit: make room for the next one.
@@ -2411,6 +2409,15 @@ fn claimed_targets(cm: &CatalogMod, version: &str, state: &InstallState) -> Vec<
     out
 }
 
+/// Whether the list says these two don't go together. Either one may say so: the entry of the mod
+/// that was there first often doesn't know the newer one.
+fn at_odds(catalog: &Catalog, new: &CatalogMod, there: &InstalledMod) -> bool {
+    new.entry.conflicts.contains(&there.id)
+        || catalog
+            .get(&there.key)
+            .is_some_and(|cm| cm.entry.conflicts.contains(&new.entry.id))
+}
+
 fn check_enable_conflicts(state: &InstallState, m: &InstalledMod) -> Result<()> {
     let mine: HashSet<String> = m
         .claims
@@ -2715,7 +2722,7 @@ fn deploy(
         return Ok(m);
     }
     let (rules_used, mut claims): (Vec<_>, Vec<TokenPath>) = if v.install.is_empty() {
-        let g = guess(&item.meta.entries);
+        let g = item.placing().guess;
         if g.uncertain {
             let only_linux = item.meta.entries.iter().any(|e| e.path.ends_with(".so"))
                 && !item.meta.entries.iter().any(|e| {
@@ -3064,8 +3071,9 @@ fn replaced_by(cm: &CatalogMod, state: &InstallState) -> Vec<String> {
 }
 
 /// The key of helper `id` as `requires` holds it for a mod from `source`.
+/// A mod the player added (a repo or a file) names helpers of the official list.
 pub(crate) fn helper_key(source: &str, id: &str) -> String {
-    if source == crate::catalog::OFFICIAL_ID {
+    if source == crate::catalog::OFFICIAL_ID || crate::own::is_own(source) {
         id.to_string()
     } else {
         format!("{source}/{id}")

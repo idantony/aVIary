@@ -261,13 +261,12 @@
     "theme": "主题",
     "dark": "深色",
     "light": "浅色",
-    "sources": "模组来源",
-    "sourcesHelp": "aVIary 自带的模组目录经过人工审核。你也可以添加模组的 GitHub 仓库或其他模组目录，这些来源未经 aVIary 审核。",
+    "sources": "模组目录",
+    "sourcesHelp": "aVIary 自带的模组目录经过人工审核。你也可以在这里添加其他人维护的目录，这些目录未经 aVIary 审核。",
     "addSource": "添加",
-    "addSourcePlaceholder": "https://github.com/author/mod",
+    "addSourcePlaceholder": "https://…/index.json",
     "sourceKey": "目录公钥（可选）",
     "sourceOfficial": "已通过 aVIary 审核",
-    "sourceGithub": "GitHub 仓库，未经审核",
     "sourceList": "模组目录，未经审核",
     "sourceListSigned": "已配置公钥的模组目录",
     "updates": "软件更新",
@@ -283,7 +282,9 @@
     "about": "关于",
     "disclaimer": "本项目与 Rockstar Games 和 Take-Two Interactive 无关，不含游戏文件。请仅使用你合法获取的游戏副本。",
     "openSource": "aVIary 是采用 MIT 许可证的免费开源软件。",
-    "appearance": "外观"
+    "appearance": "外观",
+    "isMod": "这是单个模组的链接，请到「我的模组」中添加。",
+    "toMyMods": "前往「我的模组」"
   },
   "dialogs": {
     "depTitle": "需要辅助程序",
@@ -359,7 +360,8 @@
     "hostTitleOwn": "{{host}} 自带 {{helper}}",
     "replaced": "{{name}} 已替代 {{names}}。",
     "extensionsIn": "已一并安装 {{names}}。你可以在“我的模组”中停用或移除这些扩展。",
-    "extensionsFailed": "{{names}} 下载失败。模组本体已安装，你可以在“发现”中重新安装扩展。"
+    "extensionsFailed": "{{names}} 下载失败。模组本体已安装，你可以在“发现”中重新安装扩展。",
+    "unverifiedFile": "{{mod}} 来自本机，未经 aVIary 审核。请仅在信任作者时安装。"
   },
   "errors": {
     "game_running": "游戏仍在运行。请先关闭游戏，然后继续。",
@@ -376,7 +378,9 @@
     "not_found": "未找到所需内容。",
     "invalid": "无法对你的游戏执行此操作。",
     "other": "出现错误。",
-    "sources": "部分模组来源未能加载。"
+    "sources": "部分模组来源未能加载。",
+    "not_a_mod": "未找到 aVIary 能安装的模组。请选择 .zip、.asi、.dll 或 .luau 文件。请先解压 .rar 或 .7z 压缩包。",
+    "github_limit": "已达到 GitHub 的请求次数上限，请稍后重试。通常一小时内即可恢复。"
   },
   "appUpdate": {
     "title": "aVIary {{version}} 已发布",
@@ -470,7 +474,8 @@
     "fromTitle": "从其他运行器导入模组",
     "fromWhich": "来源运行器",
     "fromThat": "以下模组来自「{{name}}」。取消勾选不需要的模组，其余模组会安装到当前运行器并保存为清单。",
-    "fromEmpty": "其他运行器中暂无可导入的模组。"
+    "fromEmpty": "其他运行器中暂无可导入的模组。",
+    "ownLeftOut": "{{names}} 来自本机，未加入清单。"
   },
   "links": {
     "bad": "无法识别该链接。",
@@ -494,5 +499,54 @@
     "failed": "安装失败。{{detail}}",
     "stopped": "已停止，未保留任何文件。",
     "on": "请先启用此模组。"
+  },
+  "addmod": {
+    "title": "添加模组",
+    "text": "在「发现」中找不到想要的模组？可以在这里添加，交给 aVIary 安装和管理。",
+    "fromGithub": "从 GitHub 添加",
+    "find": "查找",
+    "or": "或",
+    "drop": "把文件拖到这里，或点击选择",
+    "dropHelp": "支持本机的 .zip、.asi、.dll 和 .luau 文件",
+    "pickTitle": "选择模组文件",
+    "files": "模组文件",
+    "found": "已找到模组",
+    "view": "查看",
+    "onlyAdd": "仅添加",
+    "known": "aVIary 已收录并审核 {{mod}}。请前往它的详情页安装。",
+    "knownFile": "该文件与 aVIary 收录的 {{mod}} 一致。请从详情页安装，以便接收更新。",
+    "repoNote": "此模组未经 aVIary 审核。请仅在信任作者时安装。新版本会出现在更新列表中。",
+    "fileNote": "此文件未经 aVIary 审核。请仅在信任作者时安装。",
+    "name": "名称",
+    "addAs": "添加为",
+    "asVersion": "{{mod}} 的新版本",
+    "asNew": "新模组",
+    "newVersion": "添加新版本",
+    "newVersionOf": "为 {{mod}} 添加新版本",
+    "goesTo": "安装位置",
+    "auto": "自动选择",
+    "choosePlace": "选择文件夹…",
+    "nowhere": "aVIary 无法确定这些文件的安装位置。请参照模组说明选择文件夹。",
+    "place": {
+      "mods": "mods 文件夹",
+      "plugins": "VISE 插件目录（plugins）",
+      "scripts": "VISE 脚本目录（scripts）",
+      "game": "游戏目录"
+    },
+    "filesTo_one": "将 {{count}} 个文件安装到 {{place}}",
+    "filesTo_other": "将 {{count}} 个文件安装到 {{place}}",
+    "needs": "需要 {{names}}。如果尚未安装，aVIary 会一并安装。",
+    "leftOut_one": "将跳过 {{count}} 个文件，例如说明文档或可执行程序。",
+    "leftOut_other": "将跳过 {{count}} 个文件，例如说明文档或可执行程序。",
+    "section": "已添加，未安装",
+    "sectionHelp": "你手动添加的这些模组尚未安装到当前游戏中。",
+    "fromFile": "来自本机",
+    "noRelease": "未找到 aVIary 可以安装的版本",
+    "followAgain": "重新关注",
+    "testVersions": "接收测试版",
+    "testVersionsOff": "停止接收测试版",
+    "testVersionsHelp": "作者在 GitHub 上标记为预发布的版本。",
+    "noMod": "未找到模组。请检查链接是否正确，并确认作者在 Releases 中提供了 .zip、.asi、.dll 或 .luau 文件。",
+    "looking": "正在检查文件…"
   }
 }
