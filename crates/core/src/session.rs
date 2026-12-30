@@ -249,12 +249,7 @@ impl Session {
             && !index.builds.is_empty()
         {
             let mut b = default_builds();
-            for nb in index.builds {
-                match b.iter_mut().find(|x| x.id == nb.id) {
-                    Some(x) => *x = nb,
-                    None => b.push(nb),
-                }
-            }
+            catalog::merge_builds(&mut b, index.builds);
             return b;
         }
         default_builds()
@@ -381,7 +376,7 @@ impl Session {
         }
         if self.config.language.is_none()
             && let Some(l) = imp.language.as_deref().and_then(|lang| match lang {
-                "en" | "nl" | "ru" => Some(lang),
+                "en" | "nl" | "ru" | "de" | "es" | "fr" | "pt" | "pl" | "ja" => Some(lang),
                 "zh" | "zh-CN" | "zh-Hans" => Some("zh-CN"),
                 _ => None,
             })
@@ -702,6 +697,52 @@ mod tests {
         let d = detect::identify(&root.join("larp.exe"), &builds).unwrap();
         assert_eq!(s.add_detected(&d, Origin::Scan, None, None), native_id);
         assert_eq!(s.config.installs.len(), 1);
+    }
+
+    #[test]
+    fn play_starts_suspect_native_unless_its_launcher_manages_it() {
+        let t = tempfile::tempdir().unwrap();
+        let root = t.path().join("Suspect/native");
+        fs::create_dir_all(root.join("native")).unwrap();
+        for f in [
+            "suspect-native.exe",
+            "native/suspect-native.exe",
+            "native/suspect_native.dll",
+        ] {
+            fs::write(root.join(f), b"x").unwrap();
+        }
+        let mut s = Session::open_at(
+            t.path().join("home"),
+            Arc::new(Net::new().unwrap()),
+            Arc::new(SystemProbe),
+        )
+        .unwrap();
+        let builds = s.builds_offline();
+        let d = detect::identify(&root.join("native/suspect-native.exe"), &builds).unwrap();
+        assert_eq!(d.build_id, "suspect-native");
+        s.add_detected(&d, Origin::Manual, None, None);
+        let play = || s.play_target(s.target(&builds, None).unwrap());
+        // The starter, not the program it made: that one does not start by itself.
+        assert_eq!(play(), Some(root.join("suspect-native.exe")));
+        // Also with the online list an earlier run kept, which names no starter for this build.
+        let mut online = builds.clone();
+        online.iter_mut().for_each(|b| b.play = None);
+        let index = serde_json::json!({
+            "schema": 1, "generated": "2026-12-30T00:00:00Z", "builds": online, "mods": []
+        });
+        let cached = s.dirs.cache().join("official-index.json");
+        fs::create_dir_all(s.dirs.cache()).unwrap();
+        fs::write(&cached, index.to_string()).unwrap();
+        assert!(serde_json::from_str::<crate::model::Index>(&index.to_string()).is_ok());
+        let offline = s.builds_offline();
+        assert_eq!(
+            s.play_target(s.target(&offline, None).unwrap()),
+            Some(root.join("suspect-native.exe"))
+        );
+        let launcher = t.path().join("Suspect/launcher");
+        fs::create_dir_all(&launcher).unwrap();
+        fs::write(launcher.join("config.json"), b"{}").unwrap();
+        assert_eq!(play(), None);
     }
 
     #[test]

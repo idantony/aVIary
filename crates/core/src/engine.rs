@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 
 use serde::{Deserialize, Serialize};
 
@@ -16,7 +16,7 @@ use crate::error::{Error, Result};
 use crate::guess::PROXY_NAMES;
 use crate::library::{self, Item};
 use crate::model::{BuildDef, ModKind, ModVersion, compare_versions};
-use crate::net::{Http, Progress};
+use crate::net::{Cancel, Http, Progress};
 use crate::paths::{DataDirs, RootToken, Roots, TokenPath};
 use crate::rules::{self, Placement};
 use crate::state::{
@@ -58,6 +58,8 @@ pub struct Engine {
     pub dirs: DataDirs,
     pub http: Arc<dyn Http>,
     pub probe: Arc<dyn ProcessProbe>,
+    /// Set to stop a running download/apply: checked before it starts and between chunks.
+    cancel: Cancel,
 }
 
 /// The build an operation works on.
@@ -291,9 +293,30 @@ fn load_hash_memory_once(dirs: &DataDirs) -> PathBuf {
     memory
 }
 
+/// Sums the progress of downloads running side by side into one aggregate. Every slot's total must
+/// be known (a non-zero asset size); when any size is missing each download reports its own numbers
+/// instead (the caller gets `None` and falls back).
+fn aggregate_progress(done_by_slot: &[u64], totals_by_slot: &[u64]) -> Option<(u64, u64)> {
+    if done_by_slot.len() != totals_by_slot.len() || totals_by_slot.contains(&0) {
+        return None;
+    }
+    Some((done_by_slot.iter().sum(), totals_by_slot.iter().sum()))
+}
+
 impl Engine {
     pub fn new(dirs: DataDirs, http: Arc<dyn Http>, probe: Arc<dyn ProcessProbe>) -> Self {
-        Self { dirs, http, probe }
+        Self {
+            dirs,
+            http,
+            probe,
+            cancel: Cancel::new(),
+        }
+    }
+
+    /// Runs this engine with a cancel signal the UI can trip (`cancel_job`).
+    pub fn with_cancel(mut self, cancel: Cancel) -> Self {
+        self.cancel = cancel;
+        self
     }
 
     pub fn state(&self, t: Target) -> Result<InstallState> {
@@ -886,6 +909,7 @@ impl Engine {
                 version,
                 &v.asset,
                 progress,
+                &self.cancel,
             );
         }
         // One of the other files was used before: its copy is still in the library.
@@ -905,6 +929,7 @@ impl Engine {
             version,
             &v.asset,
             progress,
+            &self.cancel,
         )?;
         for alt in alts {
             if !item.placing().guess.uncertain {
@@ -912,7 +937,15 @@ impl Engine {
             }
             // The copy in the library is the file that did not fit: make room for the next one.
             crate::archive::remove_tree(&library::version_dir(&self.dirs, key, version))?;
-            item = library::ensure(self.http.as_ref(), &self.dirs, key, version, &alt, progress)?;
+            item = library::ensure(
+                self.http.as_ref(),
+                &self.dirs,
+                key,
+                version,
+                &alt,
+                progress,
+                &self.cancel,
+            )?;
             v.asset = alt;
         }
         Ok(item)
@@ -929,6 +962,7 @@ impl Engine {
         progress: Progress,
     ) -> Result<Report> {
         let (roots, mut state) = self.prepare(t)?;
+        self.cancel.check()?;
         // A large download that will not fit stops here, not halfway through unpacking.
         let bytes = self.download_bytes(catalog, steps);
         if bytes > crate::archive::LARGE_DOWNLOAD_BYTES
@@ -937,32 +971,79 @@ impl Engine {
         {
             return Err(Error::DiskFull);
         }
-        // Download and verify everything before touching the build.
+        // Download and verify everything before touching the build. The downloads run side by side
+        // (a mod with helpers, or a shared list, all come in at once); the results are matched back
+        // to the steps in order, and a helper that does not come in is no reason to leave its mod out.
         let mut items: BTreeMap<String, (Item, ModVersion)> = BTreeMap::new();
         let mut failed: Vec<&PlannedMod> = vec![];
-        for s in steps
-            .iter()
-            .filter(|s| matches!(s.action, Action::Install | Action::Update))
-        {
+        // Resolve every step's entry and version first: a step that is not in the catalog aborts the
+        // whole apply, exactly as before, and before anything is downloaded.
+        let mut to_fetch: Vec<(usize, ModVersion)> = Vec::new();
+        for (i, s) in steps.iter().enumerate() {
+            if !matches!(s.action, Action::Install | Action::Update) {
+                continue;
+            }
             let cm = catalog
                 .get(&s.key)
                 .ok_or_else(|| Error::NotFound(s.key.clone()))?;
-            let mut v = cm
+            let v = cm
                 .entry
                 .version(&s.version)
                 .ok_or_else(|| Error::NotFound(format!("{} {}", s.key, s.version)))?
                 .clone();
-            let item = match self.fetch_placeable(&s.key, &s.version, &mut v, progress) {
-                Ok(i) => i,
-                // An extension that does not come in is no reason to leave the mod itself out.
-                Err(_) if s.extension_of.is_some() => {
-                    failed.push(s);
-                    continue;
-                }
-                Err(e) => return Err(e),
-            };
-            items.insert(s.key.clone(), (item, v));
+            to_fetch.push((i, v));
         }
+        // One progress slot per download. When every asset size is known the slots are summed into a
+        // single aggregate (done, total); any unknown size falls back to each download's own numbers.
+        let sizes: Vec<u64> = to_fetch.iter().map(|(_, v)| v.asset.size).collect();
+        let done: Vec<AtomicU64> = (0..to_fetch.len()).map(|_| AtomicU64::new(0)).collect();
+        let results: Vec<(usize, Result<(Item, ModVersion)>)> = std::thread::scope(|sc| {
+            let handles: Vec<_> = to_fetch
+                .iter()
+                .enumerate()
+                .map(|(slot, (i, v))| {
+                    let done = &done;
+                    let sizes = &sizes;
+                    sc.spawn(move || {
+                        let s = &steps[*i];
+                        let mut v = v.clone();
+                        let per = move |d: u64, t: Option<u64>| {
+                            // `slot` is this download's place in `done`/`sizes`; `i` is the step.
+                            done[slot].store(d, Ordering::Relaxed);
+                            let now: Vec<u64> =
+                                done.iter().map(|x| x.load(Ordering::Relaxed)).collect();
+                            match aggregate_progress(&now, sizes) {
+                                Some((sum_done, sum_total)) => progress(sum_done, Some(sum_total)),
+                                None => progress(d, t),
+                            }
+                        };
+                        // Two steps naming the same key+version are serialised by `version_lock`
+                        // inside `fetch_placeable`.
+                        (
+                            *i,
+                            self.fetch_placeable(&s.key, &s.version, &mut v, &per)
+                                .map(|item| (item, v)),
+                        )
+                    })
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|h| h.join().unwrap_or_else(|p| std::panic::resume_unwind(p)))
+                .collect()
+        });
+        for (i, r) in results {
+            let s = &steps[i];
+            match r {
+                Ok((item, v)) => {
+                    items.insert(s.key.clone(), (item, v));
+                }
+                // An extension that does not come in is no reason to leave the mod itself out.
+                Err(_) if s.extension_of.is_some() => failed.push(s),
+                Err(e) => return Err(e),
+            }
+        }
+        self.cancel.check()?;
 
         let mut report = Report {
             extensions_failed: failed.iter().map(|s| s.name.clone()).collect(),
@@ -1912,27 +1993,49 @@ impl Engine {
             m: &'a InstalledMod,
             f: &'a FileRecord,
             path: PathBuf,
+            meta: Option<std::fs::Metadata>,
             kept: bool,
         }
+        let disabled = disabled_files(state);
         let checks: Vec<Check> = state
             .mods
             .values()
             .flat_map(|m| {
                 let dirs = &self.dirs;
-                m.files.iter().map(move |f| Check {
-                    m,
-                    f,
-                    path: current_copy(dirs, state, roots, m, f),
-                    kept: m.keep_on_update.iter().any(|k| lower(k) == lower(&f.path)),
+                let disabled = &disabled;
+                m.files.iter().map(move |f| {
+                    let (path, meta) = resolve_copy(dirs, state, roots, m, f, disabled);
+                    Check {
+                        m,
+                        f,
+                        path,
+                        meta,
+                        kept: m.keep_on_update.iter().any(|k| lower(k) == lower(&f.path)),
+                    }
                 })
             })
             .collect();
         let kind = |c: &Check| -> Option<ProblemKind> {
-            if !c.path.exists() {
-                Some(ProblemKind::Missing)
-            } else if c.kept {
-                None
-            } else if crate::crypto::sha256_file_seen(&c.path).ok().as_deref()
+            let fetched;
+            let meta = match c.meta.as_ref() {
+                Some(m) => m,
+                None => match std::fs::metadata(&c.path) {
+                    Ok(m) => {
+                        fetched = m;
+                        &fetched
+                    }
+                    Err(_) => {
+                        forget_missing(&self.dirs, state, roots, c.m, c.f, &c.path);
+                        return Some(ProblemKind::Missing);
+                    }
+                },
+            };
+            if c.kept {
+                return None;
+            }
+            if crate::crypto::sha256_file_seen_meta(&c.path, meta)
+                .ok()
+                .as_deref()
                 != Some(c.f.sha256.as_str())
             {
                 Some(ProblemKind::Changed)
@@ -2000,6 +2103,7 @@ impl Engine {
         progress: Progress,
     ) -> Result<Report> {
         let (roots, mut state) = self.prepare(t)?;
+        self.cancel.check()?;
         let m = state
             .mods
             .get(key)
@@ -2022,14 +2126,17 @@ impl Engine {
                     &m.version,
                     &v.asset,
                     progress,
+                    &self.cancel,
                 )?
             }
         };
         let mut report = Report::default();
+        self.cancel.check()?;
         let mut tx = Tx::begin(&self.dirs, &t.install.id, "fix")?;
         let mut updated = m.clone();
+        let disabled = disabled_files(&state);
         for f in updated.files.iter_mut() {
-            let p = current_copy(&self.dirs, &state, &roots, &m, f);
+            let p = current_copy(&self.dirs, &state, &roots, &m, f, &disabled);
             if p.exists() {
                 continue;
             }
@@ -2351,7 +2458,11 @@ impl Engine {
     pub fn play_target(&self, t: Target) -> Option<PathBuf> {
         let play = t.build.play.as_ref()?;
         let roots = t.roots();
-        let p = crate::paths::expand_build_template(&play.path, &roots.exe, &roots.root);
+        let at = |p: &str| crate::paths::expand_build_template(p, &roots.exe, &roots.root);
+        if play.unless.as_deref().is_some_and(|p| at(p).is_file()) {
+            return None;
+        }
+        let p = at(&play.path);
         if p.is_file() {
             return Some(p);
         }
@@ -2444,36 +2555,92 @@ fn check_enable_conflicts(state: &InstallState, m: &InstalledMod) -> Result<()> 
 
 /// Where a mod's own copy of a file is now: the name itself while the mod is on; while it is off,
 /// `.off`, or its parked copy when `.off` holds another mod's copy (or is missing and a parked one exists).
+/// For each lowercased token path, the keys of the disabled mods that have a file there.
+type DisabledFiles = HashMap<String, Vec<String>>;
+
+fn disabled_files(state: &InstallState) -> DisabledFiles {
+    let mut map: DisabledFiles = HashMap::new();
+    for m in state.mods.values().filter(|m| !m.enabled) {
+        for f in &m.files {
+            let owners = map.entry(lower(&f.path)).or_default();
+            if !owners.iter().any(|k| k == &m.key) {
+                owners.push(m.key.clone());
+            }
+        }
+    }
+    map
+}
+
+/// Where a mod's own copy of a file is now: the file itself while the mod is on; while the mod is
+/// off, `.off`, or its parked copy when `.off` holds another mod's copy (or is missing and a
+/// parked one exists). Also returns the metadata already read for the chosen path, when it was.
+fn resolve_copy(
+    dirs: &DataDirs,
+    state: &InstallState,
+    roots: &Roots,
+    m: &InstalledMod,
+    f: &FileRecord,
+    disabled: &DisabledFiles,
+) -> (PathBuf, Option<std::fs::Metadata>) {
+    let on = f.path.resolve(roots);
+    if m.enabled {
+        return (on, None);
+    }
+    let off = off_path(&on);
+    let parked = parked_path(dirs, &state.install_id, &m.key, &f.path);
+    if let Ok(meta) = std::fs::metadata(&parked) {
+        return (parked, Some(meta));
+    }
+    let off_meta = std::fs::metadata(&off).ok();
+    if off_meta.is_some() && off_taken_by_other(disabled, m, f, &off) {
+        return (parked, None);
+    }
+    (off, off_meta)
+}
+
+/// Drops cached hashes for a record whose copy is missing. For a disabled mod the resolved copy
+/// may be `.off` or parked, so the other places its file could have been cached under are dropped
+/// too; no files are statted here.
+fn forget_missing(
+    dirs: &DataDirs,
+    state: &InstallState,
+    roots: &Roots,
+    m: &InstalledMod,
+    f: &FileRecord,
+    resolved: &Path,
+) {
+    crate::crypto::forget_hash(resolved);
+    if !m.enabled {
+        let on = f.path.resolve(roots);
+        let parked = parked_path(dirs, &state.install_id, &m.key, &f.path);
+        crate::crypto::forget_hash(&on);
+        crate::crypto::forget_hash(&off_path(&on));
+        crate::crypto::forget_hash(&parked);
+    }
+}
+
 fn current_copy(
     dirs: &DataDirs,
     state: &InstallState,
     roots: &Roots,
     m: &InstalledMod,
     f: &FileRecord,
+    disabled: &DisabledFiles,
 ) -> PathBuf {
-    let on = f.path.resolve(roots);
-    if m.enabled {
-        return on;
-    }
-    let off = off_path(&on);
-    let parked = parked_path(dirs, &state.install_id, &m.key, &f.path);
-    if parked.exists() || (off.exists() && off_taken_by_other(state, m, f, &off)) {
-        parked
-    } else {
-        off
-    }
+    resolve_copy(dirs, state, roots, m, f, disabled).0
 }
 
 /// Whether the `.off` file at `off` is another switched-off mod's copy rather than `m`'s.
-fn off_taken_by_other(state: &InstallState, m: &InstalledMod, f: &FileRecord, off: &Path) -> bool {
-    let others: Vec<&FileRecord> = state
-        .mods
-        .values()
-        .filter(|o| o.key != m.key && !o.enabled)
-        .flat_map(|o| o.files.iter())
-        .filter(|g| lower(&g.path) == lower(&f.path))
-        .collect();
-    if others.is_empty() {
+fn off_taken_by_other(
+    disabled: &DisabledFiles,
+    m: &InstalledMod,
+    f: &FileRecord,
+    off: &Path,
+) -> bool {
+    let taken = disabled
+        .get(&lower(&f.path))
+        .is_some_and(|owners| owners.iter().any(|k| k != &m.key));
+    if !taken {
         return false;
     }
     let sha = sha256_file(off).ok();
@@ -2517,6 +2684,7 @@ fn toggle(tx: &mut Tx, roots: &Roots, m: &mut InstalledMod, enable: bool) -> Res
                 continue;
             }
             tx.mv(&from, &on)?;
+            seed_toggled(&on, f, keep);
         } else {
             if !on.exists() {
                 if !off.exists() && !parked.exists() {
@@ -2530,6 +2698,7 @@ fn toggle(tx: &mut Tx, roots: &Roots, m: &mut InstalledMod, enable: bool) -> Res
                 continue;
             }
             tx.mv(&on, &to)?;
+            seed_toggled(&to, f, keep);
         }
     }
     if enable {
@@ -2538,6 +2707,15 @@ fn toggle(tx: &mut Tx, roots: &Roots, m: &mut InstalledMod, enable: bool) -> Res
     m.enabled = enable;
     m.off_for = None;
     Ok(skipped)
+}
+
+/// Warms the hash cache for a file `toggle` just moved to `dest`. Only when `!keep` did `ours`
+/// hash the source and compare it with the record, so the recorded sha is known to match what is
+/// at `dest`; with `keep_on_update` the content may differ and seeding would hide that.
+fn seed_toggled(dest: &Path, f: &FileRecord, keep: bool) {
+    if !keep && !f.sha256.is_empty() {
+        crate::crypto::remember_hash(dest, &f.sha256);
+    }
 }
 
 /// Removes a mod's files (into the trash), except `keep`. Files whose hash changed go to backups.
@@ -3180,12 +3358,13 @@ fn relocate(
     }
     let mut files = vec![];
     let mut moved = vec![];
+    let disabled = disabled_files(state);
     for f in &m.files {
         let Some(np) = map(&f.path) else {
             files.push(f.clone());
             continue;
         };
-        let src = current_copy(dirs, state, roots, &m, f);
+        let src = current_copy(dirs, state, roots, &m, f, &disabled);
         let on = np.resolve(roots);
         let dst = if m.enabled {
             on.clone()
@@ -3408,4 +3587,206 @@ fn settle_once(
     }
     remove_empty_dirs(tx, state, roots)?;
     Ok(back_on)
+}
+
+#[cfg(test)]
+mod startup_perf_tests {
+    use super::*;
+    use std::fs;
+
+    fn rec(rel: &str, sha: &str) -> FileRecord {
+        FileRecord {
+            path: TokenPath {
+                root: RootToken::Mods,
+                rel: rel.into(),
+            },
+            from: String::new(),
+            sha256: sha.into(),
+            size: 1,
+        }
+    }
+
+    fn mod_with(key: &str, enabled: bool, files: Vec<FileRecord>) -> InstalledMod {
+        InstalledMod {
+            key: key.into(),
+            id: key.into(),
+            name: key.into(),
+            source: "test".into(),
+            version: "1.0.0".into(),
+            enabled,
+            kind: ModKind::Mod,
+            files,
+            claims: vec![],
+            requires: vec![],
+            extensions: vec![],
+            keep_on_update: vec![],
+            installed_at: "2026-01-01T00:00:00Z".into(),
+            how_to_use: BTreeMap::new(),
+            programs: vec![],
+            installer: None,
+            ini: vec![],
+            extras: vec![],
+            provides: vec![],
+            host: None,
+            off_for: None,
+            off_with: None,
+            spec: None,
+        }
+    }
+
+    /// The old full-state scan, kept as the reference for `off_taken_by_other`.
+    fn off_taken_old(state: &InstallState, m: &InstalledMod, f: &FileRecord, off: &Path) -> bool {
+        let others: Vec<&FileRecord> = state
+            .mods
+            .values()
+            .filter(|o| o.key != m.key && !o.enabled)
+            .flat_map(|o| o.files.iter())
+            .filter(|g| lower(&g.path) == lower(&f.path))
+            .collect();
+        if others.is_empty() {
+            return false;
+        }
+        let sha = sha256_file(off).ok();
+        sha.as_deref() != Some(f.sha256.as_str())
+    }
+
+    fn current_copy_old(
+        dirs: &DataDirs,
+        state: &InstallState,
+        roots: &Roots,
+        m: &InstalledMod,
+        f: &FileRecord,
+    ) -> PathBuf {
+        let on = f.path.resolve(roots);
+        if m.enabled {
+            return on;
+        }
+        let off = off_path(&on);
+        let parked = parked_path(dirs, &state.install_id, &m.key, &f.path);
+        if parked.exists() || (off.exists() && off_taken_old(state, m, f, &off)) {
+            parked
+        } else {
+            off
+        }
+    }
+
+    fn assert_same(dirs: &DataDirs, state: &InstallState, roots: &Roots) {
+        let index = disabled_files(state);
+        for m in state.mods.values() {
+            for f in &m.files {
+                assert_eq!(
+                    current_copy(dirs, state, roots, m, f, &index),
+                    current_copy_old(dirs, state, roots, m, f),
+                    "mod {} file {}",
+                    m.key,
+                    f.path
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn conflict_index_matches_the_full_scan_for_parked_and_off() {
+        let tmp = tempfile::tempdir().unwrap();
+        let roots = Roots {
+            exe: tmp.path().join("exe"),
+            root: tmp.path().join("exe"),
+            mods: tmp.path().join("exe").join("mods"),
+        };
+        fs::create_dir_all(roots.mods.join("shared")).unwrap();
+        let dirs = DataDirs::new(tmp.path().join("home"));
+        let install_id = "inst";
+
+        let sha_a = crate::crypto::sha256_bytes(b"copy a");
+        let sha_b = crate::crypto::sha256_bytes(b"copy b");
+        let f_a = rec("shared/X.dll", &sha_a);
+        let f_b = rec("shared/x.dll", &sha_b);
+        let a = mod_with("a", false, vec![f_a.clone()]);
+        let off_a = off_path(&f_a.path.resolve(&roots));
+        let on_a = f_a.path.resolve(&roots);
+        let parked_a = parked_path(&dirs, install_id, "a", &f_a.path);
+
+        let mut state = InstallState::new(install_id);
+        state.mods.insert("a".into(), a.clone());
+
+        // Only disabled mod a owns the path: `.off` is a's own copy even with a different hash.
+        fs::write(&off_a, b"copy b").unwrap();
+        assert_eq!(
+            current_copy(&dirs, &state, &roots, &a, &f_a, &disabled_files(&state)),
+            off_a
+        );
+        assert_same(&dirs, &state, &roots);
+
+        // Another disabled mod owns the same lowercased path, and `.off` has a's hash: a keeps it.
+        state
+            .mods
+            .insert("b".into(), mod_with("b", false, vec![f_b.clone()]));
+        fs::write(&off_a, b"copy a").unwrap();
+        assert_eq!(
+            current_copy(&dirs, &state, &roots, &a, &f_a, &disabled_files(&state)),
+            off_a
+        );
+        assert_same(&dirs, &state, &roots);
+
+        // Another disabled mod owns the path and `.off` is a different hash: taken by the other.
+        fs::write(&off_a, b"copy b").unwrap();
+        assert_eq!(
+            current_copy(&dirs, &state, &roots, &a, &f_a, &disabled_files(&state)),
+            parked_a
+        );
+        assert_same(&dirs, &state, &roots);
+
+        // The other mod being on does not take the `.off` copy.
+        state
+            .mods
+            .insert("b".into(), mod_with("b", true, vec![f_b.clone()]));
+        assert_eq!(
+            current_copy(&dirs, &state, &roots, &a, &f_a, &disabled_files(&state)),
+            off_a
+        );
+        assert_same(&dirs, &state, &roots);
+
+        // A parked copy wins regardless of the hash.
+        state
+            .mods
+            .insert("b".into(), mod_with("b", false, vec![f_b.clone()]));
+        fs::create_dir_all(parked_a.parent().unwrap()).unwrap();
+        fs::write(&parked_a, b"parked").unwrap();
+        assert_eq!(
+            current_copy(&dirs, &state, &roots, &a, &f_a, &disabled_files(&state)),
+            parked_a
+        );
+        assert_same(&dirs, &state, &roots);
+        fs::remove_file(&parked_a).unwrap();
+
+        // An enabled mod resolves to its active path.
+        let a_on = mod_with("a", true, vec![f_a.clone()]);
+        state.mods.insert("a".into(), a_on.clone());
+        assert_eq!(
+            current_copy(&dirs, &state, &roots, &a_on, &f_a, &disabled_files(&state)),
+            on_a
+        );
+        assert_same(&dirs, &state, &roots);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::aggregate_progress;
+
+    #[test]
+    fn aggregate_progress_sums_known_totals() {
+        assert_eq!(aggregate_progress(&[0, 0], &[10, 20]), Some((0, 30)));
+        assert_eq!(aggregate_progress(&[10, 5], &[10, 20]), Some((15, 30)));
+        assert_eq!(aggregate_progress(&[10, 20], &[10, 20]), Some((30, 30)));
+    }
+
+    #[test]
+    fn aggregate_progress_falls_back_on_unknown_or_mismatched_totals() {
+        // An unknown total (zero) means the aggregate cannot be computed.
+        assert_eq!(aggregate_progress(&[10, 0], &[10, 0]), None);
+        assert_eq!(aggregate_progress(&[0], &[0]), None);
+        // A slot/total mismatch is refused rather than summed wrongly.
+        assert_eq!(aggregate_progress(&[1, 2], &[10]), None);
+    }
 }

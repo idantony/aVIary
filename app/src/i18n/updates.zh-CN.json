@@ -8678,5 +8678,417 @@
   },
   "1c30c46d9bf461af23e07f4600d809ead3f3366434a357ff79bf6b7680dbab71": {
     "text": "住宅里现在会出现不同的狗，有会咬人的看门狗，也有喜欢亲近人的狗。新增保险盒和保险箱，保险箱可以强行打开，也可以用钥匙或密码开启。更多住宅装有警报器，部分配有无声警报。破门时住户会立即作出反应，还手的住户现在能打中你，被击昏的人会一直昏迷。关闭警报需要两秒。"
+  },
+  "c9469bc42877df929a26aaefb4d66f00ebebbf84497c43a862ca5798839c4bef": {
+    "text": "隐藏帮助提示，改进 PlayStation 手柄与 Larp More Better 支持。",
+    "summary": false
+  },
+  "bd49df93846f70860738ea1f7aa4e1f0510af8d2812ea363e71a1b80e728db1e": {
+    "text": "尚未在游戏中测试。现在不处理口袋为空的人，避免抢先标记已搜刮后使任务搜身提示消失；携带现金或弹药的任务尸体仍会自动搜刮。",
+    "summary": true
+  },
+  "2171f9d0e7a6bac7b774437842de581b80ff0ad5399acf0d9e1baa3ba84cd2d3": {
+    "text": "首次发布：把同一后备箱内未装满的藏匿袋合并，减少袋子数量并保留赃物。",
+    "summary": true
+  },
+  "5663903b217a025a741ccbef4b26cb0653442636cb1851ee163b0af3009bd92c": {
+    "text": "新增 9 家银行，每家 10 万至 22.5 万美元，3 个游戏日后补充。新增地图卡片、可选的简化钻孔与真实音效、简体中文及 Jason 钻孔；修复崩溃、存档重载及警卫报警问题。",
+    "summary": true
+  },
+  "d558c868213ee1ae9458b5b3809559d2576309431fbb2c6cfffca0066c08c574": {
+    "text": "修复首次使用 ATM 时出现原版界面的两种原因。更新前关闭游戏；从 1.0.1 及以后版本更新时先删除 packages/atm_mod，再解压新版本。",
+    "summary": true
+  },
+  "d39be79991c2f5919dfc7b2113e0a2658e8d9a21e63c606a1d8268d762f81150": {
+    "text": "修复部分运行器中预览覆盖武器轮每一页及名称的问题。需要游戏 1.0.2.1 与 VISE 1.0.0 以上；从 1.0.0 更新时先删除 packages/better_preview。",
+    "summary": true
+  },
+  "49bf51a3f6bcfd6c693cfa80eea86b21c78b1d72eb2123d5ad7c6206a68e46ff": {
+    "text": "Linux/PengVIn 2.1.0：新增双击方向键右或右箭头检查、三种模式、46 种船价、分项费用、倍率与逐船覆盖，以及实时报价和升级价格。",
+    "summary": true
+  },
+  "bb235284245b403bcb7244feda47936105d8598d562256af35af8dc6a100bd1c": {
+    "text": "可通过 ViceMenu 或 BurstFullAuto.ini 单独设置 Girardi ES18 的全自动射速，包含原始射速与多个 RPM 预设。",
+    "summary": true
+  },
+  "23043565153737085ece9d4edf18a1f1840c4b0fae2d8203f7d548109f7d3189": {
+    "text": "更可靠地识别读档后停在家中的车辆。若游戏仍保护该车，则阻止重复交付并保留车辆及后备箱；可通过已保存部件检查附近车辆，跳过不明确的匹配。",
+    "summary": true
+  },
+  "882d811e350ff5c3c0284c7e00399719f5cf2cfdefe200a45a41c77aafcf2096": {
+    "text": "2.4.0 包含主模组与可选 Glass Car Screen 应用；下载 CoilFSD-v2.4.0.zip 并解压至 VISE 的 bin 文件夹。",
+    "summary": true
+  },
+  "99160e3106a238ad9a24f0a375e552c0c93b0633e7187d2ec85964fc9c054bc6": {
+    "text": "新增 VISE 支持及安装说明；修复 Tequila 配合 VISE 时无法贴身跳舞，按住 RT 后更快开始跳舞。包含 1.1.0 的第二种舞姿和舞伴标记。",
+    "summary": true
+  },
+  "258d0088ce8245aa3b331c87717ea611666c12a7380c837f9baeb60c3c828d5b": {
+    "text": "新增 Nine1Nine/The Vault 风格的贴身舞，可在三家夜店中切换。舞伴新增粉色地图点和头顶标记；修复酒保显示跳舞提示的问题。",
+    "summary": true
+  },
+  "994037e94fc1cb7cdc3e0b47c165d2c3a51bb85f2bcb7d2e41ea4aaf2f0f4baa": {
+    "text": "首次发布：在夜店邀请他人跳舞，对方同意后跟随并与你共舞，包括 Jason 与 Lucia 风格的贴身舞。仅适用于故事模式。",
+    "summary": true
+  },
+  "45987d4cd9fdb9408e5ab781f903fff94e9b047affec9d00af173a8f2b1bf493": {
+    "text": "修复 Save Vault 对其他模组附加数据的存档完整性处理，并支持会转换游戏可执行文件的运行器。使用存档保险库的玩家建议更新。",
+    "summary": true
+  },
+  "71c907636140f8982ba7bf98ec99becd3ad54a0132720b9d9a0c40deef14d088": {
+    "text": "修正替换目标：Desert Eagle 现在替换 Fairview Kalinga .50，0.1.0 曾误替换 Duke 1922。用新文件覆盖旧文件即可更新。",
+    "summary": true
+  },
+  "80f580c8ed8cb9e4f28ed45f9ece73db2df02a369f5952099b58e49dac5a7662": {
+    "text": "首次发布：用镀铬 Desert Eagle .50 AE 替换 Duke 1922，包含活动套筒、扳机、名称、图标、音效及属性。后续 0.1.1 已修正替换目标。",
+    "summary": true
+  },
+  "fef9517609e15056ba3db0ff766a9f520efc00bf93e377b7b6e2a9066a192844": {
+    "text": "修复第三人称“回到车后”镜头反复摆向另一侧再返回的问题。",
+    "summary": true
+  },
+  "466c47d78f585f2d93d49cfaab22a3fafbf7c46150ebe450789db67b02ace641": {
+    "text": "第三次主要功能扩展正式命名为 3.0.0，加入第三人称镜头。内容与 0.1.4 相同，已有该版本无需更新。",
+    "summary": true
+  },
+  "09f6252e77306dbc06e12113c4828597b23aa1cea7b1c8667bc0f8eb354b6e20": {
+    "text": "第三人称镜头新增独立的刹车视野收窄与轻微下俯设置；在修改设置前保持原有行为。",
+    "summary": true
+  },
+  "47c38ba5a9ca405312c760d6e8c9451dbd831b8f6805e5b7631090b02314adef": {
+    "text": "新增第三人称镜头设置页；转弯时镜头可围绕车身旋转最多 25 度。",
+    "summary": true
+  },
+  "66951363eb95ec55d3215804c14b57f72fb8bab3cf62a099c8a1136c07968e4a": {
+    "text": "引擎盖镜头现在支持摩托车，改为挂在风挡、车把或相应车身部件上。",
+    "summary": true
+  },
+  "28b6ff25810638cfb78a73d346fb755d9a8dde9a3d8478e121655a168a40e479": {
+    "text": "新增 Nightrun 霓虹蓝转速表风格及样式选择器；转速与档位根据车速估算，游戏不直接提供这些数据。",
+    "summary": true
+  },
+  "10209bcf82e851a505df7d890ebc6413d4c57b77493ba312d6dc2a44a1cb21b2": {
+    "text": "首次公开发布：圆形速度表、km/h 或 mph、键盘和手柄设置面板，以及无需管理员权限的双语安装程序。",
+    "summary": true
+  },
+  "d97777238abe6d046336a29ba731354dca6e3438c04f2c04a744e660645eaf11": {
+    "text": "新增法语及可扩展语言支持；可跟随游戏语言或在设置中选择。现在可通过看向配送员打招呼、取餐及付款。",
+    "summary": true
+  },
+  "e91fdeb338c082382676ddaaa7d08320203fe0e415c47ded994e4bd65cc208a1": {
+    "text": "修复 LarpMoreBetter 0.9.1 配合 VISE 时无法启动，以及自由落体时衣服、帽子和眼镜漂浮的问题；新增更新脚本。",
+    "summary": true
+  },
+  "6a8e4384a50268ed9255dcd9c463bc93f9f1e44e61537b944fd4c285fda04575": {
+    "text": "可在 F3 菜单的 Look > Move 中移动速度表，支持方向键、手柄方向键及左摇杆，Enter/A 确认；位置不会超出画面。",
+    "summary": true
+  },
+  "660d58cf9eebc9edb0adfe0c6dab8b1287260f5960ecdaff19acf998eb66fde5": {
+    "text": "兼容 VISE 1.2，提前挂钩以防 Extras 菜单项消失；保留 VISE 1.0.0 支持，修复 Restore All 重复弹窗。",
+    "summary": true
+  },
+  "c0612e7aa7a4bd85bc0d3dec0b02d55892c3210cd802b8a69c225a794bfef525": {
+    "text": "新增 Tequila 1.0.0 Classic 等运行器测试支持；作者报告七种主要运行器可在约 10 至 14 秒启动，实际速度依环境而定。",
+    "summary": true
+  },
+  "990b3c5462795a53c6e0975dfb2647de74ab283f71562943ce75a61ed76ef698": {
+    "text": "新增鱼类订单手机应用：28 家餐厅、酒吧与商店发布订单，可同时接取最多 3 单，钓鱼交货并积累常客评价。",
+    "summary": true
+  },
+  "27ac4cc0a855aeabf5f407a62022674da9847ba8dc97841623d676ae9b679bc3": {
+    "text": "重整菜单，把常用设置集中到同一页，烟雾与 4.1.14 相同。12 月 30 日前下载过 4.1.15 的用户需重新下载，初版含两个不应出现的菜单组。",
+    "summary": true
+  },
+  "993af67ed8ad5dcabda2d082d33755d9e877a8980eadb5eb78e0a194c7193110": {
+    "text": "大幅更新 GPS Tools：新增定制路线、往返行程、完整手柄支持与自动驾驶相关功能。",
+    "summary": true
+  },
+  "34e59a08c4a47f2f40231a6137f2aabd7ca998dfeec0d82a634fb670d4e6db31": {
+    "text": "土耳其语补丁 1.0.4：新增 WingVIn 专用安装包。",
+    "summary": true
+  },
+  "00ee70a39cd75ceabb2435d1c53e91d4a2e176c3d906dffd3ff1e80918ae3d74": {
+    "text": "修正发行包未包含已合并修复的问题：1.2.10 包含通知对话分组及手机控制修复，避免安装后仍出现 1.2.8 风格界面。",
+    "summary": true
+  },
+  "ef116e6f95011d034a968835478e43bfffd686fcf90bdc14c337a70d70a332d2": {
+    "text": "使用 Neon City 图案替换通用 Android/铃铛图标；仓库及手机应用使用圆形裁剪，并重新渲染 128×128 游戏内图块。",
+    "summary": true
+  },
+  "93f24c2cc979130502c6e6dd0cc6fe5197807f44a499db85830f3f5470c4644f": {
+    "text": "使用 Neon City 图案替换通用 Android 图案；管理器图标和游戏内圆角透明图块取自同一原画。",
+    "summary": true
+  },
+  "c4214ef49689bf46c616c115a0042522777b1c0dc6b88f0102f5ace672a1a050": {
+    "text": "新增狙击枪独立水平和垂直陀螺仪灵敏度，以及左右反转选项。",
+    "summary": true
+  },
+  "a28d3e950c0af3d488b71956bc9f373251449ec2b719947aa36d60679aabfdee": {
+    "text": "修复车库房产门；恢复 Vodka Continued Native、Suspect Native 和 Tequila Native 的启动兼容性。Windows 安装程序的下载与更新暂时停用。",
+    "summary": true
+  },
+  "58123c83be02c3a0385f47e4c86ffcdaa161a56c02c3fe13adafece53ad09beb": {
+    "text": "修复酒店内 22 家酒吧的营业时间连带锁住酒店大门的问题。适用于游戏 1.0.2.1 与 VISE 1.2.1。",
+    "summary": true
+  },
+  "01cca3fa79c8186073a880f30f9999ae8109b1a0dbf02f658469a9829c3672e6": {
+    "text": "新增 Lucia 淋浴语音，包含 23 句台词。需游戏 1.0.2.1 与 VISE；包含裸露内容。",
+    "summary": true
+  },
+  "bd10979eac1ec07a485452dba7cd0e15f7b3a1421356dcebdb0bb5d42ff500b1": {
+    "text": "适用于游戏 1.0.2.1 与 VISE 1.0.0，安装 scripts 文件夹。包含裸露；普通 Leave 操作以及不搭配原身体模组使用仍未经实机确认。",
+    "summary": true
+  },
+  "3e97e829de13c9ed73c4df62376507d0625fb32d10d2568417a4ee3983978c7a": {
+    "text": "修复 Darner 配合 VISE 1.2.0 时从 F1 菜单重启后帽子和眼镜子菜单消失的问题。",
+    "summary": true
+  },
+  "c0f231fcba9a4397bc82817af6c758dc157055a1c5bb5595aa49f4765f5a86ad": {
+    "text": "新增随地使用原版理发、纹身、服装与改装店功能，可选择个人载具、保存武器，并扩展九种运行器支持。此为 alpha 版本。",
+    "summary": true
+  },
+  "2ab4803c5cf881c79457294147ba14dfa5584023d11e793de91261446074f113": {
+    "text": "新增可调节武器轮、电台轮、角色切换及 HUD 轮的全屏模糊强度，默认 0.35。",
+    "summary": true
+  },
+  "fa6574774da2a676714a8f1ba015a674ab9d68d06ae0ff35ceea7fe5a53ba85b": {
+    "text": "可让指定的原版 HUD 元素常驻显示，不绘制自定义覆盖层；默认常驻小地图时钟。",
+    "summary": true
+  },
+  "e5986dd28fd7acd10b62ed1586714580f1d048ea938d27ca83ad80f6e40b186d": {
+    "text": "新增灵敏小地图旋转，可调整 responsiveness，使步行与驾驶时小地图更及时跟随镜头转动。",
+    "summary": true
+  },
+  "3fa58f90b3223be53c685a68d9e3240ea2090298d05c6c914104e086c6946646": {
+    "text": "通知改为左上角卡片，避免遮挡小地图或 Kerosene 通知；不支持 2D 绘制时退回原通知方式。",
+    "summary": true
+  },
+  "f356eb6a939719dd6b4d41af84ac139ffac340ea4bffa85783db03760a07a5eb": {
+    "text": "每家银行新增独立地图标记，另提供可选的提高现金携带上限功能。适用于游戏 1.0.2.1 离线故事模式。",
+    "summary": true
+  },
+  "9c45554385a9da0e1740e312f9f09f7f79d12b493626d9246704796613af302c": {
+    "text": "新增 962 个地图地点，包括随机事件、战利品箱、载具生成点、隐藏包裹、彩蛋、衣物、武器与狩猎点；保留进度、笔记、游览与设置。",
+    "summary": true
+  },
+  "143d85b4b1273864b6d59d62a89e06d2f6a688db4a306cb15adf59179014f4f1": {
+    "text": "Leonida Interactive Map 的非官方法语衍生版 Leonida-Map-Tracker 1.50，基于上游 1.0.0 并沿用 MIT 许可。",
+    "summary": true
+  },
+  "aa4d78b649d73d201d377720021b4a0213b933a4373fdc67b3d4033b2021b23b": {
+    "text": "首次公开发布：游戏内手机导航，支持公交、火车、长途客车、步行、骑行与驾驶，提供实时到站信息和途中指引。",
+    "summary": true
+  },
+  "d8ed29f43ba4abc205059875477f7a2302df402130a27b5f3ab1814866f0a02c": {
+    "text": "新增 511 个营业场所，可通过手机选择、导航，并用现金或银行账户付款；安装程序区分 Classic 与 Native。",
+    "summary": true
+  },
+  "e91f930464113a9d7a9de6b2c46669b0ade178d542401ca5f18aff79c04dc593": {
+    "text": "启动提示现在显示用户自行设置的菜单键，修正原来固定写 F4 的问题；改进巴西葡萄牙语。",
+    "summary": true
+  },
+  "6530155fe44a3087bae1f8eca932f2cb40248f4b6ecdb0f358fe8155cbf837e1": {
+    "text": "作者原文（中文）：\n\n### DLSS 5 帧生成闪屏与多后端崩溃修复、头顶字幕稳定性与真暂停连续性升级\n\n从 v1.2.2 或更早版本直接升级即可，保留现有配置与字幕库。\n\n- **修复 DLSS 5 帧生成下电台 DJ 与警用频道偶发闪屏**：`DComp` 覆盖层将窗口资格与当前帧有无字幕解耦，游戏前台活跃期间不再因电台或警频句间停顿反复 `SetRoot(None)` 与 `SW_HIDE`/`SW_SHOWNOACTIVATE`，消除旧帧暴露与 DWM iFlip ↔ MPO 反复切换闪烁；恢复显示改为先绘制/清屏再显示，并将 `PauseWatch` 阈值放宽至 900 ms、警频失联脉动降至 4 Hz，同时保证游戏暂停隐藏后不会被渲染线程顶回。\n- **修复三明治原生 + DLSS 5 下切换 `vicehook` / `single_swapchain` / `layered` 后端易崩溃**：\n  - `vicehook`：`present_dx12` 检测到 `sl.dlss_g.dll` / `nvngx_dlssg.dll` 时自动跳过 `D3D11On12` `presentRegister` 钩子并无缝回退像素纹理通道；加入静态回调门控防注销 UAF、`ReleaseWrappedResources` 与释放包装资源前后双 `Flush()` 保 `ResizeBuffers` 安全，以及 5 秒限频重试；`VicehookRenderer` 将纹理释放改为延迟 8 帧回收（防 DLSS 帧生成多帧在途 GPU UAF）并将警频板重绘降至 4 Hz。\n  - `singl",
+    "summary": false
+  },
+  "46b4fb5bfeb239c291178867c89abc9cdad9a8640256f18deaf40bdf7c46cee4": {
+    "text": "首次发布：烧胎烟雾更浓，持续时间延长至原来的三倍。",
+    "summary": true
+  },
+  "bd48078e0e7804f9c6054e80d0147b1656e767ff7f4f6796c49d6cb5667a622d": {
+    "text": "首次发布：MakeWay 高速公路交通让行功能。安装前请核对作者说明及兼容性。",
+    "summary": true
+  },
+  "5b3342dc538d6725b8d27f379b7ef97158cb4e7ae7cb78cf03ba0466bdbaae34": {
+    "text": "新增 Xbox、PlayStation 与 Switch 手柄识别、原生按键提示、双摇杆轮盘导航，以及透明径向界面和连续服装浏览。",
+    "summary": true
+  },
+  "41c6882beade1e0cf4717a981b99589b935bbde78ab7780735dcbdfc93817c60": {
+    "text": "支持 Save Garage 的 SGBODY1- 身体代码，可应用于当前角色并随存档保存；Take the Body Code Off 可关闭所有身体滑块。操作前请手动存档。",
+    "summary": true
+  },
+  "66726df789cd9aa5ad6451bce7f4a8dbc6cff36169282939f991f780913a9876": {
+    "text": "修复未连接方向盘时每五秒搜索设备造成的卡顿；仅在启动后的前 30 秒尝试几次搜索。",
+    "summary": true
+  },
+  "86aed83c6931f876a33ba6c4eb7e449abe12e6f77bdda8e142e28ca035e2d2fd": {
+    "text": "发布便于安装的打包构建；仍可从仓库自行编译 NativeQuit，详情见作者安装说明。",
+    "summary": true
+  },
+  "87bb75eff3e2b716eb9b8c5f39f17bb48925582a461c5e5b9b6fe551c791a7ea": {
+    "text": "发布便于安装的打包构建；仍可从仓库自行编译 NativeTransmission，详情见作者安装说明。",
+    "summary": true
+  },
+  "b7e96c93470f55525211f3e548a2f77ad7cb25c7ee13f3fa64e256606c2d5fd3": {
+    "text": "修复安装 nModMenu 后 Tequila Native 无法启动的问题。适用于 Xbox Series/GDK PC 1.0.2.1 单人游戏。",
+    "summary": true
+  },
+  "91132d677f21201de5f48ef94be48e7e4f5d6cdae7d56a054e58c3199b87a3eb": {
+    "text": "飞机与直升机可飞至 5000 米高度；安装和兼容性请核对作者说明。",
+    "summary": true
+  },
+  "8857b642696af1b1affe446fb515a75e47253ec081748bb3e7b6823d17c2987b": {
+    "text": "Fun 菜单新增僵尸城市生存，无限波次、街头商店、命中与击杀积分，以及普通、困难、噩梦三种难度和独立纪录。",
+    "summary": true
+  },
+  "7426f873c292cbc29976c48648d4a4b2013accf1969edb51c19b22a29f1feba2": {
+    "text": "同时提供 VISE 与 ViceHook 版本，请只安装一种。修复 ViceHook 下道路及两项镜头检查；作者尚未亲自实机测试该版本的 ViceHook 支持。",
+    "summary": true
+  },
+  "c55ac6ded27976cad81ea228453753b288241c6dc398900ebc2abbcba41843b0": {
+    "text": "游戏 1.0.2.1 故事模式错误修复版，建议 VISE 0.9.10 及以上。关闭游戏后把 open_carry.asi 放入相应插件目录。",
+    "summary": true
+  },
+  "2aa6152e50d95b7ce6e9f71737a610eeefbdc3278e729211a71e0b291b87cf06": {
+    "text": "作者原文（中文）：\n\n1.新增游戏内暂停菜单原生设置页（“警察生态优化”），支持直接热修改各项参数，并提供严格模式与一键总日志开关（默认关闭）。\r\n\r\n2.前置框架同步升级至最新版 VISE 1.2.2\r\n\r\n3.修复开启 Mod 后世界贴图与远景 LOD 加载变慢的问题，优化远距保活默认配置，并修复保活目标与测试车辆跨脚本无法安全卸载的残留泄漏。\r\n\r\n4.NPC 通缉圈与脱离警察视野后的地图搜索圈改为调用游戏原生双层红圈，同时支持 3D 地图高楼建筑正常遮挡，效果与玩家原生通缉圈一致。\r\n\r\n5.精简报案屏幕提示，仅保留游戏原生 HUD 提示与关闭两档开关，并将提示文案调整为“他人犯罪行为已被上报”。\r\n\r\n6.修复被通缉路人在玩家跑远后会停在原地发呆不动的问题。\r\n\r\n7.修复警察击倒嫌疑人后叫来的救护车只把尸体放地上就开走、不播抬担架带走动画的问题。\r\n\r\n8.修复 NPC 被打倒（布娃娃硬直）时被误清通缉的问题，改为仅击倒失能或死亡才清除。\r\n\r\n9.修复警察与帮派大规模火拼结束后，可能卡死后续 NPC 通缉与路人报警的问题。\r\n\r\n10.大幅优化多模块扫描开销，减少不必要的实体轮询，缓解帧数波动与掉帧。\r\n\r\n11.重做 PageDown 测试生成功能,现在会生成一名无敌持枪NPC无差别攻击所有目标方便测试，同时可以看看在PEO加持下的警察会如何应对，再按一次取消无敌后即可重新生成。",
+    "summary": false
+  },
+  "46332f047ee612a0d40e3ef10cc261815e95f9f4f79a9b72ace048195ab41bf5": {
+    "text": "新增昼夜 HUD 模式与布局，改进 Native 渲染器和截图，修复手柄、转向灯及镜头初始化，并平滑刹车时轮胎反馈。",
+    "summary": true
+  },
+  "ba0665b51e21b9149f62c9fad9c2295a236fdc383ec33c17bdedd48382054fcb": {
+    "text": "修复通过 VIper 管理器安装后手机缺少 Sunshine 应用的问题；Linux/PengVIn 版仍在测试中。",
+    "summary": true
+  },
+  "c75bbc2a5aa35ac662f1a7f812b0602a844e1884062e2cf5e04e06c037c3770f": {
+    "text": "新引擎音频系统扩展至全部 149 个内燃机配置，涵盖日用车、皮卡、超跑、摩托车和 ATV。",
+    "summary": true
+  },
+  "52196aa6a37a26e86391cb3e2867a8fa5a43a8c5abc6d92cd904548d5aa20940": {
+    "text": "地图路线不再覆盖原版顶部及左侧面板；不再被任何存档使用的路线会自动归档。",
+    "summary": true
+  },
+  "86b0ea7cb0d807deb39eb43c4367630ee50f54bb6a4930e413c761f4a225ffd6": {
+    "text": "修复搭线小游戏中左摇杆无法平滑移动的问题。适用于 Windows x64、游戏 1.0.2.1。",
+    "summary": true
+  },
+  "c8c8d3e31912843a389bacffb212287bcb35121f71bab228a57125fb13439dbc": {
+    "text": "撤销预订时记录原始响应、连续次数和失败检查，便于诊断问题 #10；Victory Bogdy 3.4.1 上的原因尚未确认，预订与付款保护不变。",
+    "summary": true
+  },
+  "ec45e0403f6ad7e10ee135cd148c8b191b69d0f347234267e26c7adb3120cac2": {
+    "text": "首次发布：为摩托车提供藏匿袋与相应拾取及标记功能，具体操作请核对作者说明。",
+    "summary": true
+  },
+  "bb16c372a2ca019c72bbc228317b344fa071f9dd65c9764d11ba127f0bdddcc1": {
+    "text": "管理袋子界面改用原版风格及袋子、赃物、动物图片；新增容量与毒品、珠宝、赃款价值面板。",
+    "summary": true
+  },
+  "a7e00f8756f2a87cd28f8f36273ad496348475e6f41ab4f35763b66ca67d59a9": {
+    "text": "武器店新增适用于手枪、突击步枪、霰弹枪及狙击枪的非致命弹药，与 22 种特殊武器一并出售，可通过原版武器轮切换。",
+    "summary": true
+  },
+  "9440ba1a619f440b2471fee79b162bcc5ea111b802af9ea63a08040e5045cd0b": {
+    "text": "在原版武器店购买 Coil Shocker 和 Flare Gun 及其弹药；此模组继承 Coil Shocker Shop。请核对作者对 VISE 和游戏版本的要求。",
+    "summary": true
+  },
+  "7386a685d983fea71f10c85ddba3c2fafa8b0f8707e657a10f80238dc8edea0f": {
+    "text": "在原版武器店购买 Coil Shocker 和 Flare Gun 及其弹药；此模组继承 Coil Shocker Shop。请核对作者对 VISE 和游戏版本的要求。",
+    "summary": true
+  },
+  "20e726dbbe4f6cf5b42f2efdd0d5443a8c4e585cd6300ca4369a4965efb2b15a": {
+    "text": "扩展冲刺、跳跃、攀越，以及原版轮盘中的武器、瞄具与装备使用区域限制；必须已经拥有选择的物品。",
+    "summary": true
+  },
+  "38893e5927e292445e960e473d8d7c06df157d4f9a6984a0a6f10fd2b367a3b2": {
+    "text": "新增电台、播客、警用频道及多数电视和手机视频的法语字幕，另补充 90 段视频与部分西班牙语短句。",
+    "summary": true
+  },
+  "783194adf64f49f18dbe0ae8d148078d709ff6deb455a75bfa7984ed2c6f34a0": {
+    "text": "支持 Tequila 0.8.1；修复切换电视频道后旧字幕残留。Tequila Native 支持已包含但尚未测试。",
+    "summary": true
+  },
+  "179910f1030500731ab1e8694e3c191b10a4dd483acd5d98157a793eb314b856": {
+    "text": "时间流速现可放慢至二十分之一或加快至十倍；可一次性设置任意时刻或跳至 18:30 日落，随后恢复正常计时。",
+    "summary": true
+  },
+  "3c5c80af7f3fc685ce0f25c4423eec99999a351641049ab1ee3c59a214e43387": {
+    "text": "修复拖拽人物时血迹跟不上或多次拖拽后消失的问题，是 1.3.0 的小型修复更新。",
+    "summary": true
+  },
+  "714e3cab3251afdda8a985791ff380b9915d5853dc6772faa011d654c6e6bf94": {
+    "text": "首次发布：TradeIn 武器出售功能，可比较武器轮估值与枪店报价，详情见作者说明。",
+    "summary": true
+  },
+  "433ef687e99c1ae0a86b94be10bc79e7b6fc38732379df3876e13b317351ab78": {
+    "text": "首次发布：可按需训练 Jason 与 Lucia 的力量、体能和专注，也可从满技能开始。",
+    "summary": true
+  },
+  "dda8d1965dc1e2006b3aa97c1c56c87709b1468672447aa9803b4a032f952d8b": {
+    "text": "换装时身旁伙伴可随机换成其已有服装；也可关闭随机模式，改为在玩家衣柜之后显示伙伴衣柜。",
+    "summary": true
+  },
+  "5993f9ca50d701f368ce0704949964915bfcb9defd5bd40464a78e133c31b4c1": {
+    "text": "内置 BOB RU 车牌自动修复，在车辆存入和取出时识别并修复占位注册信息，同时保留已有数据。",
+    "summary": true
+  },
+  "ceac52264689ec8e587fa46ad215efb10c23247ec892641917a8e034970e6f02": {
+    "text": "需 VISE 1.2.0 以上（ABI 1.11）。新增屏幕中央光标瞄准、智能车辆吸附、原生遥控驾驶及相关修复。",
+    "summary": true
+  },
+  "ec946826ca8ca12b4d114e08e19ac1415c6b29d1bc75d7a10b12c34f3cfd70fe": {
+    "text": "首次发布：为已保存车辆提供照片、完整属性与比较条等预览功能，详情见作者说明。",
+    "summary": true
+  },
+  "a5786b46e45859ecb3c0ada8a686c329d2ddf4aba551a0034ecefb2f5c1c7bef": {
+    "text": "警察标记按状态显示：红色表示看见玩家，红蓝闪烁表示通缉中但未看见玩家，蓝色表示未通缉且未看见玩家；另有可选设置文件。",
+    "summary": true
+  },
+  "5247908d4394579dfdcfe1214ce3f4d819a78d6bcdf99be25031a89d9927e04c": {
+    "text": "修复部分建筑附近（尤其 Key Lento）崩溃，兼容 Suspect Native，椅子不再移动；完成或重做酒店、旅馆、教堂、农舍与郊区住宅等内部场景。",
+    "summary": true
+  },
+  "9af5a8a053a753f8b0237f41230962731e1a570dd6099d25adb15e91e6a9ad86": {
+    "text": "改进十二套住宅布局，每间厨房配备炉具；四处过高前门新增台阶，并增加植物种类。",
+    "summary": false
+  },
+  "19b4ae1d4f935a2084dcc778b949c80bf095e090992b687df60f9c21ab36f03b": {
+    "text": "重做全部 32 处商店：沿墙货架、更大柜台和收银员工、带厨房的餐馆及更逼真的改装店。",
+    "summary": false
+  },
+  "6875f3d4727882633f983b2c0bcca28e90275b4e5865836118fc5279eaaa3b80": {
+    "text": "修复 VODKA Continued Native 下初始化、手柄 HUD、自定义灯光及警笛问题，保留旧渲染器兼容性。建议关闭光线重建以避免频闪拖影；先移除独立 Make Way。",
+    "summary": true
+  },
+  "20147a5dfdced7eb09eb3bd04e27cec3827e51562f33fad98ffa0b070096a46e": {
+    "text": "十二套家具齐全住宅新增停车场或独立车库，车辆及车牌、改装、燃油、损坏等可持久保存；新增手动维修、喷漆、换轮圈与洗车，保留住宅、租约及存档。",
+    "summary": true
+  },
+  "5bcfa370cd3428dbb4d821d49fba68af48ae13a6b52b7ff3f46ca908184922a5": {
+    "text": "VCL Desktop 新增自更新按钮及失败回退；检查更新需用户先同意，每天最多一次，点击 Update 后才下载。模组和 Studio 与 0.1.1 相同，住宅、租约与存档不变。",
+    "summary": true
+  },
+  "adaa564b500b0b123f4a260395d5a9b5816880a072631d4387a4c89e68730de6": {
+    "text": "新增 Tequila 支持、面部动作记录，修复 Windows 缩放超过 100% 时镜头旋转异常。最终 0.1.5 尚未经游戏内完整测试，请保留项目与片段备份。",
+    "summary": true
+  },
+  "3d97a84dd0eb592d23b106f4c7f0c5df49217795b7a2bfe1a96f6150c4f91893": {
+    "text": "修复部分蓝牙 PlayStation 手柄在保险箱和炉具无响应；方向键右执行第一项，X/Square 执行第二项。修复切换运行器后住宅丢失，可通过 Bring My Things Over 导入已有资料。",
+    "summary": true
+  },
+  "9fd458b5185d1c095fa8949e246b0250b774b4cb6adcfb22f6b55b132bcb79d6": {
+    "text": "修复 Native 运行器下手柄对模组页及退出确认无响应、输入穿透、标题页残留和重复退出菜单，以及错误附着到内存副本导致菜单项缺失。",
+    "summary": true
+  },
+  "de4d0fee36821dd575c7d2d642c40275459ef5ef3dad42607a49ff7cc1293c49": {
+    "text": "适用于 Xbox Series 1.0.2.1。关闭游戏后使用 ViceHook-0.38.0-windows-x64.zip 的安装程序更新；ViceMenu 的 Keys 页可修改控制台和热重载键，Delete 可停用按键。",
+    "summary": true
+  },
+  "f473b1e28c4ae599984b8dbbcf7483fdd57f29ed5186c53269ceb66f94df000d": {
+    "text": "整合 2.4.9 之后的更新：房产与企业持久 ID、员工智能安排、Fish Audio 支持及大型存档性能改进；位置匹配使用已验证 ID、别名、坐标和类型。",
+    "summary": true
+  },
+  "7d3ffe8bce2fe0c30900aee493880a6de836cfd6f20f9972f2e1e60c3dd02697": {
+    "text": "新增 GPS 转向导航、指示灯、改进速度表、船速节数、清除通缉与热度、车辆注册、移除追踪器及公平竞赛；公平竞赛默认关闭游戏追赶加成。",
+    "summary": true
+  },
+  "df545c9e56a10a8ee3d3d42ee1543d79b03a005445b34d554bf9b5deabffea30": {
+    "text": "修复发行 DLL/ASI 的 Windows 版本资源和安装程序可靠性问题，改进 Tequila、Clancy、Darner 等 Native 兼容性。完整变更以作者原文为准。",
+    "summary": true
+  },
+  "2d6ec9f49ac412eaa63beddf840b6b2e754e4e00442ff8aba25314b28078b467": {
+    "text": "新增将其他人物脸部、身体或完整外观应用到 Jason/Lucia，并保留衣服；新增牙饰预览、菜单音效、原版衣柜集成及命名套装，改进安装与更新脚本。",
+    "summary": true
   }
 }

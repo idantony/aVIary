@@ -6,7 +6,7 @@ import { api, compareVersions, latestVersion, modSummary, tr, type Text } from '
 import { checkedRegistry, extraText, modDescription, releaseTranslation, usageText } from '../i18n/catalog'
 import { OriginalText } from '../components/OriginalText'
 import { buildName, modFit, modStatus, useCatalog, useInstalled, useRefresh } from '../hooks/data'
-import { useFlow } from '../flow/context'
+import { useFlow, useToggles } from '../flow/context'
 import { LOCAL } from '../addMod'
 import { hostLabel, issuesPage, modLink } from '../links'
 import { TrustBadges } from './Discover'
@@ -74,6 +74,7 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
   const catalog = useCatalog()
   const installed = useInstalled()
   const flow = useFlow()
+  const toggles = useToggles()
   const refresh = useRefresh()
   const mod = catalog.data?.mods.find((m) => m.key === modKey)
   const [picked, setPicked] = useState<string | null>(null)
@@ -212,7 +213,14 @@ export function ModPage({ modKey, onBack }: { modKey: string; onBack: () => void
                 <span className="muted small">{t('mod.ownInstaller')}</span>
               ) : (
                 <span className="row">
-                  <Toggle checked={im.enabled} label={e.name} onChange={(on) => flow.setEnabled(im.key, im.name, on)} />
+                  <Toggle
+                    checked={im.enabled}
+                    label={e.name}
+                    busy={toggles.pending.has(im.key)}
+                    onChange={(on) => {
+                      if (!toggles.pending.has(im.key)) flow.setEnabled(im.key, im.name, on)
+                    }}
+                  />
                   <strong>{im.enabled ? t('common.on') : t('common.off')}</strong>
                 </span>
               )}

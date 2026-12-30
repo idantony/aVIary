@@ -219,6 +219,9 @@
   "mymods": {
     "title": "My mods",
     "empty": "No mods yet. Have a look in Discover.",
+    "search": "Search My Mods",
+    "noResults": "No results for \"{{query}}\"",
+    "clearSearch": "Clear search",
     "updateAll": "Update all",
     "updating": "Updating {{name}} ({{n}} of {{total}})",
     "updateAvailable": "Update available",
@@ -368,6 +371,7 @@
     "game_running_named": "Your game is still open ({{names}}). Close it first, the launcher too, then try again.",
     "network": "We can't fetch the mod list right now. Your installed mods keep working.",
     "download_corrupt": "The download was damaged or has changed. Nothing was installed.",
+    "download_changed": "This mod's file is not the one that was checked. Its maker has probably replaced it. Nothing was installed. Refresh the mod list in Discover, or try again later.",
     "bad_signature": "We couldn't verify the mod list, so we're not using it.",
     "unsafe_archive": "This mod's files look unsafe, so we didn't install it.",
     "conflict": "This mod can't be on together with another mod.",
@@ -380,7 +384,8 @@
     "other": "Something went wrong.",
     "sources": "Some mod sources could not be loaded.",
     "not_a_mod": "There is no mod in here that aVIary can place. Choose a .zip, .asi, .dll or .luau. Unpack a .rar or .7z first.",
-    "github_limit": "GitHub is not taking more questions for now. Try again within an hour."
+    "github_limit": "GitHub is not taking more questions for now. Try again within an hour.",
+    "cancelled": "Cancelled."
   },
   "appUpdate": {
     "title": "aVIary {{version}} is here",

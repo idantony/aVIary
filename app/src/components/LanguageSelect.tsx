@@ -20,6 +20,12 @@ export function LanguageSelect({ value, onChange }: Props) {
       <option value="en" lang="en">English</option>
       <option value="nl" lang="nl">Nederlands</option>
       <option value="ru" lang="ru">Русский</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="es" lang="es">Español</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="pt" lang="pt">Português (Brasil)</option>
+      <option value="pl" lang="pl">Polski</option>
+      <option value="ja" lang="ja">日本語</option>
     </select>
   )
 }

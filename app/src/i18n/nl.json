@@ -219,6 +219,9 @@
   "mymods": {
     "title": "Mijn mods",
     "empty": "Nog geen mods. Kijk eens bij Ontdekken.",
+    "search": "Zoek in Mijn mods",
+    "noResults": "Geen resultaten voor \"{{query}}\"",
+    "clearSearch": "Zoekopdracht wissen",
     "updateAll": "Alles bijwerken",
     "updating": "{{name}} bijwerken ({{n}} van {{total}})",
     "updateAvailable": "Update beschikbaar",
@@ -368,6 +371,7 @@
     "game_running_named": "Je spel staat nog open ({{names}}). Sluit het eerst, ook de launcher, en probeer dan opnieuw.",
     "network": "We kunnen de modlijst nu niet ophalen. Je geïnstalleerde mods blijven gewoon werken.",
     "download_corrupt": "De download was beschadigd of is veranderd. Er is niets geïnstalleerd.",
+    "download_changed": "Het bestand van deze mod is niet het bestand dat gecontroleerd is. Waarschijnlijk heeft de maker het vervangen. Er is niets geïnstalleerd. Vernieuw de modlijst bij Ontdekken, of probeer het later opnieuw.",
     "bad_signature": "We konden de modlijst niet controleren, dus gebruiken we hem niet.",
     "unsafe_archive": "De bestanden van deze mod zien er onveilig uit, dus we hebben hem niet geïnstalleerd.",
     "conflict": "Deze mod kan niet samen met een andere mod aan staan.",
@@ -380,7 +384,8 @@
     "other": "Er ging iets mis.",
     "sources": "Sommige modbronnen konden niet geladen worden.",
     "not_a_mod": "Hier zit geen mod in die aVIary kan plaatsen. Kies een .zip, .asi, .dll of .luau. Een .rar of .7z pak je eerst uit.",
-    "github_limit": "GitHub laat nu even geen vragen meer toe. Probeer het binnen een uur opnieuw."
+    "github_limit": "GitHub laat nu even geen vragen meer toe. Probeer het binnen een uur opnieuw.",
+    "cancelled": "Geannuleerd."
   },
   "appUpdate": {
     "title": "aVIary {{version}} is er",

@@ -246,7 +246,10 @@
     "kept": "已保留版本",
     "runsOn": "通过 {{host}} 运行",
     "replacedBy": "更新后将由 {{name}} 替代",
-    "offFor": "{{host}} 启用期间停用"
+    "offFor": "{{host}} 启用期间停用",
+    "search": "搜索我的模组",
+    "noResults": "没有找到“{{query}}”",
+    "clearSearch": "清除搜索"
   },
   "settings": {
     "title": "设置",
@@ -380,7 +383,9 @@
     "other": "出现错误。",
     "sources": "部分模组来源未能加载。",
     "not_a_mod": "未找到 aVIary 能安装的模组。请选择 .zip、.asi、.dll 或 .luau 文件。请先解压 .rar 或 .7z 压缩包。",
-    "github_limit": "已达到 GitHub 的请求次数上限，请稍后重试。通常一小时内即可恢复。"
+    "github_limit": "已达到 GitHub 的请求次数上限，请稍后重试。通常一小时内即可恢复。",
+    "download_changed": "此模组文件与已审核的版本不同，作者可能替换了文件。未安装任何内容。请在“发现”中刷新模组目录，或稍后重试。",
+    "cancelled": "已取消。"
   },
   "appUpdate": {
     "title": "aVIary {{version}} 已发布",

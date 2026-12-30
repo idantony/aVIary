@@ -12,6 +12,8 @@ pub enum Error {
     HashMismatch { expected: String, actual: String },
     #[error("download has the wrong size: expected {expected} bytes, got {actual}")]
     SizeMismatch { expected: u64, actual: u64 },
+    #[error("download is larger than {} MB", .max >> 20)]
+    TooLarge { max: u64, actual: u64 },
     /// The comments service said no; the text is its own short name for why.
     #[error("comments: {0}")]
     Community(String),
@@ -31,6 +33,8 @@ pub enum Error {
     GithubLimit(String),
     #[error("the disk is full")]
     DiskFull,
+    #[error("cancelled")]
+    Cancelled,
     #[error("no permission to write to {0}")]
     ReadOnly(PathBuf),
     #[error("folder not found: {0}")]
@@ -57,16 +61,17 @@ impl Error {
         match self {
             Error::GameRunning(_) => "game_running",
             Error::Network(_) => "network",
-            Error::HashMismatch { .. } | Error::SizeMismatch { .. } => "download_corrupt",
+            Error::HashMismatch { .. } | Error::SizeMismatch { .. } => "download_changed",
             Error::Community(_) => "community",
             Error::BadSignature => "bad_signature",
-            Error::UnsafeArchive(_) => "unsafe_archive",
+            Error::UnsafeArchive(_) | Error::TooLarge { .. } => "unsafe_archive",
             Error::Invalid(_) => "invalid",
             Error::Conflict(_) => "conflict",
             Error::NotFound(_) => "not_found",
             Error::NotAMod(_) => "not_a_mod",
             Error::GithubLimit(_) => "github_limit",
             Error::DiskFull => "disk_full",
+            Error::Cancelled => "cancelled",
             Error::ReadOnly(_) => "read_only",
             Error::FolderMissing(_) => "folder_missing",
             Error::Other(_) | Error::Json { .. } => "other",
