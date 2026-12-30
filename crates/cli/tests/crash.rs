@@ -43,11 +43,16 @@ fn snapshot(dir: &Path) -> BTreeMap<String, String> {
 }
 
 fn fixture() -> Fixture {
+    fixture_with_runner("aviary-crash-fixture.exe")
+}
+
+fn fixture_with_runner(runner: &str) -> Fixture {
     let tmp = tempfile::tempdir().unwrap();
     let root = tmp.path().to_path_buf();
     let build = root.join("Crashy");
     fs::create_dir_all(build.join("bin")).unwrap();
-    fs::write(build.join("bin/larp.exe"), b"fake").unwrap();
+    let exe = build.join("bin").join(runner);
+    fs::write(&exe, b"fake").unwrap();
     fs::write(build.join("bin/xinput1_4.dll"), b"foreign loader").unwrap();
 
     let zp = root.join("mod.zip");
@@ -126,17 +131,22 @@ fn fixture() -> Fixture {
         forks: None,
         external_stats: None,
     };
+    // The CLI checks process names across the whole machine. Give the signed
+    // fixture its own runner so a real game cannot collide with the fake build.
+    let mut builds = aviary_core::catalog::default_builds();
+    let mock = builds.iter_mut().find(|b| b.id == "larpcity").unwrap();
+    mock.exe = vec![runner.into()];
+    mock.processes = mock.exe.clone();
     let index = Index {
         schema: 1,
         generated: "2026-12-12T00:00:00Z".into(),
-        builds: aviary_core::catalog::default_builds(),
+        builds,
         mods: vec![entry],
     };
     let (sk, pk) = crypto::generate_keypair();
     aviary_core::catalog::write_signed_index(&index, &sk, &root.join("dist")).unwrap();
 
     let home = root.join("home");
-    let exe = build.join("bin/larp.exe");
     let mut cfg = AppConfig {
         official_index_url: Some(file_url(&root.join("dist/index.json"))),
         ..Default::default()
@@ -177,6 +187,18 @@ fn cli(f: &Fixture, args: &[&str], failpoint: Option<&str>) -> (i32, String) {
             String::from_utf8_lossy(&out.stderr)
         ),
     )
+}
+
+#[cfg(windows)]
+#[test]
+fn running_fixture_blocks_deploy_before_writing() {
+    let this_test = std::env::current_exe().unwrap();
+    let f = fixture_with_runner(this_test.file_name().unwrap().to_str().unwrap());
+    let before = snapshot(&f.build);
+    let (code, out) = cli(&f, &["install", "big"], Some("9"));
+    assert_eq!(code, 3, "{out}");
+    assert!(out.contains("game_running"), "{out}");
+    assert_eq!(snapshot(&f.build), before);
 }
 
 #[test]
