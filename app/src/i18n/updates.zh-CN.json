@@ -9406,5 +9406,29 @@
   "5fce8939dfa445bcac4ba604b92265346622366b5a1f8b8eb733d4d8b7185291": {
     "text": "再次点击地图可添加途经点，最多 8 个。按住鼠标键可把途经点插入绕路最少的位置，点击已有途经点可移除。Stops 页可按最短路线排序、清空路线，或设置仅按住 T 时允许点击添加，也可禁用点击添加。Routes 页的 Avoid the police 默认开启，在绕路不太远时避开红色通缉区和脱离警方视线后的搜索圈。支持查找枪店、加油站、车库等 19 类地点，可前往最近的一处，或将绕路最少的一处加入路线。",
     "summary": true
+  },
+  "5ed36563f91407752a5b38ece540b9165ac904f802a18ef6cc75d5d1e8577731": {
+    "text": "现在，设为上锁的住宅会锁上所有门。上一版的别墅从不上锁，其他很多住宅也只锁了部分房门。想让所有住宅都能自由进出，可设置 locked_homes = 0。",
+    "summary": false
+  },
+  "dde4e05483337a8402a095f4fc68e5338721c15de05fb324c4ea4b13c1d01d3f": {
+    "text": "支持 161 More Homes 扩展中的 16 栋别墅和豪宅。修复快速往返大型别墅时游戏可能闪退、游戏启动较慢时模组加载过晚，以及靠近部分墙面时墙壁变绿的问题。首次启动会重新生成全部内容，请启动两次游戏。",
+    "summary": false
+  },
+  "6c037ca5fb0cb23a4d9cf91a4fd1db19c621b06cba11100401cbc21b66ecc1a0": {
+    "text": "一栋别墅的正门原本只剩一个洞，现在已装回双扇大门。",
+    "summary": false
+  },
+  "7648d6fb6251efcfa37c74c8894668cb3c26bf85fea8758d00998f50f8dcec28": {
+    "text": "本次推出 16 栋别墅和豪宅，其中 14 栋为新增，另有 2 栋经过重新设计。室内设有挑高大厅、宽阔的楼梯和带中岛的厨房。其他住宅也修复了部分门口被挡住、靠近墙面时墙壁变绿的问题。",
+    "summary": false
+  },
+  "97ba5d0dcbea3fa0c261a73ed88c201cc2406a49ad1ee64c522cc47c2367f8a1": {
+    "text": "修复部分门口被挡住、靠近墙面时墙壁变绿的问题。商店本身没有改动。",
+    "summary": false
+  },
+  "3e3f6c099117de3ae1a05a97a44387b4df9deda65750ac6d2c5d49900796c200": {
+    "text": "适用于 Xbox Series 版 v1.0.2.1（PE 时间戳 1794606036）。修复了插件添加大量菜单页时 ViceMenu 可能崩溃或 Plugins 页面空白的问题，受影响的版本为 0.38.1 及更早版本。作者在检查代码时发现了这个问题，尚未收到用户报告。\n\n安装或升级前先退出游戏。下载 ViceHook-0.39.0-windows-x64.zip，解压后双击 install.bat。若提示选择菜单，按 Enter 选用 Kerosene。在 Linux 或 Mac 上，请在解压目录中运行 sh install.sh。\n\n如需手动安装，请将 bin/ViceHook.dll、bin/ViceLua.asi、bin/ViceLuau.asi、bin/ViceJS.asi 和 bin/ViceModSdk.asi 复制到所用兼容层的 mods 文件夹。需要菜单时还可复制 bin/ViceMenu.asi。官方目录中的说明末尾已截断。",
+    "summary": true
   }
 }
