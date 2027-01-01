@@ -614,5 +614,10 @@
   "Adults only. Close the game and press Open OStimGTA Installer. Check that the folder is the one with OStimGTA.asi, untick updating OStimGTA.asi (aVIary does that) and press Install / Update. In the game, press ; or LB + RB on a controller to open the menu.": "仅限成年人。关闭游戏，点击「打开 OStimGTA 安装程序」。确认所选文件夹内有 OStimGTA.asi，取消勾选更新 OStimGTA.asi 的选项（此文件由 aVIary 更新），再点击 Install / Update。游戏中按分号键（;）或手柄 LB + RB 打开菜单。",
   "Take out your phone and open Curbside, or press Numpad + (Num Lock on). At a dealership, stand next to a car that is for sale and hold Y to buy it. You can change the keys in the app, under Settings, Key bindings.": "拿出手机打开 Curbside，或在开启 Num Lock 后按小键盘加号键（Numpad +）。在汽车经销商处，站到待售车辆旁并按住 Y 即可购买。可在应用的 Settings → Key bindings 中修改按键。",
   "Put your weapon away. Tap jump, tap it again and keep holding to take off, or press K. L3 or Left Shift makes you faster. Hold B or Left Ctrl until you touch the ground to land. All buttons are on the mod's page.": "先收起武器。按一下跳跃，再按一次并持续按住即可起飞，也可按 K。按 L3 或左 Shift 加速。按住 B 或左 Ctrl，直到接触地面即可降落。全部按键说明见模组页面。",
-  "Put your character in the game with VicePeds first, then just move. With Kerosene the settings are under Addons, ViceDynamics.": "先用 VicePeds 将角色加入游戏，然后正常移动即可。使用 Kerosene 时，可在 Addons → ViceDynamics 中调整设置。"
+  "Put your character in the game with VicePeds first, then just move. With Kerosene the settings are under Addons, ViceDynamics.": "先用 VicePeds 将角色加入游戏，然后正常移动即可。使用 Kerosene 时，可在 Addons → ViceDynamics 中调整设置。",
+  "Wait 45 seconds without touching anything. The settings are in the VISE menu, under Extensions & Custom Menus, AFK Screen.": "不进行任何操作，等待 45 秒即可。设置位于 VISE 菜单的 Extensions & Custom Menus → AFK Screen。",
+  "Turn on Focus Mode. Press End to switch the markers off and on. With Kerosene: F4, Addons, FocusLoot.": "开启专注模式后，按 End 可关闭或开启标记。搭配 Kerosene 时，按 F4，再进入 Addons → FocusLoot。",
+  "Press O (controller: RB + D-pad down) to switch it on or off. Take out your phone and open Horizon for the perks, records and settings.": "按 O 或在手柄上按 RB + 方向键下即可开关。拿出手机并打开 Horizon，可查看加成、纪录和设置。",
+  "Adults only. Open the wardrobe and choose the Body Studio tab. The sliders and the other options are described on the mod's page.": "仅限成年人。打开衣柜并选择 Body Studio 标签页。滑块和其他选项的说明见模组页面。",
+  "It works by itself. The setting Top Size is in Immersive Bodies.": "自动生效。Top Size（上衣尺寸）设置位于 Immersive Bodies 中。"
 }

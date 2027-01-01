@@ -9658,5 +9658,181 @@
   "08b3379bced8d728dd95e5496b0e7b98757d5aa0bbf4b5ee829780ac08e88658": {
     "text": "**VISE v1.2.6**（2027-01-01）\n\n修复了 v1.2.5 在 VODKA-RDNA、Steam、Darner 和 Tequila Native 上切换加载画面时可能卡住的问题。D3D12 原位更新界面图片时只锁定已启用的目标队列，避免不同队列的 ExecuteCommandLists 调用互相阻塞（#732、#733）。\n\n运行器切换到由 CreateSwapChainForComposition 创建的 DirectComposition 交换链（OutputWindow == NULL）时，现在可以重新绑定，并正确释放旧的 HWND 交换链（0x80070005，#718）。\n\n修复了 DX12 菜单无法正确显示中文、日文、韩文及其他非 ASCII 字符的问题（#726、#731）。目录中的原文到此处截断，未列出崩溃日志修复的细节。",
     "summary": true
+  },
+  "84b2d02ac5e4123dd68bf760cb73c05927d526af6e6b248c2ef8da6cca118ac6": {
+    "text": "为 GTA VI 提供霓虹风格的待机画面，显示本次游玩的统计、杰森与露西娅的整个故事进度，以及达成的里程碑。\n\n内容与 1.0.1 相同，仅修正了模组内部的版本号。模组已迁移至此仓库。\n\n需要在 larp-more-better 上运行 GTA VI 1.0.2.1，并安装 VISE 1.2 或更新版本。\n\n安装：关闭游戏，将 ZIP 中的 scripts 和 plugins 文件夹复制到 LarpMoreBetter/bin，然后启动游戏。"
+  },
+  "c99531b5bdd9289e47b361de0e6e05873eceaffe478b9ff2645dd2708ca5d337": {
+    "text": "这是 1.10.0 之后的正式版，同伴现在可以关闭商店安保、对付守卫、开门并清空收银机。\n\n**安装时所有功能默认关闭，需要自行设置。** 打开暂停菜单，选择 Better Crims，再启用所需功能。参见[开关设置说明](https://github.com/OHHIM/Better-Crims#set-it-up)。\n\n自 1.10.0 起新增：\n- 在同伴菜单中按 R2 打开 Crims 页面，集中查看本模组的所有指令。\n- 同伴可关闭警报并取走监控录像带。\n- 可选择处理警报、录像带或守卫。\n- 同伴会负责约一半的守卫并向他们发出警告。此后的处理说明在原文中截断。",
+    "summary": true
+  },
+  "fdb0a53d901036dad3af667b5d6b7897a7b66443038dd2990582db4845c8ec24": {
+    "text": "**请先备份故事模式存档。** Curbside 会花费游戏内金钱，售出的车辆也会永久失去。\n\n- 新增 18 款摩托车，从小巧的 Nimbe 到 Carbon RS，在 New Cars 下设有独立页面。出售方式与汽车相同，也包括在 Pay 'n' Spray 登记的赃车。\n- 新增德语、法语、西班牙语和葡萄牙语。默认跟随游戏语言，也可在 Settings → General 中选择。\n- 新增高级 GPS 追踪器，售价 $2,500，比普通款更容易找回车辆。已有普通款可花 $1,500 升级。\n- 找回被盗车辆时，可能有一至三人在等着你，需要做好交战准备。相关说明的后半句在原文中截断。",
+    "summary": true
+  },
+  "c24a537e6e5e043156e981af77d39f957b653d76267c367b54d1d8d4df7e6a4e": {
+    "text": "**请先备份故事模式存档。** Curbside 会花费游戏内金钱，售出的车辆也会永久失去。\n\n### 修复\n- 修复售出车辆的图标可能残留在地图上，以及售出车辆可能阻碍下一次叫车的问题。在部分电脑上，每次卖车后都会出现此问题，直到重启游戏才恢复。\n\n### 更新方法\n关闭游戏，解压 `Curbside-1.1.1.zip`，将其中的 `plugins` 和 `scripts` 文件夹覆盖到原位置。车辆、出售列表和设置均会保留。若地图上仍有旧图标，重启游戏后就会消失。"
+  },
+  "7373edf51d1e08fb0b9d1d9ed83e0f1f6be24af75d6ed0bb4c56a2496fafef2d": {
+    "text": "**请先备份故事模式存档。** Curbside 会花费游戏内金钱，售出的车辆也会永久失去。\n\n- 劫匪不再全都使用同一种手枪，掏出的武器更难预料。\n- 站在买家旁边时，打开应用会直接进入交易页面。\n- 地图标记会说明是谁在等待，例如显示“Car buyer: Bravado Bogan”，不再只写“Objective”。被盗车辆的标记也会显示车名。\n- 可在 My Listings 中安装 GPS 追踪器，无需返回 Sell a Car。\n- 车辆页面先显示车辆资料，再将所有可选操作集中列在下方。\n\n从 1.0 更新：关闭游戏，解压 `Curbside-1.1.zip`，将 `plugins` 和 `scripts` 文件夹覆盖到原位置。原文在随后说明车辆、出售列表与设置保留情况时截断。",
+    "summary": true
+  },
+  "020e012558799e96e9275fea5368bc8efc02a89e29437bd32d59e6dfd69f5c14": {
+    "text": "Curbside 首个公开版本，可在 GTA 6 故事模式中通过手机，或 Leonida 各地的 11 家车行买卖汽车。\n\n**请先备份故事模式存档。** Curbside 会花费游戏内金钱，售出的车辆也会永久失去。\n\n- 手机应用提供 158 款新车，以及每个游戏日更新的二手车。\n- 11 家车行支持购买眼前展示的车辆。\n- 可选择次日早晨免费送达，或支付 $250 加急配送。\n- 可卖给车行，也可与城里的私人买家见面交易。\n- 可自定义按键、买家到达速度、抢劫发生频率，以及是否显示地图图标。\n- 提供车辆历史、GPS 追踪器，以及可能并不可靠的买家。\n\n安装前需关闭游戏。后续解压说明已截断，未提供完整压缩包文件名。",
+    "summary": true
+  },
+  "0a14dd76fd7423c21b5440d073b98540eac00e70d3f3d194ac2ec750a4c6d057": {
+    "text": "**0.5.5 更新：Tomas 回家了**\n\n- **Key Lento 的 Tomas**：实验功能，仅在 Key Lento、使用露西娅且开启对应开关后生效。默认关闭。在后续完善和修补前，动画可能出现异常。\n- **True Canon Endings**：新增选项，默认关闭，让自由游玩阶段遵循你自己的故事结局。\n- 修复暂停菜单能打开却不响应按键的问题。\n- 修复加载后 Key Lento 会短暂显示为被毁状态的问题。\n- 存档会保留故事原有的住所状态，因此即使不使用此模组，住所也能保持正确。"
+  },
+  "47bc8b07ca0a7f7533d1200ae99c6930bea3d3a0a9b4ae9d58c885c317b169f6": {
+    "text": "- 修复 v3.0.0 新出现的问题：使用 NVIDIA 显卡运行 Vodka Continued 时，速度表可能缺失一半。\n- 修复显示速度表期间更改分辨率或切换 HDR 时可能出现的罕见故障。作者在测试中发现此问题，尚无用户报告。\n- 现在可在 Windows 的“属性 → 详细信息”中查看 `drivehud.dll` 的名称、版本和制作信息。\n\n已在 Vodka Continued v1.1.6 Beta 1（1440p、4K）和 larp-more-better v0.9.1（1440p）中测试，并在 Vodka Continued v1.1.4、Suspect、clancy-larp 和 Victory Bogdy 中做过简短测试，均使用 NVIDIA RTX 5070。**尚未在 AMD 或 Intel 显卡上测试，HDR 也仅在作者自己的测试程序中测试。**\n\n安装或更新部分的下载文件名已截断，无法据此确认完整文件名。",
+    "summary": true
+  },
+  "31f7057605318e0727d3a84887f7f8cf1b1db641cd2695661cceff9effa60208": {
+    "text": "Florinida FR 1.1.0 增加巡逻内容、13 种新警情、AI 搭档、警笛控制盒、六种语言，并支持更多运行器。\n\nWindows x64 可使用 **FlorinidaFR-Setup-1.1.0.exe** 安装或更新。手动安装包为 **Florinida-FR-1.1.0.zip**。两者均包含配套 HUD 和 VIbrant FR，设置与记录会保留。\n\n- 新增 13 种警情：警员倒地、持机枪男子、追捕、交通拦停协助、重罪车辆拦停协助、毒品交易、家庭纠纷、安危检查、陷入危机的人员、司机被困的车祸、路怒、街头抢劫及劫车。\n- 巡逻时可遇到超速、闯红灯、蛇行、逆行、违规掉头、爆胎等情况。此处原文仍在继续，但目录中已截断。",
+    "summary": true
+  },
+  "c9af2d6cb598ef761e4af910bd0fafd5958086bb3c6fd6a1fc710ad11f2993a9": {
+    "text": "### FocusLoot v3.1.3\n- 修复有时无法隔墙识别物品的问题。新增 `WallQuery`，默认值为 `1`：开启专注模式时，每 `150 ms` 主动查询玩家周围 `20 m` 内最多 `512` 个已加载物体，补查没有原生高亮提交的现金、药物、已确认保险箱或锁箱、珠宝和收藏品。\n- 补查结果与原生高亮自动去重。每次刷新快照时，自动移除已拾取或已卸载的物品。\n- 启动校验新增 3 处短距查询函数指纹，总计 27 处。若可选查询校验未通过，自动回退为纯原生高亮模式。\n- 在 `FocusLoot.ini` 中设置 `WallQuery=0`，再按 `Insert` 重载插件，即可切回纯原生高亮模式。\n- 仓库默认说明 `README.md` 已改为简体中文，包含 ViceHook / Kerosene 前置安装教程。英文文档位于 `README.en.md`。",
+    "summary": true
+  },
+  "a6066f5bc2256726c8ec05037c4d51ee85cb5230a7c02ed843f2b68418a255d5": {
+    "text": "[下载 Windows x64 版](https://github.com/blakceyes/FocusLoot/releases/download/v3.1.2/FocusLoot-v3.1.2-win64.zip) · [SHA-256 校验](https://github.com/blakceyes/FocusLoot/releases/download/v3.1.2/SHA256SUMS.txt) · [英文文档](https://github.com/blakceyes/FocusLoot/blob/v3.1.2/README.md) · [简体中文文档](https://github.com/blakceyes/FocusLoot/blob/v3.1.2/README.zh-CN.md)\n\n### FocusLoot 3.1.2\n- 可在 Kerosene 中或通过 `RadiusMeters` 将 HUD 显示范围设为 **5–1000 米**，默认仍为 60 米，已有设置会保留。要高亮哪些物品仍由游戏决定，FocusLoot 不扫描游戏世界。\n- 场景拥挤时，已显示的标记保持位置，其他候选物品轮流显示。随后关于附近物品的说明已截断。",
+    "summary": true
+  },
+  "c591458d27baa72b33e7fabd4d28c921f91fdeab4bcee03438e49f940794ef6c": {
+    "text": "**下载：** [`FocusLoot-v3.1.1-win64.zip`](https://github.com/blakceyes/FocusLoot/releases/download/v3.1.1/FocusLoot-v3.1.1-win64.zip) · [`SHA256SUMS.txt`](https://github.com/blakceyes/FocusLoot/releases/download/v3.1.1/SHA256SUMS.txt)\n**文档：** [英文](https://github.com/blakceyes/FocusLoot/blob/main/README.md) · [简体中文](https://github.com/blakceyes/FocusLoot/blob/main/README.zh-CN.md)\n\n- Kerosene 扩展菜单新增 `Language / 语言` 选项，支持双语游戏内菜单。默认选择 `Auto (Kerosene)`：Kerosene 设为 `zh-CN` 时显示简体中文，其他语言设置下显示英文。原文在其他语言设置的说明末尾截断。",
+    "summary": true
+  },
+  "84b36a961c43834e7416776f2c1f95ad66a9137fea0e3c70cf5d242c301a6d11": {
+    "text": "**[下载 Windows x64 插件 FocusLoot-v3.1.0-win64.zip](https://github.com/blakceyes/FocusLoot/releases/download/v3.1.0/FocusLoot-v3.1.0-win64.zip)**\n\n进入单机故事模式的专注模式后，隔墙显示原版已识别的现金与密码（浅绿）、药物（紫色）、保险箱与锁箱（金色）和重要物品（天蓝）。可选四角框或菱形，也可显示距离。\n\n- 适用于 VODKA Windows x64 移植版（Xbox 1.0.2.1），需要 [ViceHook 0.14.2](https://github.com/0x000NULL/vicehook/releases/tag/v0.14.2)。\n- 解压并将 `FocusLoot.asi` 放到 `mods` 文件夹，与 `ViceHook.dll` 同目录。升级时保留已有的 `FocusLoot.ini`。\n- 安装可选的 [Kerosene 0.13.5-alpha](https://github.com/ACDevkit/Kerosene/releases/tag/v0.13.5-alpha) 后，按 **F4 → 扩展 → FocusLoot · 专注拾取** 调整显示范围、物品类别和标记样式。按 **End** 临时切回原版。\n\n显示范围默认 60 米，可调至 5–120 米。识别范围由游戏决定。插件无法确认药物的售价，原版持续高亮的空保险箱也可能保留标记。",
+    "summary": true
+  },
+  "404b843e5aac2251e4fa3462881fc58fb59fbe56a58c44ce3480ab87dd8f319d": {
+    "text": "**ForzaVICE v2.2.0**\n\n- 新增警察追逐模式：HUD 红蓝闪烁，实时提供 ×1.5 倍率加成。telemetry.luau、scoring.luau、ring_canvas.luau 和 hud.luau 中的相关逻辑以 4 Hz 只读查询 GET_PLAYER_WANTED_LEVEL / LAW::GET_WANTED_SCORE。被通缉时，整个 HUD 从 Forza 黄色切换为交替闪烁的红蓝 LED 警灯效果。\n- 新增可选的 Rust 原生配套应用，用于每月前 100 名在线排行榜。\n- 车手排行榜分为 Total Score（总分）与 Best Chain（最佳连锁）两个标签页。\n- 新增 VIP 车手 Amnesia 和 Kushamne，固定列在最后，标记为 12。\n\n原文在警灯效果的固定字体说明处截断，后续内容未提供。",
+    "summary": true
+  },
+  "f61e0b9f3086f47dff5ff11e9f74afd7a06f4bdc3b7e6bcbd2ca2e09313b5caa": {
+    "text": "**ForzaVICE v2.1.2**\n\n这是性能热修复，消除了技巧提示出现时的卡顿。作者已在 GTA VI 1.0.2.1、VISE 1.2+ 中验证运行流畅。\n\n- hud.luau：字体大小固定为 14、15、23/25、34、52，不再随弹出动画缩放，避免技巧提示、倍率弹跳或横幅出现时，ImGui/DX12 重建 TTF 字体图集并阻塞渲染线程。\n- ring_canvas.luau：启动时预先划分倍率徽章的像素，只更新约 1,400 个外围边框像素。相关说明在此截断。",
+    "summary": true
+  },
+  "433f544339cbe61159f9ecf22fb97ae3929442ccd9bbe15f1abc420d74abb7ae": {
+    "text": "**ForzaVICE v2.1.1**\n\n适用于 GTA VI 1.0.2.1 离线故事模式，需 VISE 1.2+。修复 Horizon 手机应用相互干扰的问题，并为动态排行榜新增一位 VIP 车手。\n\n- app_phone.luau 改用 VISE 专用的三参数自定义应用入口 vise.gameui.phone.app_add(name, label, icon_key)，不再复制原版短信应用（3729526791）。打开短信或其他原版手机应用不会再打开 ForzaVICE，打开 Horizon 也不会在后台启动短信应用。\n- 打开应用后增加 4 个 tick 的输入保护，防止在 Horizon 图标上按 Enter / A 时误触第一行选项。\n\n原文在下一节标题处截断，未提供新增车手等后续详情。",
+    "summary": true
+  },
+  "2beb68d7ae9cc3d68b1796225d7981c8e4b46022987c26ff987870878a241ba0": {
+    "text": "**ForzaVICE v2.1.0**\n\n这是面向 GTA VI 1.0.2.1 离线剧情模式的维护与内容更新，需 VISE 1.2+。\n\n- 重要修复：phone_clone_pool.luau 改用 GTA VI 1.0.2.1 的真实原版应用 ID，使 Horizon 图标正确显示在 3D 手机主屏幕中。\n- UIEVENTS 事件偏移从 +16 修正为 +8，确保可靠地打开和退出 Horizon 应用。\n- 两轮载具与 ATV/四轮摩托新增技巧：抬起前轮、以后轮行驶（Wheelie）、刹车时抬起后轮（Stoppie）、后空翻、前空翻和 360° 旋转。\n\n原文在飞机与直升机新增技巧列表的首项处截断，未提供具体项目及后续内容。",
+    "summary": true
+  },
+  "7152aa5af468cff7a8d2b7f24319f91e3e3d6bb67b350d3e1123ff5da4493000": {
+    "text": "**ForzaVICE v2.0.0**\n\n为 GTA VI 离线剧情模式加入《极限竞速：地平线》式技巧连锁，需 VISE 1.2+。\n\n- Forza 风格 HUD：浮动得分、带递减计时的倾斜倍率徽章、每次显示一个技巧提示，以及心跳式 Skill Song。\n- 提供 10 种技巧、6 种组合和 6 项可解锁加成。每项加成都同时要求累计入账分数和最佳连锁成绩达标。\n- Horizon 原生应用直接绘制在真实 3D 手机屏幕上，渲染目标为 690×1206，不使用 2D 叠加。设置按档位调整。\n- 支持 10 种语言：fr、en、es、de、it、pt、nl、pl、tr、ru。Lumina 音效默认音量为 16%。\n- 无剧透排行榜包含 GTA VI 角色及 Vakco、Octet、Sw3tch、t12lve。只读取一次章节信息，不写入存档。\n\n原文在下载文件名 ForzaVICE-Setup- 处截断，未提供完整文件名及后续内容。",
+    "summary": true
+  },
+  "04c61108a77f22d94fe81f2a50605269c962e22a46fe7fce4d60ae9fe2a41d60": {
+    "text": "**Homestead 0.6.1**\n\n- 驾驶自己的 P-996 LAZER 时不再遭警方追捕。储物处可存放物品并逐渐装满。新增 36 件免费的新年物件。\n\n更新前请关闭游戏并备份存档。使用 [Homestead Installer](https://git.gtahub.st/seven/homestead-installer/releases/latest) 时，直接打开安装程序即可。\n\n**从 0.5.8 或更早版本手动更新时，仅需执行一次以下操作。** 先另行备份自己的图片，仅删除 mods/Homestead 内的 pictures、properties 和 pets 三个文件夹，不要删除其他内容，然后解压新版 ZIP。\n\n原文在 Linux 用户需要替换的文件名开头 homes 处截断，未提供完整操作说明，请勿据此猜测文件名。",
+    "summary": true
+  },
+  "dc1aa7517bb7ab2603598434fa0880b44ee6ccc47584a27b35163823272d9dc3": {
+    "text": "请将 Android 应用更新至 build 103，并同时更新插件。现在可从待机状态打开交互式 GPS 地图、保存地点，并在更换载具后继续沿路线导航。Camera Pro 和图库的操作也已更新。锁屏会等待壁纸加载完成后再显示 iFruit。\n\n管理器只安装插件。可选的触控辅助功能需使用独立安装程序。在 Proton 上，请等待 HUD 稳定后再打开手机。原生 Windows 环境尚未验证。"
+  },
+  "34c6e0dfb83729ce4843dfc12ea1b3205e70a754372119ccc938db78ef2dd7e0": {
+    "text": "**Immersive Bodies 1.5.3-r99**\n\n适用于 Leonida 1.0.2.1 和 VISE，基于 fxceless 的 [VICBBE 1.5.3](https://github.com/Fkuloff/VICBBE)。原作者不为此版本提供支持。含裸露内容。\n\n将 plugins 和 mods 文件夹复制到 VISE 文件夹。胸部软体物理和上衣挤压效果还需额外操作，详见 README。\n\n**必须同时更新 [Immersive Clothing](https://github.com/MasterRoshiHehe/Immersive-Clothing) 至 0.3.33。** 服装列表仍需 [Open RaceMenu Port](https://github.com/MasterRoshiHehe/Open-RaceMenu-Port) 0.23.0 或更新版本。\n\n自 build 98 起：比基尼在最小 Top Size 下的罩杯更窄，并以乳头为中心，乳房也更向中间挤拢。",
+    "summary": true
+  },
+  "b409c2ae3eab6e5bf8f0c36d8542d8381c9ca861f7b61b85b3c20c98b3f62572": {
+    "text": "**Immersive Bodies 1.5.3-r98**\n\n适用于 Leonida 1.0.2.1 和 VISE，基于 fxceless 的 [VICBBE 1.5.3](https://github.com/Fkuloff/VICBBE)。原作者不为此版本提供支持。含裸露内容。\n\n将 plugins 和 mods 文件夹复制到 VISE 文件夹。胸部软体物理和上衣挤压效果还需额外操作，详见 README。\n\n**必须同时更新 [Immersive Clothing](https://github.com/MasterRoshiHehe/Immersive-Clothing) 至 0.3.28。** 服装列表仍需 [Open RaceMenu Port](https://github.com/MasterRoshiHehe/Open-RaceMenu-Port) 0.23.0 或更新版本。\n\n自 build 90 起：操控 杰森 时，露西娅 也能保留自己的体型。此前基础预设已能保留。\n\n原文随后在上衣乳房滑块、下垂和乳房物理的说明中截断，未提供这些项目的完整变化。",
+    "summary": true
+  },
+  "3f14fc6045dbdfd81dec108e4662514681877f5e6c7e609dfc2639abc88ebdbd": {
+    "text": "**Immersive Bodies 1.5.3-r90**\n\n适用于 Leonida 1.0.2.1 和 VISE，基于 fxceless 的 [VICBBE 1.5.3](https://github.com/Fkuloff/VICBBE)。原作者不为此版本提供支持。含裸露内容。\n\n将 plugins 和 mods 文件夹复制到 VISE 文件夹。胸部软体物理和上衣挤压效果还需额外操作，详见 README。\n\n**必须同时更新 [Immersive Clothing](https://github.com/MasterRoshiHehe/Immersive-Clothing) 至 0.3.21，并更新 [Open RaceMenu Port](https://github.com/MasterRoshiHehe/Open-RaceMenu-Port) 至 0.23.0。** 旧版 Open RaceMenu Port 会导致服装列表为空。\n\n自 build 84 起：在衣柜菜单中选中已保存的服装后，按手柄方块键可将其放入后备箱或取出。\n\n该项说明在此截断。",
+    "summary": true
+  },
+  "15d128c982474c0d9c52518445113a0d57833cf794b88790f528874d04832014": {
+    "text": "**Immersive Bodies 1.5.3-r84**\n\n适用于 Leonida 1.0.2.1 和 VISE，基于 fxceless 的 [VICBBE 1.5.3](https://github.com/Fkuloff/VICBBE)。原作者不为此版本提供支持。含裸露内容。\n\n将 plugins 和 mods 文件夹复制到 VISE 文件夹。胸部软体物理和上衣挤压效果还需额外操作，详见 README。**请与 [Immersive Clothing 0.3.15](https://github.com/MasterRoshiHehe/Immersive-Clothing) 同时更新。**\n\n自 build 78 起：\n- 乳房和上衣同步运动。新增 Cleavage Bounce（裸露部分晃动）和 Bounce Inside Top（上衣内部晃动）滑块。后者 0% 为静止，100% 为上衣约束下的运动，200% 为裸露状态的运动。\n- 小号上衣贴合得更紧，并向外撑起。具体部位的说明在此截断。",
+    "summary": true
+  },
+  "c87834e0a87552b1c9bf203f390c65bb560ba40c7241e07bb03fd0bb0628a433": {
+    "text": "**Immersive Bodies 1.5.3-r78**\n\n适用于 Leonida 1.0.2.1 和 VISE，基于 fxceless 的 [VICBBE 1.5.3](https://github.com/Fkuloff/VICBBE)。原作者不为此版本提供支持。含裸露内容。\n\n将 plugins 和 mods 文件夹复制到 VISE 文件夹。胸部软体物理和上衣挤压效果还需额外操作，详见 README。**请与 [Immersive Clothing 0.3.12](https://github.com/MasterRoshiHehe/Immersive-Clothing) 同时更新。**\n\n自 build 63 起：\n- 胸部的运动更平稳、更有重量感，跳舞时摆幅更大，双臂交叉时会靠在手臂上，也会在衣服内移动。\n- 减少走动、跑动时皮肤穿出上衣的问题。夹克保持游戏原有的敞开形态。\n- 小号上衣会向内挤压乳房。此项后续说明被截断。",
+    "summary": true
+  },
+  "55483e39209cdd6ad80a96cbda9574fb71b5f24b21ba282c5efb5bbe53f11e53": {
+    "text": "**Immersive Clothing 0.3.33**\n\n适用于 Leonida 1.0.2.1 和 VISE。**需要 [Immersive Bodies 1.5.3-r99](https://github.com/MasterRoshiHehe/Immersive-Bodies)，请同时更新。** 将 plugins 文件夹复制到 VISE 文件夹。\n\n自 0.3.28 起：\n- 操控 杰森 时，露西娅 也能使用布料效果。此前只对玩家控制的角色生效，她在 杰森 身旁时的胸罩等衣物仍保持游戏原有形状。露西娅 必须出现在视野内。\n- 比基尼在最小 Top Size 下的罩杯更窄，并以乳头为中心，乳房更向中间挤拢。\n- 浴巾作为整片布料从胸部垂下，并随动作摆动。\n- 使用测试键（数字小键盘 3）下滑的裙子会跟随腿部运动。\n\n原文在测试情况说明开头截断，无法确定尚未测试的具体内容。",
+    "summary": true
+  },
+  "3c957bf784f42c6bb1cc00d623a09157b980b0717c5c9be2fe43030102599b54": {
+    "text": "**Immersive Clothing 0.3.28**\n\n适用于 Leonida 1.0.2.1 和 VISE。**需要 [Immersive Bodies 1.5.3-r98](https://github.com/MasterRoshiHehe/Immersive-Bodies)，请同时更新。** 将 plugins 文件夹复制到 VISE 文件夹。\n\n自 0.3.21 起：\n- 浴巾改为布料，贴合胸部挤压形状，在腹部和臀部绷紧垂下。较小的 Top Size 会抬高下摆。\n- 比基尼在最小 Top Size 下的罩杯更小、挤压更明显，罩杯之间的系带拉直，比基尼下装上方出现臀部轮廓线。\n- 减少比赛或重新加载后衣物出现长条尖片的问题。\n- 新增测试键：数字小键盘 3 可让具有物理效果的短裙沿腿部下滑，再按一次可拉回。此操作只移动布料。\n\n原文在此操作对服装搭配的影响说明中截断，后续内容未提供。",
+    "summary": true
+  },
+  "68a02e27082098cb71ef726d42e331391e07e2773d90557b535e44e7634db6ef": {
+    "text": "**Immersive Clothing 0.3.21**\n\n适用于 Leonida 1.0.2.1 和 VISE。**需要 [Immersive Bodies](https://github.com/MasterRoshiHehe/Immersive-Bodies) 1.5.3-r84 或更新版本，推荐 r90，请同时更新。** 将 plugins 文件夹复制到 VISE 文件夹。\n\n自 0.3.15 起：\n- 两件衣物新增布料物理：百褶迷你裙会随行走、跑动、停止和转身摆动，摔倒时会上翻。短款牛仔夹克的前襟、下摆和背部会像硬挺牛仔布一样摆动。\n- 可在 plugins\\ogc-cloth\\physics.txt 中添加一行文本，为其他衣服配置效果，方法见 README。\n- 夹克穿在独立上衣外时会贴合其外形，减少穿透。尺寸设置只改变夹克的松紧。\n\n原文在一项性能改进的说明开头截断，后续内容未提供。",
+    "summary": true
+  },
+  "7a008d141c27b8b91b18d9ba14be8b94b5495e7499e20e6245c5f953125df3e0": {
+    "text": "**Immersive Clothing 0.3.15**\n\n适用于 Leonida 1.0.2.1 和 VISE。**需要 [Immersive Bodies 1.5.3-r84](https://github.com/MasterRoshiHehe/Immersive-Bodies)，请同时更新。** 将 plugins 文件夹复制到 VISE 文件夹。\n\n自 0.3.12 起：\n- 0.3.15：换装后立即开始贴合，不再等待一秒多。\n- 0.3.14：宽松衬衫在胸部以下自然垂落。短款宽松上衣下方露出的是皮肤，不再显示下摆内侧。\n- 0.3.13：小号背带裤的胸前布片更窄，小号上衣不再留下孤立的点状残片。\n\n已在游戏中运行且未报错，但尚未与 Immersive Bodies build 84 一起测试。已知缺陷见 README。\n\n作者说明此模组借助 Claude 编写，属于非官方作品。原文在这段声明中截断，后续内容未提供。",
+    "summary": true
+  },
+  "cf5f81c98b86d4e1f4a53fe4c99a529e515d84780bf6e297d6eabcf03b66f44f": {
+    "text": "**Immersive Clothing 0.3.12**\n\n适用于 Leonida 1.0.2.1 和 VISE。**需要 [Immersive Bodies 1.5.3-r78](https://github.com/MasterRoshiHehe/Immersive-Bodies)，请同时更新。** 将 plugins 文件夹复制到 VISE 文件夹。\n\n自 0.3.9 起：\n- 0.3.12：修复镜头切换视角时衣服出现黑色尖刺的问题。\n- 0.3.11：小号上衣会随身体向内收，并贴合受挤压的皮肤。\n- 0.3.11：修复敞开夹克外侧的褶皱，以及衣物抖动或效果重新开始的问题。\n- 0.3.10：减少动作时皮肤穿出上衣的问题。敞开夹克保持游戏原有的敞开幅度。\n\n**0.3.11 和 0.3.12 目前只在游戏外进行过测试。** 已知缺陷见 README。\n\n官方目录原文在此后的分隔符处截断，后续内容未提供。",
+    "summary": true
+  },
+  "17ca5cd36e2ff1ad5a97aadf2d06a12d5741140d97548d1041b987d468ba0ba2": {
+    "text": "ImpulseTriggersVI v0.4.1 的 CNF 代理 xinput1_4.dll 现在会按文件名顺序加载 <CNF>\\mods\\ 下的所有 .dll 文件，原先只加载 ImpulseTriggersVI.dll。\n\n在 CNF 中可与 WorldSmith 一起使用。作者测试过 WorldSmith v2026.12.30（worldsmith.dll，SHA-256 为 7f0f7605d3a1adaa0d3816199e807f1732c7dbce55b5108fa4b968fea09dae5c）。游戏内按 F8，或在手柄上按 RB + 方向键左打开 WorldSmith 菜单。安装包不含 WorldSmith，需从其官方发布页单独下载。\n\n仍可与 Protagonist Swap Mod（PSM）共用，PSM 保留 bin\\winmm.dll。",
+    "summary": true
+  },
+  "7f7b50bc9fc1dfce0229d5bff035bc9069c766e4bc7446a6fea0f0f1ec24369e": {
+    "text": "ImpulseTriggersVI v0.4.0 新增 CNF 支持，已在 cnf-ee424ca0e9 上测试。新的 cnf/xinput1_4.dll 代理将 XInput 请求转发给 Windows 自带的 XInput1_4.dll，并加载 mods\\ImpulseTriggersVI.dll。可与使用 winmm.dll 的 Protagonist Swap Mod（PSM）共存。\n\n游戏映像扫描器除常规的 MEM_IMAGE 外，也能识别 CNF 的 MEM_PRIVATE 映射，仍通过唯一的 PE 时间戳识别 1.0.2.1。模组将 CNF 通过 XInputSetState 发送的握把震动与脚本控制的扳机反馈合并，再通过 GameInput 输出，保留原有的握把震动。",
+    "summary": true
+  },
+  "205f71ff7686c8259ec1a11d078275e46df14f7c32ae27cb905c21e3141928e7": {
+    "text": "Leonida Account 1.1.1 适用于 GTA VI 1.0.2.1 离线故事模式，需 VISE 0.9.8 或更高版本，作者推荐最新版。测试环境为 Vodka Continued 1.1.3 至 1.1.5（Legacy）、VISE 1.2.1 至 1.2.5、Vice Living 1.25 至 1.28 和 Xbox 手柄。\n\n相较 1.1，柜员死亡后不再显示 BANK ACCOUNT 提示。办理业务时若柜员死亡，银行界面也会关闭。可选插件 OPTIONAL BUCKME 1.2 调整了原生版本的文件大小检查，旧版曾因文件大小不同而自动停用。",
+    "summary": true
+  },
+  "1d6fc1ee1c431611ec2233ea28996af4e16ad6245ea7a03ee82c29b22e30f546": {
+    "text": "Leonida Fuel 0.2.4 新增维修功能。在各机场、直升机停机坪和船用加油点，反复按选择加油量的按键，直到显示「Choose: repair」，也可以先把油加满。费用按受损程度计算，船只最高 750 美元，直升机 1,500 美元，飞机或游艇 2,500 美元。\n\n模组跟随游戏语言，支持简体和繁体中文、英语、法语、德语、意大利语、西班牙语（西班牙和墨西哥）、巴西葡萄牙语、波兰语、俄语、韩语和日语。可在 brandstof.luau 中设置 REPAIR、REPAIR_SECONDS 和 LANGUAGE。",
+    "summary": true
+  },
+  "344f3522f74141b92369b6210900fc2e43a87dd05544f7d3348ba1a7eaacad90": {
+    "text": "Leonida-Map-Tracker 1.53 是 Dimouch-Mod 制作的法语版互动地图，基于 [LeonidaInteractiveMap 1.0.0](https://github.com/dimouch-design/Leonida-Map-Tracker/blob/main/docs/README-upstream.md)（MIT 许可），属于非官方衍生版本。\n\n仅适用于游戏构建 1794606036（Xbox Series 1.0.2.1）。在 VODKA 上推荐使用 [VISE](https://github.com/letilav0/VISE) 1.2.0，也可使用 ViceHook 0.10.0 或 0.3.3。作者只在一台电脑上测试过，使用风险自负。\n\n现在会自动勾选黄色箱子，包括电话盒。刚打开的箱子及游戏仍记得已打开的箱子都会标记，较早且已被游戏遗忘的记录不会自动勾选。",
+    "summary": true
+  },
+  "c4441b4fe921fcdd055e7efcbded7291cceb89968dfa6ff4a78e11d74b3c7a9a": {
+    "text": "1.4.2 修复了 1.4.1 中部分车辆存档时仍能驾驶，读档后却发动机报废甚至起火的问题。现在会按部件分别保存和恢复损伤，不再把平均损伤套用到所有部件。游戏自行放回原位的车辆也会保留损伤。\n\n旧存档仍可用，但没有各部件的损伤记录。发动机和油箱会沿用游戏生成的状态，通常完好。重新存一次档后才会保留这两处的损伤。车身凹痕不会保存。原文中的自动修复设置名在 restore_vehicle_da 处截断。",
+    "summary": true
+  },
+  "3d81fbcf4e584e0c24c924959e38d7b4c91e9b43b28681ab893e46116d7b0a00": {
+    "text": "0.9.1 更名为 Nexus Toolkit Standalone。完整版自带菜单和商店等功能。Kerosene Workshop 中的精简版 Nexus Toolkit 省去了 Kerosene 已提供的功能。两个版本只需安装一个，设置和存档副本保留在原处。\n\n连续按 Skip Checkpoint 曾让多个跳过请求排队，可能导致任务异常。现在每次只执行一次，操作期间再次按键无效，并会提示正在跳过检查点。Skip Cutscene 也会等待此次操作完成。\n\n部分杀毒软件仍可能报警。作者认为可能是误报，目录中的原文未提供完整解释。",
+    "summary": true
+  },
+  "cae6d9ed95b75e4beabfbf7f45c8078fa0cac54f02f71eb00198782dfa47c602": {
+    "text": "0.5.0 在读档后释放空白扩展槽占用的套装记录，保留所有槽位，为衣柜预览和换装腾出空间。打开 RENAME 时即使正按着其他按键或推着摇杆，也能使用手柄输入。重命名中途被打断后，不再拦截无关的物品检查。\n\n作者在 VODKA 0.9.2、VISE 1.1.0 下用存档副本测试，释放了 100 条空记录。自动保存并重启后，26 套服装均与原先一致，包括两名角色的第 11、31、32、64 号槽位。手柄和键盘改动通过离线测试。此前试玩未出现珠宝锁定，但尚未确认该问题已修复。",
+    "summary": true
+  },
+  "d1cd20996778d0560d1bc3890c7a3c22ba4a6a7ce7e6e4a4b5d1d9c3fbf1aa94": {
+    "text": "MTVI 1.0.7 修复了使用 VISE 且未安装 Kerosene 时面板拦截按键却看不见的问题。作者在开启帧生成的 VODKA Continued 1.1.5 上遇到了此问题。MTVI 现在会通知 VISE 绘制面板，期间 VISE 可能关闭帧生成。\n\n若面板仍不可见，请打开游戏目录下的 vise.ini，设置 frame_gen_compat = auto。设为 safe 时，VISE 不会绘制 ViceHook 模组的面板。\n\n按住 W、A、S、D 中的任意一键或持续推动左摇杆约一秒，即可自动关闭面板。",
+    "summary": true
+  },
+  "d73dd62acd68705eaa804e9d2f421cfd3a4d76b90cbdab30e33cb96ab84ca7a4": {
+    "text": "OneBind 1.3.1 中选中模组后按 F，可停用该模组自己的菜单键，将按键留给其他模组使用。此后只能通过 OneBind 打开它。再按一次 F 可恢复。若多个模组使用相同按键，选中时会提示冲突。\n\n现在能识别更多模组，包括自行读取键盘且在配置文件中指定菜单键的插件。修复了 Windows 报告 Num Lock、Caps Lock 或 Scroll Lock 处于按下状态时手柄无响应的问题。通过 OneBind 选择共用同一按键的脚本时，不再同时打开其他脚本。还增加了可识别的按键名称。",
+    "summary": true
+  },
+  "024cee48c4f8f4c24049db45fc25cd5e5edc6af20e05e02102c29d9f591dcd67": {
+    "text": "Perpetuity Extended 1.1.0 整合了 RC28 以来的更新，并对代码进行了全面检查和修复。在 Crew → Money 中可用帮派储备金一次性购买全员升级。即使失去所有据点，升级也会保留。\n\n武器分四档，价格从 1 万到 50 万美元，让据点守卫获得更好的枪械并减少所受伤害。训练分三档，价格从 5,000 到 10 万美元，可提高守卫和保镖的射击水平。帮派人数上限可从 12 人升级到 20、30 或 40 人。\n\n升级档位和价格取自 wShimp 的 Perpetuity 0.7.2，按 MIT 许可证使用。",
+    "summary": true
+  },
+  "cc68016914c675e515f2ab4b95310e7c6904d0477b0f051896cc64e6085663ea": {
+    "text": "1.4.1 新增在便利店、加油站和酒类专卖店购买肾上腺素（Adrenaline）的选项，默认关闭。开启后可在 Zombix 旁以 8 美元购买。\n\n需要 GTA VI 1.0.2.1 离线模式和 [VISE](https://github.com/letilav0/VISE)。[mbilala13](https://github.com/mbilala13) 在[问题 #5](https://github.com/Solilord/special-weapons-buyable/issues/5) 中提出建议，并在预发布版的三类商店中测试，均可购买，保存后重新读档也会保留。",
+    "summary": true
+  },
+  "e4f0712195d8a0bad8c5e6a3d1d29c795d6dadff435849bd52de8497906fe96f": {
+    "text": "Trailer Hoes 0.4.5 修复了部分运行器在首次自动保存时崩溃的问题。存档中没有拖车时，VISE 原本会尝试删除应用的空存档数据，缺少该功能的运行器会导致游戏退出。现在应用会在读档后立即存入空列表，避免删除操作。作者已在 cnf 上确认自动保存成功。\n\n当 VISE 检测到手柄却读不到按键时（例如 DualSense 与虚拟手柄同时连接），应用会尝试使用游戏自带的菜单按键。能否收到输入取决于运行器。原文在介绍 vise.log 的新增记录时截断。",
+    "summary": true
+  },
+  "00cabd93baef4ce7809d2d7911ec2d29c1a1ef88a946f0e38f177a8fa9be9bc3": {
+    "text": "ViceDynamics 0.15.1 是 [VicePeds Continued](https://github.com/Everest3111/VicePeds-Continued) 的可选插件。新角色可在 Custom Characters' Dynamics 中单独设置尾巴、耳朵、头发、鬃毛、眼睛和面部。初始值改用默认设置，不再跟随杰森或露西娅。修复新角色尾巴僵硬、折弯异常的问题，尾巴现在会沿平滑曲线随身体摆动。\n\n两位主角的选项分别归入 Jason's Dynamics 和 Lucia's Dynamics，Bones 移至 Experimental，已有设置保留。\n\n更新前请先关闭游戏，再将 ViceDynamics.asi 复制到 mods 文件夹。目录中的后续说明已截断。",
+    "summary": true
+  },
+  "eb6b5918fe45c2e60bc4e1513c4caec7a6812ed3ca602c14d871bbd9ad23f81f": {
+    "text": "Wheel Bridge 0.9.7-beta 修复了方向盘长时间打满后力反馈消失、受损车辆停放时仍干扰方向盘、Futo 车身散架及座椅和双手错位、剧烈碰撞后直接输入失效的问题。\n\n在 Driving > Car setup 中可分别保存每辆车的刹车、手刹、抓地力和齿比设置。此功能处于测试阶段，默认关闭，需要 ViceHook 0.30 或更高版本，多人模式下停用。\n\n没有固定挡位的车辆会自动按自动挡运行。菜单顶部新增总开关，关闭后仍可使用回放。",
+    "summary": true
   }
 }
