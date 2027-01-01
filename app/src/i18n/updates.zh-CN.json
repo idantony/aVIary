@@ -9654,5 +9654,9 @@
   "aa1a42fd32d9eb501eec8adcd860ef7b073c5d86dbb12d2bf1885a72ca55c2d7": {
     "text": "版本 0.59.1 的这份说明标题仍写为 Wheel + Gearbox 0.59.0，列出相较 0.56.1 的改动。\n\n力反馈改为通过 DirectInput 直接发送至方向盘，修复 Simagic 方向盘使用约 35 秒后力反馈中断的问题。\n\nAuto start 开启时，上车即启动发动机。关闭时，踩油门启动。也可开启 Ignition button，按住刹车或离合后，再按点火按钮启动。\n\n换挡模式按钮现在可依次切换自动挡、H 挡杆、带离合的 H 挡杆和拨片手动挡。\n\n轮胎温度功能默认关闭。开启后，滑胎会使轮胎升温，过热会降低抓地力，持续激烈驾驶还可能爆胎。",
     "summary": true
+  },
+  "08b3379bced8d728dd95e5496b0e7b98757d5aa0bbf4b5ee829780ac08e88658": {
+    "text": "**VISE v1.2.6**（2027-01-01）\n\n修复了 v1.2.5 在 VODKA-RDNA、Steam、Darner 和 Tequila Native 上切换加载画面时可能卡住的问题。D3D12 原位更新界面图片时只锁定已启用的目标队列，避免不同队列的 ExecuteCommandLists 调用互相阻塞（#732、#733）。\n\n运行器切换到由 CreateSwapChainForComposition 创建的 DirectComposition 交换链（OutputWindow == NULL）时，现在可以重新绑定，并正确释放旧的 HWND 交换链（0x80070005，#718）。\n\n修复了 DX12 菜单无法正确显示中文、日文、韩文及其他非 ASCII 字符的问题（#726、#731）。目录中的原文到此处截断，未列出崩溃日志修复的细节。",
+    "summary": true
   }
 }
