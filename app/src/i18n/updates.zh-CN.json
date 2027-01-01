@@ -9925,5 +9925,60 @@
   "b9921cec772a9bfac51b386913c752c91f012e04a7dcd2a7df0b149faa3197d5": {
     "text": "**2.2.2 版相较 2.2.1 的变化**\n\n- 夜店内也能使用游戏原有的跳跃和攀爬动作，站立或移动时都能跳跃，还能翻上桌子、台球桌、柜台和栏杆。\n- 想跳舞时，请按 Ctrl+F9 关闭模组。开启后，夜店内的按键与室外相同，原本用来跳舞的按键会变成抓人。每次进入夜店，屏幕都会提示你当前设置的快捷键。\n- 剧情任务保留原有的行动速度。已有的 2.x 设置会保留。\n\n适用于 Windows x64、VODKA 或 Tequila 下的 GTA VI 单人模式，游戏版本为 Xbox Series 1.0.2.1。目录原文在环境要求和安装说明处截断。",
     "summary": true
+  },
+  "3dc78a1cae0a949cc5949335559acbb19905447f8662726c985520a2a03d80c4": {
+    "text": "AuxVI 0.11.1 修复了 larp-more-better 上的两个问题。\n\n- 同时安装 Kerosene 时，Spotify 图标会重新出现在它旁边。此前把 Kerosene 放在 mods 文件夹后，VISE 会稍晚就绪。AuxVI 只检查一次，找不到 VISE 就无法启动。现在它会继续检查。\n- 在面板中使用 Steam Controller 的右摇杆时，只会移动面板，不会再同时操作游戏的电台菜单。\n\n开启自动更新后会自动收到这一版。**如果 Spotify 图标已经消失，请手动下载一次**，因为此时 AuxVI 无法启动，也就无法自行更新。目录原文在测试情况的说明处截断。",
+    "summary": true
+  },
+  "ec75d9c0af62b8ed92aecb97c0f2fc35d59cccfa6e956cd676f55a97caec0f3a": {
+    "text": "**请先备份故事模式存档。** Curbside 会花费游戏内金钱，售出的车辆也会永久失去。\n\n1.5.1 仅调整了发布广告时的提示，将 Buyer: Normal 改为 Buyer comes: Normal speed，明确表示按这个价格出售时，买家多久会出现。\n\n从 1.5 起，改装店购买的零件可以提高卖车价和以旧换新时的折价。\n\n- 发动机、变速箱、氮气加速、涡轮增压、机械增压、进气、悬挂和传动系统按店内售价折算。车行计入 50%，私人买家计入 65%。\n- 车身改装在车行计入 25%，私人买家计入 35%。\n\n目录原文在下一项开头截断。",
+    "summary": true
+  },
+  "b3ba1b1502b63166027052391b4fb0b64c18ada750f8bf78feb515b95532bfa1": {
+    "text": "**请先备份故事模式存档。** Curbside 会花费游戏内金钱，售出的车辆也会永久失去。\n\n1.5.2 修正了广告中的 Buyer comes 提示。现在它会考虑 Settings > General 下的 Buyers come 设置。此前选择 Faster 后仍显示 Normal speed，实际等待时间一直是正确的。\n\n1.5.1 将 Buyer: Normal 改为 Buyer comes: Normal speed，说明按当前价格出售时买家的到达速度。\n\n从 1.5 起，改装店购买的零件可以提高卖车价和以旧换新时的折价。目录原文在列举零件时截断。",
+    "summary": true
+  },
+  "05a45d8830360c98a4e74916986385ea56b8165fbf781c0ee89e620a3e56296c": {
+    "text": "游戏内更新完成后，面板只保留 Close（关闭）按钮，并提示重启游戏。移除了 Reload now（立即重载）按钮，因为在其他模组仍在运行时重载所有插件可能导致游戏崩溃。\n\n下载安装程序 DuskDial-Setup-v0.3.1.exe，双击即可安装。DuskDial-v*.zip 是供游戏内更新器和手动安装使用的插件包。\n\n- DuskDial.asi 的 SHA-256 为 e448340a1075b0e4b99e6f5e1acf6a26abf24864babb7fd3deb896cb56925bb9\n- 安装程序的 SHA-256 为 e44bf5e91690f030a1a4614cfe310a13ae68f5929722097d0b605547eed45a18\n\n构建环境为 win22 / 20261213.394.1，CMake 3.31.6，编译器版本设置为 set(CMAKE_CXX_COMPILER_VERSION \"19.44.35230.0\")。"
+  },
+  "64eb00ca21a93b097cee0634247b7b109578675560e7e117e67a36cc0ff60ec3": {
+    "text": "FramedVI 2.1.1 适用于通过 VODKA 或 Vodka Continued 配合 VISE 运行的 GTA VI（Xbox 构建 1.0.2.1）。可将游戏内拍摄的照片或自己的图片设为手机主屏和锁屏壁纸。锁屏还能显示游戏时间、天气和手机提醒。\n\n**同时使用 [RefinedVI](https://github.com/jazzuui/RefinedVI) 的玩家请更新。** 2.1.0 中对着照片按 P，会同时打开壁纸窗口和暂停菜单，两个界面都无法关闭。\n\n作者只测试过一套模组组合，手柄输入通过 XInput 模拟，尚未用实体手柄测试。与其他模组、其他版本的 VODKA 或 VISE、其他键盘搭配时可能无法正常工作。目录原文在兼容性提示处截断。",
+    "summary": true
+  },
+  "c023405c0e35df9e6a675bba8c6f3b60562ff5b01ee62ea1ab68de9d0061aa1e": {
+    "text": "Garage Lens 0.6.2 测试版在 Windows 上新增 CNF 2.0 自动检测，将经测试的 VISE 套件更新至 1.2.6。预览默认仍显示在手机旁，内含全部 413 张 Studio 肖像。\n\n[Windows 安装程序](https://github.com/GreyTheImp/Garage-Lens/releases/download/v0.6.2/Garage-Lens-Setup.exe) · [手动安装包](https://github.com/GreyTheImp/Garage-Lens/releases/download/v0.6.2/Garage-Lens-0.6.2-manual.zip) · [SHA-256 校验值](https://github.com/GreyTheImp/Garage-Lens/releases/download/v0.6.2/SHA256SUMS.txt)\n\n在 CNF 2.0 上安装或更新时，先关闭游戏和模组管理器。运行安装程序并选择 bin/cnf.exe，或将 CNF 文件夹拖到安装程序上。目录原文在第二步开头截断。",
+    "summary": true
+  },
+  "fa3c8ae3d715ced5586c90b5702a7c2139972339d68a9dabc8ab56e90f3e8d50": {
+    "text": "- GTA VI 土耳其语补丁 v1.0.5 新增 cnf 支持，并修正健身房中的两处翻译错误。其他译文与 v1.0.4 相同。\n- 下载文件位于页面底部的 Assets 区域。cnf、LarpCity、VODKA、Tequila、LMB、Suspect 及[其他移植版](https://github.com/emretascii/gta6-tr-yama#portunuzu-seçin)使用 `GTA6-TR-Yama.zip`。WingVIn（Windows）使用 `GTA6-TR-Yama-WingVIn-Windows.zip`。\n- 原文在 PengVIn（Linux）下载项处截断，未提供对应文件名。",
+    "summary": true
+  },
+  "b801beefd21ca19344564d122c4cfb9b769a4c31aed8e90b2b61dcd519c35a45": {
+    "text": "- 这是用于 larp 模拟器（或其分支 VODKA）的 GTA VI VR 模组 Alpha 版，面向配合 Virtual Desktop 使用的 Meta Quest 3。此套件包含模组 0.9.255、主机端 0.5.162、HUD 0.2.4、启动器 0.3.9。仅支持游戏构建 1.0.2.1。\n- 使用 VODKA 或 vodka-continued 时，请先删除 VODKA 自身 mods 文件夹中的旧 vivr 文件。再将整个文件夹解压到任意位置，连接头显，打开 `GTA6-VR.exe`，选择 3D 后点击 Play。程序未签名，Windows 首次运行时可能发出警告。\n- 手动安装（适用于 larp，或不使用启动器的 VODKA）：下载下方的 `gta6-vr-v0.9.255.zip`，将其中 `mods` 文件夹内的所有内容复制到 `<larp folder>\\bin\\mods\\`，必要时创建该目录。\n- 原文在接下来的 VODKA 安装说明开头截断。",
+    "summary": true
+  },
+  "a9d423d044cc91ea0f1f960f29c5e3ea009d27d25a77b453adfeaad7d0bf1f8d": {
+    "text": "- v2.9.0 新增 HUD 显示切换选项 `hud_reveal_toggle`：将 HUD 显示键 `Z` 改为开关，HUD 不再自动淡出。\n- 轻按一次 `Z` 可持续显示 HUD。再次轻按 `Z`，通过游戏原生的关闭流程隐藏 HUD。\n- 长按 `Z` 展开地图、过场动画以及暂停菜单自动隐藏 HUD 的原生行为仍然有效。\n- 开启显示时，HUD 时钟每个游戏内分钟都会实时更新，即使已禁用 `permanent_hud_elements` 也一样。\n- 直接写入 `CHudRevealController::revealDurationMs` 数据，不使用钩子。具备精确字节签名验证、`VirtualQuery` 与 SEH 防护。\n- 原文在热重载时自动还原的说明中截断。",
+    "summary": true
+  },
+  "f23e10ddd670c4ba36904259bbf09def14522b5db6f7303d5cb367686ef3c064": {
+    "text": "- Leonida-Map-Tracker 1.55 是 Dimouch-Mod 制作的 Leonida Interactive Map 法语版，属于 [LeonidaInteractiveMap 1.0.0](https://github.com/dimouch-design/Leonida-Map-Tracker/blob/main/docs/README-upstream.md) 的非官方衍生版，采用 MIT 许可证。\n- 仅支持游戏构建 `1794606036`（Xbox Series 1.0.2.1）。在 VODKA 上使用时，建议搭配 [VISE](https://github.com/letilav0/VISE) 1.2.0，也可使用 ViceHook 0.10.0 / 0.3.3。仅在一台电脑上测试过，使用风险自负。\n- 1.55 展示了新菜单的四个页面：首页、进度、统计和成就。[菜单配图](https://raw.githubusercontent.com/dimouch-design/Leonida-Map-Tracker/v1.55/docs/images/menu-fr.webp)。\n- 原文在介绍新菜单的首条更新内容中截断。",
+    "summary": true
+  },
+  "048558d3f434fa130100d31335d88f390dc123585d58909fb0f3c84cebffd1f9": {
+    "text": "- 安装要求：GTA VI 故事模式 1.0.2.1 和 [VISE](https://github.com/letilav0/VISE)（[下载](https://github.com/letilav0/VISE/releases/latest)），适用于 Windows x64。使用 VISE SDK 1.2.0 构建。\n- 确认已安装 VISE，然后关闭游戏。在 Assets 区域下载带版本号的 ZIP，勿下载源码压缩包。\n- 将 `vi-ammo-capacity.asi` 和 `vi-ammo-capacity.ini` 解压到运行器的 `plugins/` 目录。INI 文件可选，缺失时会自动生成。\n- 编辑 INI 文件，设置所需的弹药上限，然后重启游戏。\n- 更新时仅替换 ASI，以保留自定义 INI 配置。\n- 原文在修改配置后需重启游戏的说明中截断。",
+    "summary": true
+  },
+  "1c219392ae658da3e1815921eb1bdd8ab043942cf1957b1d54525d46a6bdf8fe": {
+    "text": "- Vice Patch 1.4.1 修复了游戏可能一直等待玩家操作的两处问题：保存并退出，以及启动时的个人资料界面。\n- 保存完成后，“保存并退出”不再返回退出界面。此前，若启动器将存档保存在自己的文件夹内，而常规存档目录中留有旧存档，就会发生此问题。现在 Vice Patch 只监视启动器的存档文件夹（#94）。\n- 对于搭配 TrueKeys 的原生启动器，现在可使用键盘通过个人资料界面。模拟按键已从 Shift 改为 Enter（#94）。\n- 游戏启动时，Vice Patch 会提示更新至此版本。如果更新页面没有出现，或无法响应手柄，可手动安装。\n- 原文在手动安装说明处截断。",
+    "summary": true
+  },
+  "8fba787db0b7a47776fb05f6e437f05d698b362b24440b69dab154a32743bccc": {
+    "text": "- 适用于 Xbox Series 构建 v1.0.2.1（PE 时间戳 1794606036）。\n- 安装或升级：先关闭游戏，下载并解压 `ViceHook-0.40.1-windows-x64.zip`，双击 `install.bat`。如果提示选择菜单，按 Enter 会选择 Kerosene。在 Linux 或 Mac 上，在解压后的文件夹中运行 `sh install.sh`。\n- 手动安装：将 bin/ViceHook.dll、bin/ViceLua.asi、bin/ViceLuau.asi、bin/ViceJS.asi、bin/ViceModSdk.asi，以及按需选择的 bin/ViceMenu.asi 复制到所用兼容层的 mods 文件夹。\n- 本版基于 0.40.0。ViceHook 现在可在新版 CNF（2.0）上找到游戏，但作者尚未实际游玩测试。安装程序会查找 `cnf.exe`。ViceMenu 的 Keys in use（已占用按键）还会列出 F10 和 F11。\n- 原文在说明 CNF 自身使用这些按键的位置截断。",
+    "summary": true
+  },
+  "d1491d3d5d00e95719c481ab55aa1528c7293a3e7df705fc48f84062fc7980eb": {
+    "text": "- VIStancer v1.5.0 新增前轮最大转角设置 `Max Steering Angle`。可在高级模式的 STANCE → Camber & Steering Lock，或基础模式的 QUICK TUNE → Stance & Steering 中，调整每辆载具实际操控数据中的前轮最大转角。调整范围为 `-20°` 至 `+35°`，最终总角度限制在 `12°–75°`。\n- 直接更新 `DriveHandlingData` 的 `fSteeringLock`（`+0x08`）及其缓存倒数（`+0x0C`），带有运行时结构检查，并按车型缓存原厂值。离开载具、更换载具、恢复原厂设置或卸载插件时，会自动恢复原厂值。\n- INFO 中新增实时 `Steer Lock` 读数，Drift Spec 预设内置 `+18°` 调整，并支持通过 `presets.ini` 保存设置。\n- 原文在 `presets.ini` 配置键名 `steering_lock_d` 处截断。",
+    "summary": true
   }
 }
