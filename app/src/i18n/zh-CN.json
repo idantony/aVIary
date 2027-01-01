@@ -249,7 +249,8 @@
     "offFor": "{{host}} 启用期间停用",
     "search": "搜索我的模组",
     "noResults": "没有找到“{{query}}”",
-    "clearSearch": "清除搜索"
+    "clearSearch": "清除搜索",
+    "upToDate": "所有模组均已是最新版本。"
   },
   "settings": {
     "title": "设置",
@@ -552,6 +553,8 @@
     "testVersionsOff": "停止接收测试版",
     "testVersionsHelp": "作者在 GitHub 上标记为预发布的版本。",
     "noMod": "未找到模组。请检查链接是否正确，并确认作者在 Releases 中提供了 .zip、.asi、.dll 或 .luau 文件。",
-    "looking": "正在检查文件…"
+    "looking": "正在检查文件…",
+    "submit": "推荐收录此模组",
+    "submitHelp": "打开已填好模组信息的 GitHub 表单，确认后由你提交。aVIary 审核团队收录后，所有人都能在「发现」中找到它。"
   }
 }

@@ -9852,5 +9852,78 @@
   "392e06f0cdc703eb48c1cc13b64b8a73c496559f01c82256497febf76608449b": {
     "text": "在游戏手机上浏览真实网站，在 Leonida 步行或开车时也能搜索、看视频、聊天和刷短视频。\n\n**0.9.9 更新**\n\n- 输入文字时按键不再控制角色，Esc 或 Start 仍可暂停游戏。\n- 在车内轻按 Y 会下车，长按 Y 只会收起手机。\n- Menu > Controls 新增 Keyboard plays the page 开关，用于通过键盘操作网页游戏，默认关闭。\n- 现在会在 LMB、Darner 等运行器的文件夹中查找照片。作者尚未在这些运行器上测试。\n- 支持 VISE 1.2。\n\n更新时请先关闭游戏，再用压缩包中的 scripts 和 plugins 文件夹覆盖旧版同名文件夹。目录原文在后续功能列表开头截断。",
     "summary": true
+  },
+  "e7681cf6d853a57f175f38964ade3a63c2d5175f04055d10ef22df6946285ed4": {
+    "text": "**在车载收音机上收听 SoundCloud 和 Apple Music。下车后，车辆仍会保留你选择的电台。** 开启自动更新后，此版本会自动安装。\n\n- **SoundCloud。** 在 *Music from*（音乐来源）中选择它，然后在电脑上的 SoundCloud 应用中播放内容。音乐会在车内播放，面板会显示封面，并提供暂停和下一首控制。\n- **Apple Music。** 使用 Apple Music 应用，操作方式相同。此功能仍在测试中。\n- **车辆保留电台。** 发动机运转时下车，音乐会继续播放，音量会随距离增加而降低。关闭发动机后，音乐会像游戏自带电台一样停止。重新上车时，仍会播放你选择的电台。\n- **资源占用。** 在 *Is it working?*（是否正常工作？）旁新增一个页面。\n\n（目录原文在此处截断，后续说明未提供。）",
+    "summary": true
+  },
+  "0ad98745501f85616b31394035c7b1df5eec1543dc1de50fcff018562990971f": {
+    "text": "**请先备份故事模式存档。** Curbside 会花费游戏内金钱，售出的车辆也会永久失去。\n\n### 新增：以旧换新\n用当前座驾换购另一辆车，只需支付差价。\n\n- **在手机上操作。** 把旧车停在附近，打开新车、二手车或摩托车的页面，选择 **Trade in your ride**（以旧换新）。新车会通过加急配送送达，费用为 $250。\n- **在经销商处操作。** 在待售车辆旁按住 **Y**，选择 **Trade it in**（以旧换新）。不收取额外费用。\n- **也可以换购更便宜的车。** 如果你的车价值更高，多出的金额会存入你的银行账户。\n- 折价会比 Sell With A Click 的收购价稍高。碰撞损伤会降低折价，经销商也不接受被盗车辆。\n\n确认前，你可以看到能够获得的金额和需要支付的金额。"
+  },
+  "fc6d1ef75f7bc0c35a5d9cbc8df9edddf1f63651207db229aa74f824a69df735": {
+    "text": "## 新增内容\n\n**新增三种摄像机。** 原有的引擎盖视角可以依附车辆引擎盖的骨骼，但其余车内空间此前没有对应视角。现在这些视角都已加入，各有独立按键。在每辆使用过的车中，也会分别保存其位置。\n\n- **座椅视角（F8）**将视点放在驾驶座上。游戏会切换到自带的第一人称模式，以显示仪表台并让双手握住方向盘。同时缩小头部骨骼，避免制动时角色的脸前倾到镜头中。由于玩家角色的胸部位于那里，视点只能后移到座椅靠背处。\n- **车内视角（F5）**使用同一车厢，但可自由放置镜头，例如中控台或后视镜处。\n\n（目录原文在列举车内镜头位置时截断，后续内容未提供。）",
+    "summary": true
+  },
+  "080ee4c574116474ba48e7938a7907ae71fbc3fcfd53c5ab1c2f27e53e81b881": {
+    "text": "### 新增\n- **Show speedometer**（显示速度表）开关位于 General（常规）选项卡第一行，可在不移除插件的情况下关闭游戏中的表盘。仍可按 Page Up 打开带预览的面板，以便重新启用。此设置以 `enabled=` 保存在 `DuskDial.ini` 中，默认开启。\n\n---\n下载 **DuskDial-Setup-v0.3.0.exe** 并双击安装。DuskDial-v*.zip 是供游戏内更新器和手动安装使用的插件包。\nDuskDial.asi 的 SHA-256：`9a4661dd78476545fe975ca4ad0b71e3085f7ae56ecee41c82e1fb68f5d91933`\n安装程序的 SHA-256：`3b53cc845d921bdda729989f33338b615f047d75bcc00f3c3d7499e067870e97`\n\n构建环境为 win22 / 20261213.394.1，CMake 3.31.6。目录原文在编译器版本号处截断。",
+    "summary": true
+  },
+  "565f32a74cbded756d25ef9175a735c6744a94e5fbba9c31d270a61ece360ba2": {
+    "text": "## 支持 Suspect Native\n\nWindows VISE 插件现已实验性支持在 Proton 上搭配 VISE 1.2.6 和 SDL3 使用 Suspect Native 3.3.1。已检查的安装程序能够识别 Suspect 启动器的 Native 引擎文件夹。在故事模式中，若当前游戏状态允许，远程唤醒会使用游戏专用的手机操作。\n\n作者使用安装了模组的临时配置，在本机浏览器中扫码配对一次，确认可在步行时唤醒手机、接收实时竖屏视频、按触点位置操作，并再次收起手机。通过 Wi-Fi 使用 Android、Camera Pro、Gallery（图库）、驾驶及原生 Windows 环境，仍需进行针对 Suspect 的专项测试。\n\n- **Suspect Native 或 Vodka**：下载 `ifruit-companion-vodka-vise.zip`，然后按照 VISE 安装指南操作。\n\n目录原文在 VISE 安装指南的链接处截断，未提供完整网址。",
+    "summary": true
+  },
+  "0fdfebdc4ca792ec6eff0657bab03315b1d46979ac21a89c11a57357d7760eb3": {
+    "text": "适用于 Leonida 1.0.2.1 和 VISE。**需要 [Immersive Bodies](https://github.com/MasterRoshiHehe/Immersive-Bodies) 1.5.3-r100**：请同时更新这两个模组。将 `plugins` 文件夹复制到 VISE 文件夹中。\n\n**新增：面向测试人员的错误报告按钮**（可选，下方提供 `clip-report-tester-0.4.0.zip`）。按 Scroll Lock，然后发送一个文件。详见 README。\n\n**自 0.3.33 以来的新增内容**\n- 为 露西娅 的所有裙装模型加入**裙装物理效果**。手臂和手不再推动裙子，因此手可能穿入裙中。\n- 可针对每件**小款上衣**单独设置（需搭配 Immersive Bodies）。短款衬衫的前部会上提，下摆则贴近身体。\n- 重新制作了**系带比基尼**和**浴巾**。浴巾每帧所需的处理时间大幅减少。\n\n目录原文在下一条开头截断。",
+    "summary": true
+  },
+  "c40b95678838447da9e7d60a7b482e9f029e9ad5765a322fe407af0a155f848c": {
+    "text": "**Leonida-Map-Tracker 1.54**：由 Dimouch-Mod 制作的 Leonida Interactive Map 法语版。它是 [LeonidaInteractiveMap 1.0.0](https://github.com/dimouch-design/Leonida-Map-Tracker/blob/main/docs/README-upstream.md) 的非官方衍生版本（MIT 许可证）。\n\n> 仅适用于游戏构建 `1794606036`（Xbox Series 1.0.2.1）。使用 VODKA，搭配 **[VISE](https://github.com/letilav0/VISE) 1.2.0（推荐）**，或 ViceHook 0.10.0 / 0.3.3。仅在一台电脑上测试过。使用风险自负。\n\n## 1.54 新增内容\n\n- **地图会显示已打烊的商店**：标记上有一个小型禁止通行图标，详情卡显示“当前已打烊”。抢劫后，详情卡还会给出重新营业的时间。\n\n目录原文在重新营业时间的说明处截断。",
+    "summary": true
+  },
+  "0a4f1c42147a8e7786319e72bb57b93e992b5cc0d008792f9eb1c795cd0db4ed": {
+    "text": "# 阿拉伯语 · العربية\n\n## 新增：整个模组支持阿拉伯语\n- **你说阿拉伯语，NPC 也以阿拉伯语回应**，并使用与你相同的方言（埃及、海湾、黎凡特、马格里布等）。\n- **菜单、手机、消息和字幕**均采用阿拉伯语，从右向左显示。\n- **十种本地语音**，男女各五种，免费且无每日使用限制。语音在处理器上运行，可搭配任意显卡，生成时无需 Gemini 密钥。\n- 切换方式：**F3 → NPC language → العربية**。\n\n## 新增：只下载自己使用的语言\n- 阿拉伯语、俄语和葡萄牙语语音**不再为所有用户统一下载**。\n\n目录原文在语音下载的说明处截断。",
+    "summary": true
+  },
+  "7916756cec419c08c8594144c59fea7f4af6c6977eca4fbaebcc0cb682d10269": {
+    "text": "## Mango Manager 已推出\n\n**[下载 Windows x64 版 Mango Menu + Mango Manager](https://github.com/Lorkydey/MangoMenu/releases/download/v1.1.0-beta.29/MangoMenu-1.1.0-beta.29-with-Manager-win64.zip)** · [仅下载菜单](https://github.com/Lorkydey/MangoMenu/releases/download/v1.1.0-beta.29/MangoMenu-1.1.0-beta.29-win64.zip) · [安装指南](https://github.com/Lorkydey/MangoMenu/blob/v1.1.0-beta.29/INSTALL.md)\n\n在 Windows 上搭配好模组，将其分享为 `.mango` 包，再到故事模式中找到它。在窗口或无边框模式下，通过 F11 打开 **Mango Manager**，即可在游戏上方使用同一个 Workshop（工坊）。\n\n### 新增内容\n\n- **Library（资料库）**可分别启用或停用各个 Mango 模块。\n\n目录原文在搜索快捷键处截断，未给出完整按键。",
+    "summary": true
+  },
+  "90e7d9b7fa2812f808d93fcecffdee9614097cda531b7d6917f00c6fb56d021a": {
+    "text": "## More Save Slots 1.1.3\n\n- 新增对 Vodka Continued 1.1.4 及更新版本 Native 渲染器的支持，无需修改 Vodka 本身。\n- 使用 Native 渲染器时，采用 VISE 存档记录的脚本模组数据现在会在每一页中保留。\n- 日志现在显示所有页面合计占用了 Vodka 的 256 MiB 存档配额中的多少空间。\n- 已使用未经修改的 Vodka Continued 1.1.6-beta.1，在 Native 和 Legacy 渲染器、VISE 1.2.5 环境下实际测试保存、加载、删除和切换页面。\n- Vodka Continued 1.1.4 和 1.1.5 使用相同的存档代码。本模组 1.1.3 已针对这两个版本通过自动化测试，但尚未在这两个版本中实际游玩测试。\n- 仍支持 Legacy 渲染器和更早的 Vodka 版本。（原文在此句的“using”处截断，后续内容未提供。）",
+    "summary": true
+  },
+  "febeb092f1e6456805434b5ab708b6e8e705956f66cf0a53b4e4ff25a6180dd5": {
+    "text": "路线不再遮住地图右下角游戏自带的按钮，Retrace 现在也支持 Tequila。\n\n- 路线会在按钮及其文字的边缘停止绘制。移动地图后，路线会重新显示。\n- 回放时，如果人物位于这些区域下方，会在边缘显示一个圆点，指示人物所在位置。\n- 遮挡区域根据法语和英语游戏界面测量。使用其他语言时，路线可能稍早或稍晚停止绘制。\n\n支持 Tequila（已使用 1.1.0、原生引擎实际游玩测试）以及 VODKA 0.8 或 0.9。\n\n已在游戏中测试：使用 Tequila、法语界面时，路线在按钮处停止绘制。\n\n开始新游戏、暂存路线等情况仅通过测试程序验证，尚未在游戏中实测。目录原文在此处截断。",
+    "summary": true
+  },
+  "5226c708327531a0ed2517b689596c747b4c0f02ab908dcad4b5e85a3850de77": {
+    "text": "# RewindVI v1.1.7\n\nRewindVI v1.1.7 将两个原生模块合并为单个 `RewindVI.asi` 二进制文件：它是使用 `.asi` 扩展名的静态 PE DLL，符合 `ViceHook v0.28.1` 和 VODKA 的要求。\n\n- 提供面向后续版本的单文件更新器。\n- 全面重写无需暂停游戏的 Split-Clock Time Stop（分离时钟时间停止）引擎，支持完全冻结音频。\n- 原生支持 Tequila Launcher（`engine = \"native\"`），并完全兼容 VODKA。\n- 新增 `Rewind Enabled`（启用倒带）开关，关闭时完整释放缓冲区。\n- 改进 ViceMenu 中可实时捕获按键的快捷键子页面。\n- 移除过时、未实现功能的 `Rewind Anim` 占位项。\n\n兼容环境：GTA VI `1.0.2.1`（Xbox Series 构建 `1794606036`，`TimeDateStamp = 0x6AF783D4`）、`ViceHook v0.28.1` + `ViceLuau.asi`、Luau `0.751`。"
+  },
+  "0df45fced9e295ac8d13e765cb4fadef27cdbfcbe77bdd40cef499911709c22c": {
+    "text": "**TrueKeys 0.7.1**\n\n以下改动均由 @cxy0072019-sketch 提供。\n\n- 修正拖拉机操作提示，将误显示的收音机键改为实际的车内攻击键。 [#309](https://github.com/FiveNine/truekeys/pull/309)\n- 将主动松开抓握的操作与抓取、装填操作分开。 [#284](https://github.com/FiveNine/truekeys/pull/284)\n- CI 构建的安装程序现在随附匹配的 Windows DLL。 [#310](https://github.com/FiveNine/truekeys/pull/310)\n- 从编辑器保存时，不再改动正被占用的暂存文件。 [#311](https://github.com/FiveNine/truekeys/pull/311)\n- 在旧版升级准备就绪前，保留当前使用的 INI 文件。 [#312](https://github.com/FiveNine/truekeys/pull/312)"
+  },
+  "a6c4d85ab42a635c5fd16f0c40d6e039aaba7ea1f2b72e16dd1e57202ba21a25": {
+    "text": "GTA VI Plate Fix 的首个稳定版。它会阻止游戏给你的车辆分配 **BOB RU** 车牌。已经使用该车牌的车辆，下次取出时会获得正常车牌。\n\n模组内容与 v0.2.0-rc.1 相同，目前已在三个运行时版本上完成测试。**安装前请备份存档**：本模组会修改游戏保存的车辆数据。\n\n### 功能\n\n- 如果游戏在车辆车牌尚未加载时保存车辆，现在会保留真正的车牌。过去这种情况会写入 BOB RU。\n- 已经使用 BOB RU 的车辆在取出时会获得正常车牌。游戏根据每辆车保存的编号生成车牌，因此同一辆车每次获得的车牌都相同。\n\n（原文在接下来的“and vanity”处截断，后续内容未提供。）",
+    "summary": true
+  },
+  "aec54f305deb812ec4320be69b2b37ec3ae950756d902ce8fdb52e485553e176": {
+    "text": "# Vice Wraps 2.0：免费枪械涂装、镀铬与镀金，实时预览\n\n**版本 2.0 | 作者 [Yosemiteclam1] | 仅限故事模式 | 需要 VODKA 和 VISE**\n\n走进枪店的 Vice Wraps 专属改装点，即可从 107 款涂装和 21 种金属材质中自由搭配，包括铬、金和银。可应用到枪械的各个部分，手中的枪械会实时变化，全部免费。\n\n## 功能\n\n- 24 家枪店各有专属改装点。进入店内后，小地图显示粉蓝色 VW 标记，离店后消失。\n- 菜单近距离展示你自己的枪械，浏览选项时实时预览。只有按 Select 才会保存。\n- 枪身、金属部分和小型部件（握把、护木、枪托）可分别修改，每一部分都可使用所有涂装和金属材质。\n- 21 种金属材质具有真实反射，多数提供抛光、缎面或哑光效果。\n- 107 款涂装涵盖花卉、迷彩、动物纹、骷髅、火焰、格纹、外星人、电路、贴纸等，其中 12 款专为本模组制作。作者已对照游戏自带枪械涂装，移除了重复设计。\n- 仅修改你选中的那把枪：新购买、生成或拾取的枪械仍保持原样，即使型号相同。\n- 背在身上的枪械也会显示自定义外观。重启游戏、丢弃后重新拾取，外观仍会保留。\n- 以名称列出 55 种枪械，涵盖手枪、左轮、冲锋枪、步枪、霰弹枪、狙击枪等。选择 None 即可恢复枪械原有外观。\n\n## 要求\n\n- GTA VI 构建 **1.0.2.1**，使用 **VODKA** 运行（以 0.9.2 制作和测试）。\n- **VISE 1.2.6** 或更新版本。2.0 使用 1.2.6 制作和测试，更早版本可能缺少枪店菜单所需功能。\n- Windows 10 或 11。\n- **仅限故事模式，请勿在线上模式使用。**\n\n## 安装\n\n1. 完全关闭游戏。\n2. 下载并解压 Vice Wraps ZIP。\n3. 按 **Windows + R**，粘贴 `%LOCALAPPDATA%\\VODKA`，按 Enter。\n4. 将下载包中的 **scripts** 和 **plugins** 文件夹拖入打开的窗口。如果 Windows 询问是否合并文件夹，请确认合并。\n5. 确认文件位于以下位置：\n\n```\nVODKA\n├── plugins\n│   └── vice_wraps.asi\n└── scripts\n    ├── vice_wraps.luau\n    └── lib\n        ├── vice_wraps_store.luau\n        └── vice_wraps_icon.png\n```\n\n6. 启动游戏并载入故事模式。\n\n## 使用方法\n\n所有操作都在枪店完成，没有其他菜单。进入枪店后跟随小地图上的 **VW**，在改装点按 **Vice Wraps** 按钮。选择枪械，然后切换 **Wrap（涂装）**、**Metal（金属）**和 **Small Parts（小型部件）**标签。按 **Select** 保存外观。未保存便退出时，枪械会恢复原样。\n\n提示：在 None 选项处按向上键可跳到列表末尾。Wrap 列表末尾是金属材质，Metal 和 Small Parts 列表末尾则是涂装。\n\n| 操作 | 功能 |\n|---|---|\n| 上下方向键 | 浏览列表并实时改变枪械外观 |\n| LB 和 RB | 切换标签 |\n| Select | 保存枪械外观 |\n| 右摇杆或 W A S D | 旋转视角、拉近画面 |\n| Back | 退出菜单 |\n\n## 从旧版更新\n\n原先的 VISE 菜单页已移除，改用枪店内的实时预览菜单。关闭游戏，用新文件覆盖旧文件。已有设计会保留。\n\n材质和涂装清单可切换到原文查看。官方目录中的枪械名单在 Girardi Super400 处截断。",
+    "summary": true
+  },
+  "d2e99854bc39beae2687fed159ab2b5caac9d8f8e95111b3276dfa4d2c2dc403": {
+    "text": "适用于 Xbox Series 构建 v1.0.2.1（PE 时间戳 1794606036）。\n\n**安装／升级：**先关闭游戏，下载并解压 `ViceHook-0.40.0-windows-x64.zip`，双击 **install.bat**。如果询问选择哪个菜单，按 Enter 会选择 Kerosene。在 Linux 或 Mac 上，在解压后的文件夹中运行 `sh install.sh`。手动安装时，将 bin/ViceHook.dll、bin/ViceLua.asi、bin/ViceLuau.asi、bin/ViceJS.asi、bin/ViceModSdk.asi，以及按需选择的 bin/ViceMenu.asi，复制到所用兼容层的 mods 文件夹。\n\n修复了通过暂停菜单中的模组条目或 alertOpen 打开的页面上白底白字、文字难以辨认的问题。作者在 larp 上进行了游戏内测试，只测试了一种语言和一种屏幕尺寸。目录原文在下一项开头截断。",
+    "summary": true
+  },
+  "d6768386693c3376990e0e050cc70770174a75ff010ba746e32e5585236d7224": {
+    "text": "## ViceWaves v0.8.6：任务中更改天气、快速 F6 与 CNF 2.0（实验性）\n\n### 新增与修复\n\n- **任务中更改天气：**在任务中按 `F6`，现在会询问“任务天气将被更改，确定吗？”。再次按 `F6` 即可确认并选择。若不回应，则不会更改。过去任务中按 `F6` 会被直接忽略，没有任何说明。\n- **`F6` 响应更快：**如果游戏天空正处于天气转换中，你的选择过去可能要等待最多 60 秒，现在最多等待 4 秒。\n- **修复动态天气：**切回自动模式后，“降雨将至”提示不再卡住。模组不再安排降雨或晴天来覆盖你的选择。浓雾也会自行消散。\n\n目录原文在动态天气的修复说明处截断。",
+    "summary": true
+  },
+  "d5c9b9ec6adad8f25ef9f0fb851590905dce8c17a1900c0a7178e5e6a906bd0c": {
+    "text": "**GPS HUD 1.7.0**\n\n新增弯道引导效果 Turn sweep。急弯处会沿弯道依次亮起一排直立的箭头，替代悬浮转弯标志，效果类似游戏自带的竞速比赛。默认关闭。可在 VISE 菜单的 GPS Heads-Up Display > Turn sweep 中开启，也可设置 [TurnSweep] Enabled=1。大小、不透明度、间距和距离均可调。此功能由 SavageCore 添加，灵感来自 evaildev 的 DriveHUD。\n\nGPS HUD 现在每天最多向 GitHub 查询一次最新版。有更新时会在屏幕上提示（每个版本一次），同时显示在 VISE 菜单中并记入 vise.log。模组不会自动更新。可在菜单中关闭 Check for updates。目录原文在 CheckForUpdates 处截断，未给出完整配置。",
+    "summary": true
+  },
+  "b9921cec772a9bfac51b386913c752c91f012e04a7dcd2a7df0b149faa3197d5": {
+    "text": "**2.2.2 版相较 2.2.1 的变化**\n\n- 夜店内也能使用游戏原有的跳跃和攀爬动作，站立或移动时都能跳跃，还能翻上桌子、台球桌、柜台和栏杆。\n- 想跳舞时，请按 Ctrl+F9 关闭模组。开启后，夜店内的按键与室外相同，原本用来跳舞的按键会变成抓人。每次进入夜店，屏幕都会提示你当前设置的快捷键。\n- 剧情任务保留原有的行动速度。已有的 2.x 设置会保留。\n\n适用于 Windows x64、VODKA 或 Tequila 下的 GTA VI 单人模式，游戏版本为 Xbox Series 1.0.2.1。目录原文在环境要求和安装说明处截断。",
+    "summary": true
   }
 }
