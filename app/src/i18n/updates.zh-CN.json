@@ -10194,5 +10194,44 @@
   "d62141446788d2209693fc3e7748a6407236d147f4c287fb02ef8aa1d651c014": {
     "text": "Auto Jacket Restore 1.2.2 调整了警察搜捕期间自动穿回外套的时机。此前，重新穿上外套可能会让警察认不出你的装束。安装可选的 VISE 插件后，AJR 会等到服装警报解除再自动穿回外套。仅有通缉星不会推迟这一操作。\n\n**VISE 可选。** 使用独立 DLL 时，脱下防弹衣后仍会照常穿回外套。\n\n请先关闭游戏，以下两个下载包只选一个。\n\n- 独立版请用 `AutoJacketRestore.dll` 替换加载器 `mods` 文件夹中的 AJR DLL。\n- 已安装 VISE 时，请把 `AutoJacketRestore-VISE.zip` 解压到加载器目录，合并 `mods` 和 `plugins` 文件夹。\n\n目录原文在介绍 ZIP 已包含的文件时截断。",
     "summary": true
+  },
+  "841da083d2d588045c1766bc5598358a227bd06aa9dbc8fa8d2385cc3690e148": {
+    "text": "修复了角色摔落着地后衣服、帽子和眼镜仍悬在头顶的问题。1.5.1 只修复了下落过程中的悬空现象。\n\n**测试范围有限。** 作者只在一台配有 RX 9070 XT 的电脑上测试过。原生版尚未在 NVIDIA 显卡上测试。\n\n- 使用 ViceHook 时，先关闭游戏，将 `EnhancedGore.asi` 放入 `ViceHook.dll` 所在的 `mods` 文件夹。启动游戏后按 Delete。\n- 使用 VISE 时，将该文件放入 `plugins` 文件夹，与 `vise_core.dll` 放在一起。\n- 升级时替换 `EnhancedGore.asi` 即可，原有设置会保留。从 1.0、1.1 或 1.2 升级时，请先用原版 Kerosene 覆盖修改版。\n\n限制、工作原理及中文说明见 README。目录原文在链接处截断。",
+    "summary": true
+  },
+  "178c7ce2ea75dfdd82e478de90cef4581de8ce5c3da68b5db746a8868e7ea3c9": {
+    "text": "- 限制 `scan_inventory_node` 遍历物品栏的范围，并缓存动作哈希的查询结果，减少加油后重新装备或更新油桶时的短暂卡顿。\n- 停在加油机旁时，给车辆加油和给油桶补油的提示不再重叠。\n- 倒油时打开暂停菜单会立即停止加油，恢复操作，并保留已经加进去的油量。\n- 加油机计费严格向上取整（`std::ceil`）。无法确认钱包余额时不允许继续交易。补油升数也设有上限，目录原文在说明上限时截断。",
+    "summary": true
+  },
+  "3ed840354f6de3e60a2f772c41c65f67bb3c7c1fa407ea354fb98a38f78b0b7a": {
+    "text": "**Android 构建版 105**\n\n- 在折叠屏设备、平板或横屏手机上，可将 GPS 与已解锁的 iFruit 并排显示。拖动分隔线可调整地图大小，也可互换左右位置。\n- 驾驶面板可收起，仅保留关键信息。展开后可查看全部细节。宽屏布局下更容易操作缩放和图层控件，实时 GPS 状态条也给手机界面留出了更多空间。\n- 可在设备上扫描二维码配对。已保存的电脑更换地址后，可在局域网内重新发现。桌面端中继还支持 Android USB 连接，必要时可切回 Wi-Fi。\n- 在支持的系统版本上新增 Android 实时更新通知（Live Updates）。触觉反馈更丰富，还可自行开启本地语音指令，控制部分驾驶操作。\n\n目录原文在下一节标题处截断。",
+    "summary": true
+  },
+  "d466165356a8277d64da4c4b36401d1623dfd84616da16b4d972debfd03573c2": {
+    "text": "Leonida-Map-Tracker 1.56 是 Dimouch-Mod 制作的法语版，基于 [LeonidaInteractiveMap 1.0.0](https://github.com/dimouch-design/Leonida-Map-Tracker/blob/main/docs/README-upstream.md)（MIT）的非官方衍生版本。\n\n**仅适用于游戏构建版 `1794606036`（Xbox Series 1.0.2.1）。** 在 VODKA 上建议使用 [VISE](https://github.com/letilav0/VISE) 1.2.0，也可使用 ViceHook 0.10.0 或 0.3.3。作者只在一台电脑上测试过，使用风险自负。\n\n1.56 的菜单截图展示了成就、首页、进度和统计四个页面。目录原文在介绍游戏的 54 项成就时截断。",
+    "summary": true
+  },
+  "0d70d7d818b4dc36c6ba31049b82511f7045928582854c269136ad174929f428": {
+    "text": "游戏内设置菜单补上了缺失的「VISE 过期提醒」（Warn Outdated VISE）开关。目录原文在这一项中途截断。\n\n**安装预编译版**请下载 `NativeFirstPerson-v0.7.2.zip`，将 `NativeFirstPerson.asi` 和 `NativeFirstPerson.ini` 解压到运行环境的 `plugins/` 文件夹，与其他 VISE 模块放在一起。\n\n如果不想直接使用预编译文件，也可克隆[源码](https://github.com/0xAuro/NativeFirstPerson)，运行 `cargo build --release --locked`，把 `NativeFirstPerson.dll` 改名为 `NativeFirstPerson.asi`，再将 `NativeFirstPerson.ini.example` 复制到同一目录。",
+    "summary": true
+  },
+  "9ddde4a19fef4a2c9ecb6fefb2779ae2a2fe83256bade66905515ed07f0f4a93": {
+    "text": "改进了对游戏目录独立存放的新版运行器和 VISE v1.3.0 的兼容性，恢复了设置中退出画面背景的实时预览。目录原文在此项后半段截断。\n\n**安装预编译版**请下载 `NativeQuit-v0.8.1.zip`，把 `NativeQuit.asi` 和 `NativeQuit.ini` 解压到运行环境的 `plugins/` 文件夹，与其他 VISE 模块放在一起。\n\n如果不想直接使用预编译文件，也可克隆[源码](https://github.com/0xAuro/NativeQuit)，运行 `cargo build --release --locked`，把 `NativeQuit.dll` 改名为 `NativeQuit.asi`，再将 `NativeQuit.ini.example` 复制到同一目录。",
+    "summary": true
+  },
+  "43afdb8205165cfd5023c7f8c9b626a2c8c3737a3e5f1b531d0ac3b8eb755e6d": {
+    "text": "**如需按每款车的现实原型进行调校，请单独安装 [DriveLab](https://codefloe.com/eswrg1243124srg/DriveLab)。** 这些调校由 DriveLab 直接维护和更新。NativeTransmission 和 DriveLab 启动时会相互检测。目录原文在介绍两者配合方式时截断。\n\n除使用预编译包外，也可克隆[源码](https://github.com/0xAuro/NativeTransmission)，依次运行 `cmake -B build -A x64` 和 `cmake --build build --config Release`。将 `NativeTransmission.ini.example` 改名为 `NativeTransmission.ini`，与 `build\\Release\\NativeTransmission.asi` 一起复制到 `plugins/`。",
+    "summary": true
+  },
+  "b971bf0801bbe0a0ace038fc79a0f625a8292e608694d7b3918d265e7c41bc0b": {
+    "text": "小幅修复和调整。喷火后排气管会短暂发光，单靠激烈驾驶不再触发发光。排烟仍随温度变化。\n\n在「Flames and heat」中，可将排气管升温速度（Pipe warm-up）设为正常（Normal）、渐进（Gradual，75%）或缓慢（Slow，50%）。冷却速度不变。目录原文在此处截断。\n\n- [Redline Manager 1.0.10](https://github.com/ywsav/redline-suite/releases/download/v1.1.4/Redline-Manager-1.0.10.exe)\n- [1.1.4 完整安装包，1.15 GB](https://github.com/ywsav/redline-suite/releases/download/v1.1.4/Redline-1.1.4-FULL.zip)\n- [增量更新包，2.5 MB](https://github.com/ywsav/redline-suite/releases/download/v1.1.4/Redline-1.1.4-UPDATE-from-1.1.3.zip) **仅适用于已完整安装 1.1.3 的用户。**\n- [Discord](https://discord.gg/Pkmt8JjHfd)",
+    "summary": true
+  },
+  "60346712ce2ad7fa5fd9b300cd7187e4fb8aa954e5cd054cd8e7bdb4072542b5": {
+    "text": "修复了在 Vodka Continued 1.1.5 原生模式下游戏无法启动的问题。现在也支持 cnf 2.0 搭配 ViceHook。在 cnf 上使用 VISE 时，室内场景仍会保持关闭，游戏内的提示会说明如何处理。\n\n安装在 G: 或 T: 盘的游戏现在能找到室内场景了。其他模组修改游戏的同一部分时，也不再导致本模组停用。"
+  },
+  "1734e7bdb718f1cf9ef927270077b8ef1a8e3142495e3ab9545b4e3636973e1e": {
+    "text": "适用于 Xbox Series v1.0.2.1（PE 时间戳 `1794606036`）。\n\n与 0.40.1 相比有五项变化。修复重新加载时的崩溃，为 CNF 2.0 做了调整（**尚未确认在该环境中生效**），为 Luau 脚本增加一种读取文本标签的方式，补充土耳其语文本，并将模组加载器更新至 0.2.11。\n\n**安装或升级前请先关闭游戏。** 下载并解压 `ViceHook-0.40.2-windows-x64.zip`。\n\n- Windows 下双击 `install.bat`。如果提示选择菜单，按 Enter 选择 Kerosene。\n- Linux 或 Mac 下，在解压目录运行 `sh install.sh`。\n- 手动安装时，将 `bin/ViceHook.dll`、`bin/ViceLua.asi`、`bin/ViceLuau.asi`、`bin/ViceJS.asi`、`bin/ViceModSdk.asi` 复制到运行环境的 `mods` 文件夹。`bin/ViceMenu.asi` 可选。\n\n目录原文在下一段开头截断。",
+    "summary": true
   }
 }
