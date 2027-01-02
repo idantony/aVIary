@@ -9980,5 +9980,49 @@
   "d1491d3d5d00e95719c481ab55aa1528c7293a3e7df705fc48f84062fc7980eb": {
     "text": "- VIStancer v1.5.0 新增前轮最大转角设置 `Max Steering Angle`。可在高级模式的 STANCE → Camber & Steering Lock，或基础模式的 QUICK TUNE → Stance & Steering 中，调整每辆载具实际操控数据中的前轮最大转角。调整范围为 `-20°` 至 `+35°`，最终总角度限制在 `12°–75°`。\n- 直接更新 `DriveHandlingData` 的 `fSteeringLock`（`+0x08`）及其缓存倒数（`+0x0C`），带有运行时结构检查，并按车型缓存原厂值。离开载具、更换载具、恢复原厂设置或卸载插件时，会自动恢复原厂值。\n- INFO 中新增实时 `Steer Lock` 读数，Drift Spec 预设内置 `+18°` 调整，并支持通过 `presets.ini` 保存设置。\n- 原文在 `presets.ini` 配置键名 `steering_lock_d` 处截断。",
     "summary": true
+  },
+  "476085b8bd02d4c163cc4f487428d60b34ffc38350e0801c092db30bb952aea7": {
+    "text": "Better Crims 1.13.1 修复了 CNF 2.0（`cnf.exe`）上的问题。使用其他启动器的玩家可继续使用 1.13.0。\n\n此前，CNF 2.0 替换了一个游戏函数，模组因此误判游戏版本，自动关闭了 Together after a load（读档后在一起）。模组的其他功能不使用这些被替换的函数。\n\n**本版已通过检查，但尚未在 CNF 2.0 上进游戏实测。** 如遇问题，请在 Debug 页开启 Debugging，重现问题后向作者提供 `better_crims.asi` 旁的 `crims.log`。\n\nCNF 2.0 需要 VISE 1.3.0，这是首个支持它的版本。请将 `better_crims.asi` 放入 `bin\\plugins`。目录原文在下一条安装说明处截断。",
+    "summary": true
+  },
+  "c1dcb2a3af600e3db8b6f578ddd550e9f01b788cae94cd0665081f1636377d59": {
+    "text": "Car Slots 1.1.0 可存放 200 辆车，共 20 页。按 Xbox 手柄的 **Y** 或键盘的 **F**，可在全部车辆和收藏之间切换。最多可收藏 50 辆车。\n\n- 选择 Add to favorites 收藏车辆，主列表中会显示 ★。在收藏列表中也能叫车、召回或管理车辆。选择 Remove from favorites 仅取消收藏，车辆仍会保留。\n- 选择 Move，用 ← / → 翻页，按 A 或 Enter 确认。选空位可移动车辆，选已有车辆的位置可互换。两个列表分别保存自己的排序。\n\n目录原文在说明改装、已保存的战利品和停车记录如何随车保留时截断。",
+    "summary": true
+  },
+  "1a6c69b8d958ff2203be2872f879069102f99d7dae254419b587ad0a50c8429d": {
+    "text": "**请先备份故事模式存档。** Curbside 会花费游戏内金钱，售出的车辆也会永久失去。\n\n- 1.5.3 新增赃车出售提示。首次驾驶符合出售条件的赃车时，游戏会提示你先去 Pay 'n' Spray 登记，再通过应用出售。每份存档只提示一次，任务期间不会显示。\n- 1.5.2 修正了广告中的 Buyer comes 提示。现在会计入 Settings > General 下的 Buyers come 设置。以前选择 Faster 后仍显示 Normal speed，实际等待时间一直正确。\n- 1.5.1 将广告中的 Buyer: Normal 改为 Buyer comes: Normal speed，说明按当前价格出售时买家多久会出现。\n\n目录原文在下一段开头截断。",
+    "summary": true
+  },
+  "333bf1844cb26396909f9ae84bb2922129ce000639102ada73f4b44102841eb1": {
+    "text": "gVIro Aim（`GyroAim`）0.6.0 新增独立的 VISE 插件，重新整理了菜单，并修复了部分电脑上找不到游戏的问题。\n\n- 在 Windows 上使用 [VISE](https://github.com/letilav0/VISE) 的玩家可单独下载此插件。它通过游戏本身控制转向，DualSense 和 DualShock 4 无需 XInput 转换工具。设置入口在 Pause → VISE Plugins → gVIro Aim。\n- VISE 版为汽车和卡车、四轮越野车、摩托车、自行车、船、摩托艇、飞机及直升机分别提供陀螺仪开关和调节选项，默认全部关闭。\n\n以上功能由 [Nanquitas](https://github.com/SixEyedVixen/gVIro-Aim/pull/11) 贡献。目录原文在第二处署名链接处截断。",
+    "summary": true
+  },
+  "d2e4f24ae283f5a18d3c87f4458043eddc0a6d8500e17616c75c59516811f4a7": {
+    "text": "Kerosene 0.15.7-alpha 新增对 EngineHook 和 CNF 2.0 的支持，并修复了 Noclip、Auto Drive、Body Shape 和 Full Upgrade 的问题。共有 6 位贡献者参与。\n\n**Block Known Bad Files（拦截已知有害文件）** 位于 Settings > Advanced，默认开启，可手动关闭。\n\n- 启动和游玩期间都会检查 mods 文件夹，Workshop 下载的文件也会接受相同检查。被拦截的文件只会移走，不会删除。可在 Blocked Files 查看文件及原因。\n- 据作者说明，Kerosene 每 3 小时从 kerosene.gg 获取一次带签名的列表，即使关闭 Workshop 也会获取。比对在本机进行，不会上传用户或文件信息。\n\n作者提醒，这项功能不能替代病毒扫描工具。目录原文在这条提醒处截断。",
+    "summary": true
+  },
+  "ff961a93449b4fd4d8fe9388b7b104a8f887372fbce80abcab3cf2c899b20b8e": {
+    "text": "2.9.1 修复了 `hud_reveal_toggle`。如果你用 Z 打开了 HUD，在专注模式、特殊能力、暂停菜单、暂停地图、过场动画或长按 Z 展开雷达结束后，HUD 会自动恢复，且不会重复播放 Reveal 音效。\n\n- 游戏触发 `ForceHide` 时，模组会通过两个独立的 5 字节 `rel32` 调用点钩子（`0x00386B54` 和 `0x00387E60`）记录你用 Z 选择的显示状态。自动恢复时会临时将 `radarSetting` 设为 0 来避免重复播放音效。\n- 启动时若 `hud_reveal_toggle` 为 `false`，则不安装任何钩子。卸载时会还原两个调用点及原来的显示时长。\n\n目录原文在文档与测试小节标题处截断。",
+    "summary": true
+  },
+  "ef7025a2ce62c8e204c31afd696658a229f8bebb8feba36ebf71810ad4a2bb23": {
+    "text": "NativeQuit 0.8.0 在 VISE Plugins → Native Quit 中新增 Backgrounds 选项卡，并提供相应的 INI 设置。你可以选择哪些背景图参与随机轮换。\n\n- 使用预编译版时，请从发布页的 Assets 下载 `NativeQuit-v0.8.0.zip`，把 `NativeQuit.asi` 和 `NativeQuit.ini` 解压到运行器的 `plugins/` 文件夹，与其他 VISE 模块放在一起。\n- 如果希望自行构建，可[克隆源代码](https://github.com/0xAuro/NativeQuit)，运行 `cargo build --release --locked`，将 `NativeQuit.dll` 改名为 `NativeQuit.asi`，再把 `NativeQuit.ini.example` 复制到同一目录。\n\n目录原文在随机轮换背景的说明处截断。",
+    "summary": true
+  },
+  "060ae55fec84509953a4503e692fd142cb73c0983d834c4ecf6ed9c032950ab9": {
+    "text": "nModMenu 1.3.5 是适用于 GTA VI Xbox Series / GDK PC 构建 1.0.2.1 的非官方单人模组菜单。\n\n本版修复了 CNF 2.0 下菜单可以打开却无法操作的问题。使用 Freecam 时角色会留在原地。在 Missions 页重玩任务前，模组还会备份 CNF 存档。其他运行环境没有变化。\n\nCNF 本身不加载模组。请将 [cnf-loader](https://github.com/scarlettdoppler/cnf-loader/releases/latest) 中的 `avrt.dll` 放在 `cnf.exe` 旁边，并使用 `bin/mods` 作为模组目录。作者使用 cnf-loader v0.3.6 进行了测试。\n\n目录原文在从旧版升级的第一步开头截断。",
+    "summary": true
+  },
+  "fe71c281d58ae4d6e10263d3fad1d941ea3a9a18309e7d19610b6525d8276ec4": {
+    "text": "VI-CopBlips 1.4.0 新增警察搜捕期间保留小地图的选项，VISE 版也能在原生运行器上启动了。\n\n- 使用动态小地图时，警察搜捕期间小地图及警察标记通常会一起消失。在 `VI-CopBlips.ini` 中设置 `minimap = 1` 可让小地图一直显示到搜捕结束。该功能默认关闭，也可以在 [Native Settings](https://gitlab.com/rdtg/native-settings) 中设置，详见 README。\n- 设置 `show = 1` 后，警察开始搜捕时就会出现标记，即使此时还没有通缉星。\n\n目录原文在介绍 Tequila 等原生运行器上出现的「only game build 1.0.2.1 is supported」提示时截断（#10）。",
+    "summary": true
+  },
+  "f19bcf58cdbe2496383135a8854b03c2c0d53c6736e53a1f58cd9dc350057301": {
+    "text": "VIbrant 0.15.11 新增警用探照灯和前灯交替闪烁功能。\n\n**建议关闭光线重建（Ray Reconstruction）**，以免频闪产生拖影或照明异常。**安装前请移除独立版 Make Way**，VIbrant 已包含该功能。\n\n- 配有警用探照灯的车辆现在可以使用探照灯。开启应急灯后，前灯会自动交替闪烁。\n- 可选 Single（单闪）、Double（双闪）、Rapid（快闪）和 Simultaneous（同步闪烁）四种模式。支持的车辆在夜间会自动管理近光灯。\n- VIbrant 控制面板新增 SPOTLIGHT 和 FLASH 指示灯。\n\n目录提供的原文到指示灯条目为止。",
+    "summary": true
+  },
+  "6363411854c615b2bfe9989b6fe9f7a4d8d5dee8f1f1d42818abd89bd7658936": {
+    "text": "VISE v1.3.0 于 2027 年 1 月 2 日发布，改进了 CNF 2.0、WingVIn 及多个钩子共存时的兼容性（#782、#756、#698、#704）。\n\n- 支持 CNF 2.0（`cnf.exe`）。VISE 现在能兼容 CNF 对 `phone.lock` 的拦截，并在 `cnf.exe` 上写入数据块删除标记，让手机、HUD 和故事模式存档正常工作，修复保存时崩溃的问题。VISE Manager 会自动识别 `bin\\cnf.exe`，并通过根目录的 `launch.cmd` 启动。\n- 在已有 `FF 25`、`mov rax; jmp rax` 或 `E9+NOP` 跳转的情况下，`InlineHook` 仍可串联工作。`AnimPoseBridge::locate` 也能识别已串联钩子的姿势正向运动学（FK）函数入口。\n\n目录原文在自动识别便携版 WingVIn 的说明处截断。",
+    "summary": true
   }
 }
