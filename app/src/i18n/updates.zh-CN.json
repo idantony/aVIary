@@ -10024,5 +10024,13 @@
   "6363411854c615b2bfe9989b6fe9f7a4d8d5dee8f1f1d42818abd89bd7658936": {
     "text": "VISE v1.3.0 于 2027 年 1 月 2 日发布，改进了 CNF 2.0、WingVIn 及多个钩子共存时的兼容性（#782、#756、#698、#704）。\n\n- 支持 CNF 2.0（`cnf.exe`）。VISE 现在能兼容 CNF 对 `phone.lock` 的拦截，并在 `cnf.exe` 上写入数据块删除标记，让手机、HUD 和故事模式存档正常工作，修复保存时崩溃的问题。VISE Manager 会自动识别 `bin\\cnf.exe`，并通过根目录的 `launch.cmd` 启动。\n- 在已有 `FF 25`、`mov rax; jmp rax` 或 `E9+NOP` 跳转的情况下，`InlineHook` 仍可串联工作。`AnimPoseBridge::locate` 也能识别已串联钩子的姿势正向运动学（FK）函数入口。\n\n目录原文在自动识别便携版 WingVIn 的说明处截断。",
     "summary": true
+  },
+  "a40d6d97ed0d1f1a12c5fa2815f582ec516c0c3f53f4cac6612271f63cfec8e5": {
+    "text": "Car Slots 1.2.0 可以预览你实际保存的车辆。同款车保存了多个版本时，可通过车漆、轮毂和其他已保存的改装来区分。\n\n按 Xbox 手柄的 **X** 或键盘的 **O** 打开 Settings（设置），开启 **Saved vehicle previews**（已保存车辆预览）。默认仍显示车辆目录图。\n\n- 在车辆列表或 Favorites（收藏）中选车后，Car Slots 会在画面外为车辆的临时副本拍照，并把照片显示在原来的预览框里。已有存档也能用。\n- 每辆车首次拍照可能需要几秒钟。等待时会继续显示目录图，照片不可用时也会回退到目录图。\n\n目录原文在下一条说明开头截断。",
+    "summary": true
+  },
+  "a86d6b424ecf028cc1dfd6c5fed57c6ccbdb509d29d9de58814904d50aed5b91": {
+    "text": "SolaceVI 2.0.2 修复了套用已保存造型时与保存内容不一致的问题。目录原文在说明同伴如何跟上你的步伐时截断，未给出完整的触发条件。\n\n- 下载 `SolaceVI-2.0.2-Setup.exe`，关闭游戏后运行安装程序，选择运行器实际加载模组的 mods 文件夹。如果还没有 ViceHook，安装程序可帮你安装。\n- 进入游戏后，按住 **R3** 再按 **十字键左**（D-pad Left），或按键盘 **F3** 打开菜单。\n- 已有旧版时，可在 Windows 应用里点击 **Update Now**，也可以运行新版安装程序。\n- 便携版请下载 `-portable.zip` 结尾的压缩包，解压后运行 `install.bat`。Linux 和 Steam Deck 用户使用同一压缩包，解压后运行 `bash install.sh`。",
+    "summary": true
   }
 }
