@@ -10233,5 +10233,33 @@
   "1734e7bdb718f1cf9ef927270077b8ef1a8e3142495e3ab9545b4e3636973e1e": {
     "text": "适用于 Xbox Series v1.0.2.1（PE 时间戳 `1794606036`）。\n\n与 0.40.1 相比有五项变化。修复重新加载时的崩溃，为 CNF 2.0 做了调整（**尚未确认在该环境中生效**），为 Luau 脚本增加一种读取文本标签的方式，补充土耳其语文本，并将模组加载器更新至 0.2.11。\n\n**安装或升级前请先关闭游戏。** 下载并解压 `ViceHook-0.40.2-windows-x64.zip`。\n\n- Windows 下双击 `install.bat`。如果提示选择菜单，按 Enter 选择 Kerosene。\n- Linux 或 Mac 下，在解压目录运行 `sh install.sh`。\n- 手动安装时，将 `bin/ViceHook.dll`、`bin/ViceLua.asi`、`bin/ViceLuau.asi`、`bin/ViceJS.asi`、`bin/ViceModSdk.asi` 复制到运行环境的 `mods` 文件夹。`bin/ViceMenu.asi` 可选。\n\n目录原文在下一段开头截断。",
     "summary": true
+  },
+  "c312bee011603e8ea489f030a5b7877068bf6f5a5168c3281bc9d202be661dd6": {
+    "text": "**修复「保存游戏」（Save Game）和快速保存键 `F2` 未真正写入存档的问题。** 以前开启 Save Vault 后，在任务之外使用这两种方式保存，实际拿到的却是下一次自动存档。现在会调用游戏自身的保存功能，只有写入完成后才会显示「Game saved」。如果游戏拒绝保存或写入失败，Dear Diary 会给出相应提示。（#4、#5）\n\n- 修复了部分存档缺少截图的问题。此前，较暗的画面或特写可能被误认成模糊的暂停菜单。\n- 重新创建的存档槽会再次备份。此前，存档槽文件夹重建、版本号从 1 重新开始时，Save Vault 会忽略这个槽位。\n\n目录原文在「改动」标题处截断。",
+    "summary": true
+  },
+  "b677e90122ffb70293e851bbabbf7bc71b52000923c17cb1316b7096a4cb4da9": {
+    "text": "这是面向 Meta Quest 3 和 Virtual Desktop 的 GTA VI VR 模组 Alpha 版，支持 larp 模拟器及其分支 VODKA。**仅适用于游戏版本 1.0.2.1。** 本套件包含模组 0.9.270、主机端 0.5.178、HUD 0.2.4 和启动器 0.3.16。\n\n**VODKA 或 vodka-continued 简易安装**\n\n先从 VODKA 自己的 `mods` 文件夹中删除旧版 `vivr` 文件。将整个文件夹解压到任意位置，连接头显，打开 `GTA6-VR.exe`，选择 3D 模式后点击 Play。**程序未签名，Windows 首次运行时可能会警告。**\n\n**手动安装（larp 或不使用启动器的 VODKA）**\n\n下载 `gta6-vr-v0.9.270.zip`，将压缩包中 `mods` 文件夹内的全部内容复制到 `<larp folder>\\bin\\mods\\`。如果该目录不存在，请先创建。目录原文在接下来的 VODKA 说明处截断。",
+    "summary": true
+  },
+  "f43ad58021b73affd297954f109e975ced00fb4049199edb7cbef2ec01c4c9ad": {
+    "text": "Homestead 0.6.2 提高了 BuckMe 上限，方便攒钱买房。现在可以选择模组语言，也能在警方突袭种植室时坚守阵地。\n\n**更新前请关闭游戏并备份存档。**\n\n- 使用 [Homestead Installer](https://git.gtahub.st/seven/homestead-installer/releases/latest) 时，打开安装程序即可。\n- **仅从 0.5.8 或更早版本手动升级时，需执行一次以下步骤。** 先把自己的图片另存到其他位置，再删除 `mods/Homestead` 内的 `pictures`、`properties` 和 `pets` 三个文件夹。不要删除其他内容。然后解压新版 ZIP。\n- Linux 用户请用 PengVIn ZIP 中的 `homestead` 文件夹替换 `mods` 内的同名文件夹。\n- CNF、Darner 和 Coroq 用户还需查阅相关说明。目录原文在指出说明位置前截断。",
+    "summary": true
+  },
+  "892f320f3a7cbfdeec7f356bce978705d082765f820b1e392c4f623397af06ca": {
+    "text": "**修复从账户向 BuckMe 大额转账后部分资金无法消费的问题。** 游戏将 BuckMe 余额分成几部分，每部分都有独立上限。以前大额转账可能导致其中一部分超出上限，游戏便无法动用这笔钱。现在转账改用游戏自带的 BuckMe 支付流程。\n\n- 适用于 GTA VI 1.0.2.1 离线故事模式，需要 VISE 0.9.8 或更高版本，作者建议使用最新版。\n- 测试环境为 Vodka Continued 1.1.3 至 1.1.5（Legacy）、VISE 1.2.1 至 1.2.5、Vice Living 1.25 至 1.28 和 Xbox 手柄。\n\n目录原文在说明何时才算转账成功时截断。",
+    "summary": true
+  },
+  "8ce4c73c0d2736e7647501fc8853a595dba764079d2cdc1978b7a60b26619282": {
+    "text": "**沉船宝藏现在会在拾取时逐个勾选。** 以前要找齐 Kenton 的 30 件宝藏，它们才会从地图上消失。目录原文在介绍最后一件宝藏与沉船标记的关系时截断。\n\nLeonida-Map-Tracker 1.57 是 Dimouch-Mod 制作的法语版，基于 [LeonidaInteractiveMap 1.0.0](https://github.com/dimouch-design/Leonida-Map-Tracker/blob/main/docs/README-upstream.md)（MIT）的非官方衍生版本。\n\n**仅适用于游戏构建版 `1794606036`（Xbox Series 1.0.2.1）。** 在 VODKA 上建议使用 [VISE](https://github.com/letilav0/VISE) 1.3.0，也可使用 ViceHook 0.10.0 或 0.3.3。作者只在一台电脑上测试过，使用风险自负。",
+    "summary": true
+  },
+  "db7a1a2138fc24ae793e679c4361a9fe5b624c37afa2ce1a0f0f2a4e59e605ee": {
+    "text": "**现在可以在游艇上开派对。** 最多 30 位宾客可以在各层甲板上跳舞或落座，航行时也能继续。\n\n在手机中依次选择 `Leonida Yachts` → `Aboard`（在船上）→ `Throw a party`（举办派对）。三种主题可随时切换。\n\n- Luxury party（豪华派对）以礼服和西装为主。\n- Swimwear party（泳装派对）以泳装为主。\n- Wild & Free（自由狂欢）搭配夜店装束和派对灯光。\n\n**CB69 新功能**\n\n- 走进洗手间，在洗手池边洗漱，或通过镜子打开游戏自带的发型、胡须和化妆菜单。\n- 可以点燃或熄灭火桌。\n- 新增自动修复。CB69 静止停泊时也可能受损，原因尚不明确。目录原文在后续说明处截断。",
+    "summary": true
+  },
+  "20d2216b83c966f524a4a56e0a8462d3f341fdfe1e45b7437371bf9912c44904": {
+    "text": "ViceWaves v0.8.7 更新了电台封面，新增 3 个电台，并修复了自动更新器的问题。\n\n- 16 张电台封面经过重新设计，在电台轮播界面和 `F3` 面板中更清晰易读。涉及 `01_CDR_2000` 至 `04_Afterhours`、`06_Baile_da_Rua` 至 `11_Chuva_e_Madrugada`、`13_Anime`、`15_Forro` 至 `19_Rock_FM`。\n- 新增 `20_Velvet_VIP`、`21_Hip_Hop_FM` 和 `22_Neon_84`，均包含封面及 `station.ini`。\n- 完整包（Pack Completo）`v0.8.7` 大小为 5.89 GB，包含全部 22 个电台和 `_smart`，共 23 个文件夹，另有 1,300 首曲目、153 段电台短片头及新版封面。\n\n目录原文在下一节修复说明的标题处截断。",
+    "summary": true
   }
 }
