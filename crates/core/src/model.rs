@@ -52,6 +52,10 @@ pub struct BuildDef {
     /// Environment variable that turns the build's mod loader off, informational.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub no_mods_env: Option<String>,
+    /// Id of the mod that makes this build load mods at all, for a build without a mod loader of its own
+    /// (cnf and cnf-loader). Every other mod on this build needs it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub loader: Option<String>,
     /// Folders the build's own launcher installs it in, outside the places aVIary looks anyway
     /// (`{localappdata}/VIctorySuspect/versions`): the scan for games looks there too.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -261,6 +265,9 @@ pub struct ModVersion {
     pub install: Vec<InstallRule>,
     #[serde(default)]
     pub keep_on_update: Vec<String>,
+    /// Files the mod replaces by itself with a newer version: not what aVIary placed, and still fine.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub self_updates: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub launch: Vec<Launch>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

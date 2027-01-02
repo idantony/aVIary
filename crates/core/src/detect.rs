@@ -605,6 +605,12 @@ mod tests {
                 "anachronic",
             ),
             (
+                "LumeGX",
+                &["LumeGX Launcher.exe", "bin/larp.exe"],
+                "bin/larp.exe",
+                "lumegx",
+            ),
+            (
                 "VIctorySuspect",
                 &["versions/v2.1.0/victory-suspect.exe"],
                 "versions/v2.1.0/victory-suspect.exe",
@@ -655,6 +661,18 @@ mod tests {
             assert_eq!(found[0].build_id, *id, "{folder}");
             assert_eq!(found[0].exe, r.join(exe), "{folder}");
         }
+    }
+
+    #[test]
+    fn cnf_is_known_by_its_own_start_file() {
+        let t = tempfile::tempdir().unwrap();
+        let exe = t.path().join("cnf-ee424ca0e9/bin/cnf.exe");
+        touch(&exe);
+        // The older program of the same name has none of these files, and loads mods differently.
+        assert!(identify(&exe, &builds()).is_none());
+        touch(&t.path().join("cnf-ee424ca0e9/launch.cmd"));
+        touch(&t.path().join("cnf-ee424ca0e9/bin/settings.md"));
+        assert_eq!(identify(&exe, &builds()).unwrap().build_id, "cnf");
     }
 
     #[test]

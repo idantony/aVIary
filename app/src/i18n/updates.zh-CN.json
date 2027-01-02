@@ -10032,5 +10032,167 @@
   "a86d6b424ecf028cc1dfd6c5fed57c6ccbdb509d29d9de58814904d50aed5b91": {
     "text": "SolaceVI 2.0.2 修复了套用已保存造型时与保存内容不一致的问题。目录原文在说明同伴如何跟上你的步伐时截断，未给出完整的触发条件。\n\n- 下载 `SolaceVI-2.0.2-Setup.exe`，关闭游戏后运行安装程序，选择运行器实际加载模组的 mods 文件夹。如果还没有 ViceHook，安装程序可帮你安装。\n- 进入游戏后，按住 **R3** 再按 **十字键左**（D-pad Left），或按键盘 **F3** 打开菜单。\n- 已有旧版时，可在 Windows 应用里点击 **Update Now**，也可以运行新版安装程序。\n- 便携版请下载 `-portable.zip` 结尾的压缩包，解压后运行 `install.bat`。Linux 和 Steam Deck 用户使用同一压缩包，解压后运行 `bash install.sh`。",
     "summary": true
+  },
+  "2fd399097894ec1080fa4c545dc0d23d6b54552e2c396dafe1dcfb9a2322a322": {
+    "text": "# All Safe Houses 0.2.3\n\n- 修复 Bayside Apartment 入口门保持上锁、Starlet Motel 木板未移除及入口和接待处门上锁的问题。\n- 修复 Y Hotel 套房门及前往 701 房的电梯通行问题。\n- 新增独立的 Save Fixer，用于清除卸载模组后仍留在存档中的额外安全屋图标。额外房屋在读档时应用。启用模组期间保存，卸载后仍可能残留图标。若遇到此问题，应先关闭游戏再修复存档。\n\n目录原文在具体修复工具说明处截断，未提供后续步骤。",
+    "summary": true
+  },
+  "b04e13e5b2d2bd603447ddfe733f8506ba4343ea6dcc75f60421cd52c6a1e9cf": {
+    "text": "## 选择一种下载\n\n- **[main.lua](https://github.com/CJIsCooking/Borealis/releases/download/v1.2.0-alpha.3/main.lua)**：独立脚本，放入 `mods/scripts/Borealis`，无需模块或清单。\n- **[Borealis-1.2.0-alpha.3.zip](https://github.com/aFasfq/Borealis/releases/download/v1.2.0-alpha.3/Borealis-1.2.0-alpha.3.zip)**：解压到 `mods`，包含完整文件夹、清单和指南。\n\n更新时保留 `store.json`。另外提供的源码压缩包供开发者使用。\n\n## 打开天空工作室\n\n关闭 ViceMenu 后按 **Delete**，或在 Lua 模组菜单选择 **Open sky studio**。\n\n- 可选 12 种色样，拖动 RGB 滑块，预览、撤销并保存三套外观。\n- 可单独预览白天、暮色或夜间光照，不影响已保存模式。Steady 模式现在也会为夜空着色，而不只影响星星和气辉。\n- 新增反射控制与 60 秒湿路面预览。实际反射取决于游戏、天气、表面和相机。\n- 天空状态日志会延迟回读字段，便于排查不明显的变化。\n\n已在 ViceHook 0.28.1 和 0.36.0 上离线测试。实时渲染和反射外观仍待测试。[报告问题](https://github.com/aFasfq/Borealis/issues)。"
+  },
+  "255e59221bec0041fe0a38a1f6f827643572c2e634393b2eb522b7dd3aa61d06": {
+    "text": "新增纹理的 VISE 模组不再使 cnf 以退出码 3 结束：加载器现在会处理 VISE 从内存提供纹理的请求。ViceGarageBoats 也不再因 cnf 更改了其检查的函数而自行停用。\n\n### 兼容情况\n\n- [Leonida Outfitters](https://github.com/SirReborn/leonida-outfitters) 2.4.1：需要 VISE，使用自带安装程序，选项见[说明](https://github.com/scarlettdoppler/cnf-loader#mods-with-their-own-installer)。\n- [Parq](https://github.com/bagelshootingvertigo/vise-parq) 0.4.4-alpha：需要 VISE，将 `.zip` 拖入管理器。\n- [ViceGarageBoats](https://github.com/vicegarage/ViceGarageBoats) 0.5.0：可与 ViceGarage、ViceGaragePics 一同启动，但购买车库和船只尚未测试。\n- 玩家报告可用：[Welcome to Miami](https://github.com/robin00795/gta6-welcome-to-miami)、[Homestead](https://git.gtahub.st/seven/homestead)、[VarIable Weather Everywhere](https://github.com/Adstar123/VarIable-Weather-Everywhere)。完整列表见[说明](https://github.com/scarlettdoppler/cnf-loader#mods)。\n\n### 管理器\n\n- 报告功能将 cnf、加载器、VISE 和模组日志及已安装模组列表打包为 `.zip` 并复制，便于粘贴到聊天中。会移除日志中的 Windows 用户名，不包含崩溃转储。cnf 自行停止时会显示原因。\n- 包含 `mods`、`plugins`、`scripts`、`packages` 等多个目录的下载现在会完整安装。\n- `bin\\packages` 中的 VISE 包可在列表中停用或移除。\n- 一并安装 VISE 自带的 `ViceHook.dll`，供 ViceHook 模组和部分安装程序使用。若通过 0.3.5 安装过 VISE，请点击 VISE 旁的 Repair。\n- 需要用游戏文件生成内容的模组不再只安装一部分，而会提示运行其安装程序。",
+    "summary": true
+  },
+  "79a71f02e89111b33550d24f245069cc29860d7724344fa08cf31450aa7d07a8": {
+    "text": "### 管理器与加载器\n\n- 管理器启动时检查 GitHub 新版，下载并校验后重启。右上角 Check for updates 可手动检查。本版本仍须手动下载。cnf 关闭时，也会自动更新旧加载器。\n- 若 `cnf.exe` 旁已有 truekeys 的 `avrt.dll`，Replace 会安装加载器并将 truekeys 保留为模组。管理器改名为 `cnf.exe` 后不再误认自身为 cnf。仅在加载器确实安装时显示 Loaded。\n- 报告 `.zip` 现在可由 Windows 正常打开。VISE 插件附属目录也会一并安装，修复 Leonida Exchange 需要手动复制的问题。\n- 安装 VISE 后，ViceHook 模组改放 `bin\\plugins`，不再误放 `bin\\mods`。重新拖入模组即可迁移。\n\n### 已知兼容情况\n\n[truekeys](https://github.com/FiveNine/truekeys) 0.7.1 的 cnf 用 `avrt.dll` 可拖入管理器作为模组。cnf-truekeys 1.1.0 也兼容。[cnf-weather](https://github.com/scarlettdoppler/cnf-weather) 提供天气、季节、雪和轮胎痕迹。[cnf-interiors](https://github.com/scarlettdoppler/cnf-interiors) 由加载器提前加载，尚未完整测试。\n\n可直接拖入下载：cnf-weather 0.9.6-cnf.1、FairRaces 0.4.1、Homestead 0.6.1、JF PC Native Controls 1.7.0-rc.2/1.7.0-rc.3、Kerosene 0.15.6-alpha、VarIable Weather Everywhere 0.2.4、带 ViceMenu 的 ViceHook 0.39.0、vicerpf mod loader 0.2.11、WorldSmith Trainer 2026.12.30、x3GPS 0.3.3。\n\n先安装 VISE 1.2.6 再拖入下载：Barber Unlocked 1.0.0、BikeOutfitTrunk 0.2、Extended Trunk Outfits 1.1.2、ExtendedShops 1.3.5、Hair Control 1.0.0、Leonida Exchange 1.4.4（使用 `-manual.zip`）、Mirror Styles 1.0.3、Parq 0.4.4-alpha、Persistent Makeup 1.0.0、Superhuman 1.0.0、VIronMan 0.3.2。\n\n使用各自安装程序：Leonida Outfitters 2.4.1、Real Car Logos 2.3、truekeys 0.7.1、Welcome to Miami 1.3。\n\n尚未完整测试：cnf-interiors 0.7.1-cnf.2、ViceGarage 0.6.1、ViceGarageBoats 0.5.0、ViceGaragePics 0.4.1、gta6_wheel 0.3.0。部分兼容结果来自玩家报告。逐项说明与来源见[支持列表](https://github.com/scarlettdoppler/cnf-loader#supported-mods)。",
+    "summary": true
+  },
+  "16fc67f5da3800e3d199bcc104266e46ea9a3f55691b58395aac2731c5929612": {
+    "text": "管理器现在可以安装 [VISE](https://github.com/letilav0/VISE)。\n\n- 未安装 VISE 时显示安装按钮，从 GitHub 下载最新版，按发行版 SHA-256 清单校验，并放到 `cnf.exe` 旁。游戏内按 Insert 打开菜单。\n- 提前拖入的 VISE 模组会在安装 VISE 后添加。\n- 能识别 VISE Manager 及其他运行器专用版本，并提示获取正确版本。此前会误装无法启动的 Kelvaroq 版。\n- 安装时会停用手动放入 `bin\\mods` 的 VISE 文件，避免重复加载。\n\n目录原文在后续加载器说明开头截断。",
+    "summary": true
+  },
+  "3652a6cd2bf83e1f91fce6cf42a6b6c01e3a2f6679cf3cdeb7a9814664a91b94": {
+    "text": "以下为自 0.3.2 起的变化，包含预发行版 0.3.3：\n\n- [VISE](https://github.com/letilav0/VISE) 1.2.6 的手机应用、HUD 及此前在 cnf 中关闭的功能现可使用。会向存档写入数据的模组不再导致保存时游戏关闭。\n- 官方 [JF PC Native Controls](https://git.gtahub.st/jfmmm/jf-pc-native-controls) 1.7.0-rc.2 现支持鼠标键盘。开始画面按 Space。可在 F2 菜单的 Menu select 中加入 Enter。请使用此版本，1.6.0 可能在启动时崩溃。\n- 原文随后提及 [WorldSmith Trainer](https://git.gtahub.st/WorldSmith/WorldSmithTrainerVI) 2026.12.30，但在具体说明处截断。",
+    "summary": true
+  },
+  "c3023df870b3222e3627c4c9cb7f289c4487fd268675a5437c9a0d6243ab85f4": {
+    "text": "自身支持 cnf 的模组现在可与加载器配合，例如 [CFinley 的 JF PC Native Controls 测试版](https://git.gtahub.st/CFinley/jf-pc-native-controls/releases/tag/v1.6.0-merged.2)。官方 1.6.0 不支持 cnf。0.3.1 曾过早通知这些模组游戏已就绪，导致漏掉 cnf 所需的部分初始化，接入手柄时 cnf 会关闭。\n\n包含预发行版 0.3.1 的修复：支持替换纹理或模型的模组，例如 [Real Car Logos](https://github.com/robin00795/gta6-real-car-logos)。0.3.0 使用它时可能在加载中崩溃。目录原文在后续 Welcome to Miami 链接处截断。",
+    "summary": true
+  },
+  "f67a096d18cb2fd0e259b4b5f821dc2a4466a812a0178f2b91b97a7fc1be26a4": {
+    "text": "- 启动器现作为 [cnf-loader](https://github.com/scarlettdoppler/cnf-loader) 的模组运行，文件为 `bin\\mods` 中的 `truekeys-cnf.dll`。不再占用 `avrt.dll`，可与其他模组共用。\n- 发行版由 GitHub Actions 构建。\n\n不包含 truekeys 本体，需另行安装到游戏文件夹。\n\n若已安装原版 cnf-truekeys，请将其 `avrt.dll` 替换为 cnf-loader 的同名文件。"
+  },
+  "8255d34d257582d714cdce7b2db88f97df6a653064bb04d85f27db22d97046c6": {
+    "text": "### 修复\n\n- 修复游戏卸载肠道效果正在使用的文件时崩溃的问题，例如连续射击多人时。感谢 GitHub 用户 ThetaSygma 和 jfmmm 定位。\n- 修复断头瞬间出现两个头，以及载在皮卡上的尸体行驶中继续掉落肢体的问题。\n- 失去一条腿的人最多挣扎 90 秒，之后静止。\n\n### Tequila 原生支持\n\nTequila 1.0.0 及更新版本也支持身体凹陷、裂开和内部肠道。需启动游戏两次：首次只有肢体和血肉，第二次起才有全部效果。\n\n### 菜单\n\n同时使用作者的 Enhanced Airliners 时，按 Delete 打开两者共用菜单。目录原文在下一项菜单说明处截断。",
+    "summary": true
+  },
+  "ebac4169d3454f3ea7c0ef64139a22ae26a15bf6ae0de81b54ec9a689318c7bc": {
+    "text": "仅修复问题。Windows 下，所选住所的床、衣柜和冰箱现在可用。问题列表无法打开时，不再无限重复询问。模组菜单会为每处住所显示一行。Key Lento 的卧室立即完工，移除门廊楼梯下重复的 Dolores。模组某部分出错时，现在只显示一条消息并自动停用该部分。两个脚本和配套库必须配套使用，请全部更新。"
+  },
+  "9e8d869828cfaa6ffc02d824e2e56dea848b95d1ad4cb9e90b82d32789298318": {
+    "text": "## FocusLoot v3.2.0\n\n现在可以在 **暂停 → VISE Plugins → FocusLoot** 调整 12 项设置，包括轮廓强度、标记范围、形状和物品类别。暂停期间退出再打开页面，修改仍会保留。恢复游戏后，插件会应用修改，并将改动过的设置写入 `ViceHook.dll` 旁的 `FocusLoot.ini`。\n\n**安装时请按加载器选择一种方式。**\n\n- **常规 ViceHook 或 Kerosene**：将压缩包根目录的 `FocusLoot.asi` 放入 `mods`，保留原来的 INI 和 Kerosene 配置。Kerosene 用户继续按 **F4** 打开菜单。\n- **VISE 暂停菜单**：使用 VISE 1.2.6 或更新版本自带的 ViceHook 兼容层，无需加载 Kerosene。把根目录的 `FocusLoot.asi` 和 `optional/FocusLoot.VISE.asi` 直接放入同一个 `plugins` 目录，确保 `mods` 中没有重复的主插件。设置 `Language=2` 可使用中文菜单。\n\n菜单读取或清理失败时会限制自动重试次数，保留成功读取的修改。语言、`WallQuery` 和 `HudLayers` 仍在启动时读取。详见[中文安装指南](https://github.com/khalil-soul/FocusLoot/blob/v3.2.0/README.md)。\n\n目录原文的中文部分完整，后续英文重复说明在开头截断。",
+    "summary": true
+  },
+  "e8f7e86b9e032d2bdda2d9eb86948115fdcc26957b766ea3e5cc583d433c94f0": {
+    "text": "新增对 Proton 环境下 Suspect Native 3.3.1 的实验性支持，需 VISE 1.2.6 和 SDL3。在已测试的模组组合中，浏览器二维码配对、步行时唤醒手机、实时竖屏视频、定位触控和收起手机均已通过验证。Suspect 上的 Android Wi-Fi 连接与 Camera Pro 尚未测试。管理器会安装插件。可选手机应用辅助组件请使用经过检查的安装程序。"
+  },
+  "9b114003b8cd70cffcb785afb8cf6001abf9602cbc604f4fc4e4bd2ad6aae574": {
+    "text": "- 支持 **CNF 2（`cnf.exe`）**。需安装 [VISE](https://github.com/letilav0/VISE/releases) 1.2.6 或更新版本，位置为 `cnf.exe` 旁的 `bin` 文件夹。\n- 两种 Immersive 版本的安装程序均将 Hidden outfits 改为可选附加组件。不想在地图上寻找服装时可关闭。\n- Salon 页面恢复 Signature 发型和胡须，所有沙龙均可打开 Signature 标签。\n- Decor District 店铺保险库中的两只手表现可购买，收银员和经理也已恢复。\n\n目录原文在后续发型、纹身等修复说明处截断。",
+    "summary": true
+  },
+  "94347446439101f96139113d17f6e7b9be8afc58f5bc6f43339d347392db2cc4": {
+    "text": "购买游艇后可亲自驾驶或交给船长，并在船上睡觉、做饭、看电视和换装。\n\n- 三款游艇：Dibnah、CB69 和 Yakuruna。手机应用中提供照片和价格。船长可规划航线、停泊、途中加油及接送。\n- 提供座椅、床、电视、音乐、烹饪、衣柜及伴侣互动，还有内饰编辑器、改装店、自定义配色和船尾名称、燃油、推进器、氛围灯、游泳和潜水点。\n- 可在手机应用的 Yacht 中启用起始地点选择画面，默认关闭。跟随游戏语言，共支持 13 种。\n\n**安装：**先备份存档并关闭游戏。需要 GTA VI 故事模式 1.0.2.1 和 VISE Luau。解压 `leonida-yachts-1.0.0.zip`，在解压目录运行 `powershell -ExecutionPolicy Bypass -File install.ps1 -Game \"C:\\Path\\To\\Game\"`，进入故事模式后打开手机上的 Leonida Yachts。从 Yacht Life: Extended 升级时可直接覆盖安装，游艇会保留。\n\n**限制：**仅在一台 PC 的 Tequila Native 上测试，主要测试 Dibnah，CB69 和 Yakuruna 的设施属于新增内容。CB69 使用上层甲板的日间休息床，没有游戏原生睡眠动画。衣柜只在同时安装 Immersive Camping 时测试过。游戏内只检查过英语，其他译文未经母语使用者校对。安装 [Leonida Fuel](https://github.com/Paradox101/leonida-fuel) 后会使用它处理加油。\n\n操作、已知限制和帮助见 [README](https://github.com/Paradox101/leonida-yachts#readme)，致谢见 [CREDITS.md](https://github.com/Paradox101/leonida-yachts/blob/main/CREDITS.md)。\n\n`leonida-yachts-1.0.0.zip` 的 SHA-256：`2c9a0499967c8bbe056654d4a8c94ffce476770ca743f1b134799362e820ff59`。原文提供的 PowerShell 校验命令为 `Get-FileHash leonida-yachts-1.0.0.zip`。",
+    "summary": true
+  },
+  "f9c1ae20b579ec238060bd252afdba4566678191d4994915969593c09f94a334": {
+    "text": "## Local-Interactive 7.0.0\n\n新年快乐，感谢大家游玩并提供反馈。\n\n**⚠️ 请从 6.0.0 升级：该版本有两个严重问题，可能影响模组乃至游戏的正常操作，本版已修复。**\n\n- 原生移植版中，手柄会同时操控模组菜单和游戏。现在打开模组列表、菜单或地图筛选器时，游戏不再接收手柄输入。见 [#13](https://github.com/Kindeeer/Local-Interactive/issues/13)。\n- 修复游戏地图不显示图标、GPS 无反应的问题。\n\n原文在第二项的触发条件说明中截断，后续内容未提供。",
+    "summary": true
+  },
+  "bcff66168adda0e61286acd13b70c4ceb4c6e05107e1aea371e3e921db966b32": {
+    "text": "需要 VISE v1.2.0 或更新版本（ABI 1.11）。\n\n### 新增内容\n- 完全使用原生雷达和暂停地图圆点（默认 Cop Exact `0xA0ED772A`），游戏世界中没有悬浮的 3D 标记。\n- 实时显示五类目标：普通行人、警察（闪烁）、敌对人员、持械平民和剧情 NPC。\n- 独立的 `minimap-blips.asi`，在原生暂停菜单的 VISE PLUGINS → Minimap Blips 中提供自定义设置，包括颜色预设、小型圆点、模式选择和箭头标记开关。\n- 安装和卸载程序支持多个运行器：Vodka、larp-more-better（LMB）、VIctory-Bogdy 和 PengVIn。"
+  },
+  "4d171721d093ced7a940bc392bbc357c245258fa89d22718b25141a40536d102": {
+    "text": "- **飓风：**位于 World。调用游戏原生热带风暴，海水淹上街道，狂风推动车辆和行人。风眼经过时暂时平静，随后从另一侧再度袭来。持续约 4 分钟，可选三种强度。\n- **Wave Survival：**位于 Side Jobs。帮派敌人会无休止地分波来袭，每撑过一波即可获得报酬，并记录最佳成绩。\n- **Mission Roulette 和 Best Times：**位于 Replay a Mission。前者随机选择已完成的任务，后者记录各任务完整流程的最快用时。使用 Skip Checkpoint 或 Fast Cutscene Skip 的成绩不计入。\n- **Undo a Skip：**安装程序中新增此功能。\n\n原文在 Undo a Skip 的说明开头截断，后续内容未提供。",
+    "summary": true
+  },
+  "2569e16e95a6bf3b728924dbda733d77cb793659653d7a5a0d9a4c72386e68e2": {
+    "text": "本版将仓库当前代码打包发布，也可自行从源码构建。\n\n> [!NOTE]\n> 如希望自行编译，可[克隆源码](https://github.com/0xAuro/NativeTransmission)，运行 `cmake -B build -A x64` 和 `cmake --build build --config Release`，再将 `build\\Release\\NativeTransmission.asi` 及 `NativeTransmission.ini.example`（重命名为 `NativeTransmission.ini`）复制到 `plugins/`。\n\n> [!IMPORTANT]\n> 如需各车型对应现实原型的调校，请单独安装 [DriveLab](https://codefloe.com/eswrg1243124srg/DriveLab)。这些调校由 DriveLab 直接维护和更新。NativeTransmission 和 DriveLab 会在启动时相互检测。\n\n原文在两者协作方式的说明中截断，后续内容未提供。",
+    "summary": true
+  },
+  "446dace82dbaa49a0a89ab01d0aef18bf6d66f95a52c3ffb7e90fbf5da50c2fe": {
+    "text": "## OStimGTA v6.1.0 更新要点\n\n标题列出的内容包括 D3D12 程序化 OBlush、收藏与精选分组、128 个手机联系人、按角色设置生殖器、家具偏移、界面换行和 PengVIn 修复。\n\n[支持开发：国际渠道（英语）](https://web.tribute.tg/d/XCl) · [俄罗斯银行卡渠道（俄语）](https://web.tribute.tg/d/XCn)\n\n- 在景深处理前的线性 HDR 皮肤渲染阶段，直接实现 D3D12 程序化脸颊和鼻梁 OBlush，以替代 GTA VI 缺失的头部叠加原生接口。包括基于头骨枢轴的脸颊对齐、暖色含氧血红蛋白色调，以及避开眼睛、眉毛和嘴唇的区域。`blushStrength` 默认值为 `0.5`。\n- 本项标题还提到延长生理状态计时及清理 OSweat。\n\n原文在下一条以 OInfla 开头的计时扩展说明中截断，后续内容未提供。",
+    "summary": true
+  },
+  "d761b5ad43817765fbc15e36c6864e36bafd75ff719d20f2c725baa6866882b3": {
+    "text": "- 修复模组无法在 larp-more-better 0.9 上启动的问题。\n\n**更新方法：**关闭游戏并替换 `OtariaMattiasYacht.dll`。"
+  },
+  "b5a81ed3efbc14bbd23591f69e274e946c5f2998d8cb2a886c1ae49eb8f76c6c": {
+    "text": "首次发布。\n\n- 从第 2 章起，让 Mattia 的游艇重返罪恶城近海。\n- 可上床睡觉，醒来后充分休息并获得游戏原有的耐力增益。\n- 可在床上使用手机。\n- 可在游戏原生衣柜中换装。\n- 地图上以安全屋图标显示游艇位置。\n\n**安装方法：**关闭游戏，将 `OtariaMattiasYacht.dll` 复制到运行器的 mods 文件夹。\n\n**测试环境：**Vodka。"
+  },
+  "70d2167dd4dfcb0a211268667b189638ccc0939ddc90edda5295c7a1c8cdc21d": {
+    "text": "Jason 和 Lucia 现在可以购买手套。在服装店柜台挑选后，手套会与其他衣物一起存入衣柜。\n\n**需要 VISE 0.9.10 或更新版本。安装前请[更新 VISE](https://github.com/letilav0/VISE/releases/latest)。**\n\n- 共 74 种手套：Jason 可用 45 种，Lucia 可用 34 种，其中 5 种两人通用。\n- 不同类型的商店出售不同手套。使用游戏原生商店菜单和衣柜，支持键盘与手柄。\n- 手套会随套装和剧情进度保存，拥有数量不限。\n\n**安装：**备份存档并更新 VISE。解压 `PurchasableWearableGloves-v1.0.zip`，将 `scripts` 文件夹复制到运行器目录。VODKA 对应 `%LOCALAPPDATA%\\VODKA`。启动游戏后前往服装店。\n\n适用于 GTA VI 1.0.2.1。[项目主页](https://github.com/Clairikus/Purchasable-And-Wearable-Gloves-Mod)列有商店清单及已知问题。",
+    "summary": true
+  },
+  "7b7e2019f42f8e14ba2fc21352b785412322f26028eab401dbfe61be43cd3274": {
+    "text": "- 修复模组无法在 larp-more-better 0.9 上启动的问题。\n\n**更新方法：**关闭游戏并替换 `RaulsHouseboat.dll`。"
+  },
+  "2d7a116bfbd6fc00f8a919a163e9040bca00a8630b0e3a6b72e2528e16970936": {
+    "text": "首次发布。\n\n- 从第 4 章起，在第 3 章的码头恢复 Raul 的船屋，家具完好无损。\n- 打开枪柜，内有枪械和弹药。\n- 可上床睡觉，醒来后充分休息并获得游戏原有的耐力增益。\n- 可在床上使用手机。\n- 可在游戏原生衣柜中换装。\n- 地图上以安全屋图标显示船屋位置。\n\n**安装方法：**关闭游戏，将 `RaulsHouseboat.dll` 复制到运行器的 mods 文件夹。\n\n**测试环境：**Vodka。"
+  },
+  "889d8aee2f4c77e1e48d20d9c658acf701b3e06bb12c1d39cfaff98f5c7252e9": {
+    "text": "## 0.35.0：登记自定义车辆\n\n其他模组添加的车辆现在也能登记、停车、配送和长期保有。\n\n- 在自己的停车场内坐进其他模组的车辆，即可支付 $500 向 Marv 登记。车辆将拥有车位、配送服务和应用页面，读取存档后仍保留全部部件。\n- 载具作者可通过一个小文件，为应用中的车辆提供名称、分类、图片和费用信息。\n- 后续计划改进 Rafi 的车内装饰页面和贴纸，使其与菜单其他部分保持一致。\n\n原文在面向载具作者的说明链接处截断，链接不完整，后续内容未提供。",
+    "summary": true
+  },
+  "1f82591c396c0a3e05843ff34c863f5490ecf5140dc5dfd2ec7ac1c62742b478": {
+    "text": "珠宝店和当铺现在可实际购物。看向展示柜或与店员交谈，查看 Jason 或 Lucia 的试戴效果后付款。\n\n- 覆盖地图上全部 34 家商店：21 家珠宝店和 13 家当铺，各展示柜出售其中陈列的饰品类型。\n- 提供 202 件游戏原有饰品，几乎全部沿用游戏价格。开启相应选项还可获得 26 件独特饰品。另有 160 款行人戒指，可戴在左手或右手。\n- 购买的物品存入家中衣柜并写入存档，可用钱包余额或 BuckMe 付款。\n- 抢劫机制不变。持械、正在抢劫或被通缉时，商店不会提供购物服务。\n\n**尝试前请先保存游戏。**行人戒指默认开启。若游戏或存档出现问题，可在 VISE 菜单的 **Extensions > Real Jewelry Stores** 中关闭。**移除模组前，务必让 Jason 和 Lucia 摘下这些戒指并保存游戏。**\n\n适用于 GTA VI 1.0.2.1。将 `RealJewelryStores-VISE-1.0.0.zip` 解压到包含 [VISE](https://github.com/letilav0/VISE) 的 `scripts` 文件夹的目录。已在 Tequila（Native）上搭配 VISE 1.2.2 进行游戏内测试。如发现异常，请提交问题并附上 `vise.log`。",
+    "summary": true
+  },
+  "86e35b580016f9533cfdd84adc58bc5c5483872533ec2172de9fb3f13ad5bb25": {
+    "text": "**手柄操作的小修复。**\n\n## 修复\n- 在 Darner、Larp More Better 等部分运行器中，PS4 和 PS5 手柄可能无法操作此应用，按键还会误开其后方的其他手机应用。现已修复。\n\n如果手柄此前已可正常使用，其他行为保持不变。\n\n**更新：**关闭游戏，将 `plugins` 和 `scripts` 复制到 VISE 文件夹并替换文件。账号会保留。需要 VISE 0.9.0 或更新版本。\n\nSHA-256：`b193894d3e39bf0907b84feb93fe29021accca5054e400ba7545448ed52a2ef1`\n\n*非官方粉丝戏仿作品。*"
+  },
+  "594d66f00322a2fdaa9292f2503741192e9feccadd862a197de1629628e4dc35": {
+    "text": "- **GeoGhostr 小游戏：**根据其他玩家拍摄的五张照片，在地图上找出各自位置。越接近得分越高，最高 5,000 分。每周最佳成绩会进入排行榜，答对还可获得 XP。\n- **场景中的标牌：**已发现或分享的地点附近会出现小标牌，统计到访游客数量。\n- **留言：**每个地点可选择一个短语和一个词组成一条留言，后来的访客可在标牌背面和应用中阅读。\n- 标牌无碰撞，步行和驾驶均可直接穿过。游戏任务期间不会出现。\n\n原文在标牌于任务期间的行为说明中截断，后续内容未提供。",
+    "summary": true
+  },
+  "f4812aa67e58ee4f7233fa1da27de184afd96f9009b5aa5ef5cca7b90d4b1fa5": {
+    "text": "- **寻宝：**“Hot or cold?” 现在会提示你是否更接近目标。有新照片时，手机也会通知。\n- **键鼠支持：**可点击、滚动并瞄准拍照。\n- 改善 Xbox 360 手柄支持。连接多个手柄时，应用会跟随当前使用的手柄。\n- 修复可能与其他手机模组发生的手柄冲突。\n\n**更新：**关闭游戏，将 `plugins` 和 `scripts` 复制到 VISE 文件夹并替换文件。账号会保留。需要 VISE 0.9.0 或更新版本。\n\nSHA-256：`4cb73a4919b52c5a7ee762ca645c8933c867793c10c1326c73df50f5cbf575fb`\n\n原文在末尾以 Unoff 开头的声明中截断，后续内容未提供。",
+    "summary": true
+  },
+  "97f0d53c45443e6d1c76e1b28d5e09c74d6df32fadf73d723d008833883b1fc7": {
+    "text": "- **每周寻宝：**每周提供一张所有玩家共用的神秘照片。找到拍摄地点并前往可获得 50 XP。最先找到的三人会向所有玩家展示，次周地图公布答案。\n- **Hot or cold?：**可用手机询问自己是否更接近目标，每天最多 25 次。\n- **每周王冠：**每周一积分归零。该周最佳游客获得佩戴 7 天、所有玩家可见的金色王冠，以及游戏内 $5,000 现金。\n- 新增 10 个自拍姿势，总计 16 个。\n- 头像新增 10 种滤镜，均可预览。\n\n原文在 Changed 标题开头截断，后续改动未提供。",
+    "summary": true
+  },
+  "9d8b5c19fb3a7b84b4cbb0fdc1351ae1b01e109d1b0971dd19ce4542d1c41242": {
+    "text": "这是截至当时规模最大的一次更新。\n\n[原文附件](https://github.com/user-attachments/assets/edacb665-b55a-443e-93bd-2fbe73881368)\n\n- **手机地图：**在完整地图中查看全部共享地点，可缩放、按分类筛选、选择标记和设置 GPS。Map 标签替代 Categories，分类改为地图筛选器。\n- **动态：**Profile > Activity 显示谁发现或评价了你的地点，以及各地的新动态。有新消息时显示粉色圆点。\n- **头像：**可用 6 种姿势自拍，或拍摄其他内容。头像会显示在评价、动态和排行榜中。\n- 照片更清晰，细节提高到原来的四倍。\n\n目录提供的原文到照片清晰度这一项为止。",
+    "summary": true
+  },
+  "fca29ed5f6c3a4ad80a54842cc37ce0b403af12dedf79c8d78d6ec4fefdf92b6": {
+    "text": "首次发布。\n\n- 标出 15 个支线任务的 57 处触发点。\n- 使用带有任务名称的粉色问号标记，按 Ctrl+Alt+7 可切换显示。\n- 在暂停地图上悬停于标记时，显示游戏原生说明卡片（英语／西班牙语）。\n- 游戏内设置面板（Ctrl+Alt+8）：可分别设置每个任务的 Show（显示方式），选项为 Closest（最近）、All（全部）、None（不显示）或 1..N（指定触发点）。\n- 适用于 GTA VI 1.0.2.1（PE 1794606036）的独立 ViceHook 0.28.1 插件。\n\n安装：将 `SideMissionMarkers.asi` 复制到 `ViceHook.dll` 旁的 `mods` 文件夹中。"
+  },
+  "cae6f7a1695928021ba6d4565484f1c83adbee79ca8f0e7d8967d77fb003a70f": {
+    "text": "> [!WARNING]\n> 测试中，**偷来的 Kozlov Hind** 放入车辆后备厢后消失了。请避免这样存放。购买的版本尚未测试。\n\n- 新增尺寸限制：能否藏枪取决于枪的长度、高度、配件和衣服版型。可调整余量、启用宽松模式，或设置 `GunLimit = list` 恢复短枪清单、`GunLimit = none` 允许任意长枪。\n- 武器轮盘图标：划线眼睛表示已隐藏，绿眼表示可隐藏，红眼表示配件导致尺寸过大，红叉表示更换配件也无济于事。选中武器时显示原因。配合 Quick Mount Wheel 1.1.0，每个配件也有自己的眼睛图标。\n- 修复读取存档或切换语言导致游戏重新读档后，模组失效直至重启的问题。打开轮盘时不再将游戏限制为 60 FPS。\n- 设置改用英文名称，按主题分组并附说明。菜单和指南支持 13 种语言。可选的 [Kerosene](https://github.com/ACDevkit/Kerosene) 菜单在 Addons 下提供游戏内设置页。\n\n**更新前**：取回藏起的枪，保存并退出游戏，备份 `UnderCoverCarry.ini`。首次启动会按新名称重写设置，旧文件保留为 `UnderCoverCarry.before-1.2.0.ini`。默认启用尺寸限制。若此前向短枪清单添加过武器类别，则保留原清单。若此前关闭了短枪清单，则仍允许任意长枪。\n\n6Mods + VISE 使用以 `-6Mods.zip` 结尾的包。同时使用 Kerosene 时，再添加以 `-6Mods-Kerosene.zip` 结尾的包以显示设置页。手动安装使用 `Under-Cover-Carry-1.2.0.zip`，无需其他组件。",
+    "summary": true
+  },
+  "bee093bb83071c3923040d9f9b0288c719ccbc6635b0314022a68d36546f13f1": {
+    "text": "> [!WARNING]\n> 测试中，**偷来的 Kozlov Hind** 放入车辆后备厢后消失了。请避免这样存放。购买的版本尚未测试。\n\n- 新安装默认仅允许紧凑型武器：短枪清单包含冲锋枪、短霰弹枪和 Kozlov Hind，默认不包含更长的 Guardia Brothers VF5。手枪和左轮仍由游戏控制。\n- 提供 9 个可选类别。启用 `ArmesCourtes = 1` 后，将 `[Weapons.Categories]` 中相应开关设为 `1` 即可添加类别。例如，`FusilsAssaut = 1` 会加入 Duke 556。改回 `0` 后 Hind 仍可隐藏。\n\n原文在介绍模组新增的锯短霰弹枪时截断，后续内容未提供。",
+    "summary": true
+  },
+  "6d2a35daa32c1803dc06a8fd8d4691858c56dc9dd2d04ea651ebe1aef9921bb6": {
+    "text": "**GTA VI · 故事模式 · PC**\n[6Mods + VISE](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2-6Mods.zip) · [手动安装 ZIP](https://github.com/devilflippy/Under-Cover-Carry/releases/download/v1.0.2/Under-Cover-Carry-1.0.2.zip)\n\n- 新增直接支持 **PS5 DualSense**。修复 Windows 合并发送多个 USB 报告时 L1 输入中断的问题，仍支持 Xbox 和键盘操作。\n- 改进独立 ViceHook 和 VISE 桥接环境下的游戏检测。\n- 设置和翻译移至 `UnderCoverCarry/`。首次启动会保留现有个人 INI，并在旧版 INI 仍存在时导入。\n\n原文在旧版 INI 导入说明处截断，后续内容未提供。",
+    "summary": true
+  },
+  "dffa986499f6cddc72259a9ba4fe577192484955cf2003257acc62266b06dee0": {
+    "text": "- 同一个 ZIP 支持 VODKA 和 LarpMoreBetter。本版加入街头等级、Brian 的大型任务、新 Silk Alley 和为你工作的人手。\n- **警务功能已移出 VC Network**：交通违法星级、Highway Patrol、测速点、更长追捕、被捕罚款和速度表将由独立模组 **Leonida Law** 提供。未安装时使用游戏原本的警察机制。\n- 新增 8 个等级，从 Prospect 到 Kingpin，左上角显示声望条。等级越高，价格越优惠、交易规模越大、遭抢劫的概率越低。\n\n原文在说明查看各等级权益的位置时截断，后续内容未提供。",
+    "summary": true
+  },
+  "9759819095ed0597246005f4a63c13402450ed11c6489f62a804daefd63d16c3": {
+    "text": "新增游戏内弹药容量设置，可通过 **Pause → VISE Plugins → VI Ammo Capacity** 调整，立即生效并保存到 `vi-ammo-capacity.ini`，也可直接编辑 INI。\n\n**要求与安装**：Windows x64、GTA VI 故事模式 1.0.2.1，以及 [VISE](https://github.com/letilav0/VISE) **1.2.6 或更新版本**（[下载](https://github.com/letilav0/VISE/releases/latest)）。本版使用 VISE SDK 1.2.6 构建。先安装 VISE 并关闭游戏，再下载 Assets 中带版本号的 ZIP（不要下载源码压缩包）。将其中的 `plugins/` 解压至运行器目录，包含 `plugins/vi-ammo-capacity.asi` 和 `plugins/vi-ammo-capacity.ini`。INI 可选，缺失时自动生成。更新时只替换 ASI，以保留自定义 INI。\n\n若其他模组（如 Leonida Outfitters）重置或重建物品容器表，会自动重新应用容量限制。请避免同时使用多个弹药容量模组。\n\n@Nereziel 首次贡献了游戏原生设置功能：[PR #4](https://github.com/Nereziel/vi-ammo-capacity/pull/4)。[完整更新日志](https://github.com/Nereziel/vi-ammo-capacity/compare/v1.0.4...v1.1.0)。",
+    "summary": true
+  },
+  "528452d90778ab83fefe952c133ddf321f90864a6a3e7d61c722e6a45f27b144": {
+    "text": "[下载 Vice Rewind 5.3.2（Windows x64）](https://github.com/jon2281/Vice-Rewind/releases/download/v5.3.2/Vice-Rewind-5.3.2-Windows-x64.zip) · [设置指南](https://github.com/jon2281/Vice-Rewind-Source/tree/v5.3.2) · [SHA-256](https://github.com/jon2281/Vice-Rewind/releases/download/v5.3.2/Vice-Rewind-5.3.2-SHA256SUMS.txt)\n\n- 修复船只、飞机和直升机重复生成的一项原因：此前即使未启动倒带，也可能为轨迹效果预先创建载具副本。现在跳过航空器、水上载具和未知类型。感谢 GTA6forever736 的报告。\n- 限制道路载具副本缺失时的请求频率。轨迹渲染器不可用时使用基础效果。为原生 PlayStation 输入加入受保护场景提示。手动倒带仍最长 15 秒，实验性的低生命值自动模式仍在内部测试。\n\n**安装或更新**：关闭游戏和启动器，备份个人配置。使用 **ViceHook 0.31.0+** 和离线故事模式。将旧 Rewind 或 Tenet-VI 插件移出启用目录，把 ZIP 内 `plugins` 中的 **Rewind.asi** 和 **ViceReport.exe** 复制至当前启动器的 `plugins`。若已安装 Vice Air R5.5.1，可保留其相同的报告工具。在自由探索中驾驶 25 秒后，按住 PlayStation 的 **L1 + R1**、Xbox 的 **LB + RB** 或键盘的 **反引号（&#96;）** 倒带，松开恢复。\n\n[Vice Air R5.5.1](https://github.com/jon2281/Vice-Air-Radio/releases/tag/r5.5.1) 可提供暂停菜单、音乐恢复和 Nina 的反应。Rewind 也可独立使用。ZIP 内含 **First drive.html** 图文指南。这些 Windows 工具未经签名。\n\n**报告问题**：游戏运行时打开 `plugins\\ViceReport.exe`。已安装 Vice Air R5.5.1 时，也可用 Pause → Report an issue。说明启动器、模组版本、问题和预期结果，可附最近 60 秒的模组事件与一张截图。选择 Review report，检查隐私信息后选择 Copy ZIP，再通过 Discord 私信 **jfox64**，用 **Ctrl+V** 粘贴并发送。必要时先加好友。无需 GitHub 账号，复制的 ZIP 在发送前仅保留于本机。[图文指南与隐私说明](https://github.com/jon2281/Vice-Rewind-Source/blob/main/docs/reporting.md)。\n\n**验证与限制**：在 Tequila 1.1.0 Native 测试版中分别检查船只、Mammoth Dodo 和 Buzzard，玩家目视确认未重复，日志也显示已跳过效果。发布构建通过 25 项测试，含 574 次轨迹检查、48 次渲染器检查。报告工具通过 251 项离线检查。渲染器回退仅离线测试。其他交通仍可能停止、移动或消失。倒带可能无法还原对话、已经发生的死亡、关系、犯罪记录和脚本事件，请照常保存。\n\n[载具验证图](https://raw.githubusercontent.com/jon2281/Vice-Rewind/v5.3.2/docs/vehicle-fix.svg) · 基于 [Wilnox23 的 Tenet-VI](https://github.com/Wilnox23/Tenet-VI) · [致谢](https://github.com/jon2281/Vice-Rewind/blob/v5.3.2/CREDITS.md) · [路线图](https://github.com/jon2281/Vice-Rewind/blob/main/NEXT.md)",
+    "summary": true
+  },
+  "4e68f232302e9b3ee9f49d85da82e43097bc7e1f96d0f7937a52859d52b644ff": {
+    "text": "**PS4 手柄修复。** 5.3 版遗漏了两种标准 DualShock 4 硬件版本。Vice Rewind 现在直接读取 **L1 + R1**，分别处理各手柄的输入，并在重新连接后等待两个按键全部松开。感谢 OkinawaGaijin 的反馈。\n\n### 只需替换一个文件\n\n1. 关闭游戏和启动器，备份存档。将旧 Rewind 或 Tenet-VI 插件移出启用中的模组目录。\n2. 下载 **[Vice-Rewind-5.3.1-Windows-x64.zip](https://github.com/jon2281/Vice-Rewind/releases/download/v5.3.1/Vice-Rewind-5.3.1-Windows-x64.zip)**。解压后，只将 `plugins/Rewind.asi` 复制到启动器的 `plugins` 文件夹，保留原有设置。需要 ViceHook 0.31.0 或更新版本。"
+  },
+  "e568c654be2ba47c087c48ef4da539f7e3d2da62a73b97408d6baaae6c709367": {
+    "text": "- 新增按载具型号分别保存镜头设置、稳定版更新通知、自适应近裁剪距离，以及实验性的 XeSS 帧生成兼容设置。\n- 改善镜头移动、瞄准切换、步行和奔跑时的稳定性、准星稳定性，以及车内射击镜头的位置和过渡。改善头部、头发和面部的显示处理。\n- 减少武器、手臂、眉毛和睫毛穿模，修复退出瞄准时的手枪动画和换弹后眼球可见问题。修复驾驶与射击输入冲突、车内射击镜头抖动，并减少从驾驶员车窗瞄准时的手臂穿模。\n- 默认按键改为 **DELETE** 切换第一人称、**END** 打开设置菜单，以避免与 Tequila 和 VODKA Continued 快捷键冲突。\n\n安装时替换现有的 `Viewpoint.asi` 和 `Viewpoint.png`。现有 `Viewpoint.ini` 和已保存设置仍兼容。某些武器及镜头配置下仍可能轻微穿模。XeSS 帧生成兼容性仍处于实验阶段。",
+    "summary": true
+  },
+  "2b2fe6ef538f49bbeda97e8ad18bf4c03573d8b91d56537f2b1e0d09877ca8c5": {
+    "text": "首次提供预编译下载包，无需自行构建。`vise-realistic-guns-1.0.0.zip` 整合五个模组：\n\n| 模组 | 版本 |\n|---|---|\n| vise-caliber | 1.3.2 |\n| vise-gunstats | 0.6.1 |\n| vise-lethal（[weedude12](https://github.com/weedude12/vise-lethal) 制作，调整了三项设置） | 1.0.0 |\n| Realistic Vests（原 Armor Pierce） | 0.4.11 |\n| Realistic Wounds（原 Headshot Lethal） | 0.5.2 |\n\n**安装**：关闭游戏与启动器。更新时先删除 `scripts` 中旧的 `armor_pierce.luau` 和 `headshot_lethal.luau`，并备份修改过的 INI。将 ZIP 解压至含 `tequila.exe` 或 `vodka.exe` 的客户端目录。启动游戏后，`vise.log` 中应出现以 `caliber:`、`gunstats:`、`lethal:`、`vests:` 和 `wounds:` 开头的记录。需要 [VISE](https://github.com/letilav0/VISE) 和游戏版本 1.0.2.1，仅限单人模式。\n\n**测试范围**：VODKA 0.9.2 + VISE 0.9.10 中实际同时游玩过五个模组，当时 vise-gunstats 为 0.6.0（0.6.1 新增原生客户端支持）。Tequila 1.1.0 原生版 + VISE 1.2.6 中确认五个模组均可加载且枪械修改生效，但未验证防弹衣和伤势效果。原生 Vodka 可被 vise-gunstats 识别，但仅在游戏外测试。\n\n**限制**：防弹衣和伤势功能仅处理玩家自己的射击，不处理其他人的射击。许多数值为估算值，详见 README。5.7 mm 弹药对防弹衣的效果未在游戏内测试。首次步枪命中完好防弹衣时，游戏可能只显示少量血迹或不显示血迹，但伤害仍会生效。ZIP 校验值见 `SHA256SUMS.txt`。插件未经签名。",
+    "summary": true
+  },
+  "ed34d21112d90db86334a4b57bf9f9c8ca1f6ea4fc44dfe851d6efd7edcbf008": {
+    "text": "- 修复模组无法在 larp-more-better 0.9 上启动的问题。\n\n**更新方法：**关闭游戏并替换 `YHotelSafehouse.dll`。"
+  },
+  "7c1fa0e3bfbeecc78c4691d57b0bffa6d345b5ca642519e7627ee07900670687": {
+    "text": "首次发布。\n\n- 第四章结束后重新获得 Y Hotel 套房。\n- 开放电梯七楼选项和通往阳台的门。\n- 两种房间布置：有人居住的样式，或普通酒店客房。\n\n**安装方法：**关闭游戏，将 `YHotelSafehouse.dll` 复制到启动器的 mods 文件夹。\n\n**测试平台：**Vodka。"
+  },
+  "d62141446788d2209693fc3e7748a6407236d147f4c287fb02ef8aa1d651c014": {
+    "text": "Auto Jacket Restore 1.2.2 调整了警察搜捕期间自动穿回外套的时机。此前，重新穿上外套可能会让警察认不出你的装束。安装可选的 VISE 插件后，AJR 会等到服装警报解除再自动穿回外套。仅有通缉星不会推迟这一操作。\n\n**VISE 可选。** 使用独立 DLL 时，脱下防弹衣后仍会照常穿回外套。\n\n请先关闭游戏，以下两个下载包只选一个。\n\n- 独立版请用 `AutoJacketRestore.dll` 替换加载器 `mods` 文件夹中的 AJR DLL。\n- 已安装 VISE 时，请把 `AutoJacketRestore-VISE.zip` 解压到加载器目录，合并 `mods` 和 `plugins` 文件夹。\n\n目录原文在介绍 ZIP 已包含的文件时截断。",
+    "summary": true
   }
 }

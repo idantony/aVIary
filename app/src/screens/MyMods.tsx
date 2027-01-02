@@ -8,6 +8,7 @@ import { Download, FlaskConical, FolderOpen, History, MoreHorizontal, Play, Plus
 import { ErrorBox } from '../components/ErrorBox'
 import { Toggle } from '../components/Toggle'
 import { ModLists } from '../components/ModLists'
+import { SameModsBar } from '../components/SameMods'
 import { AddMod } from '../components/AddMod'
 import { LOCAL, addedMods, submitLink, type Added } from '../addMod'
 import { useFolderDrop } from '../hooks/drop'
@@ -196,6 +197,8 @@ export function MyMods({
       {/* Always there: a new player with no mods yet must be able to import a shared list. */}
       <ModLists empty={mods.length === 0} importText={importText} onImportShown={onImportShown} />
 
+      <SameModsBar />
+
       {mods.length + data.foreign.length > 0 && (
         <div className="stat-row">
           <div className="stat">
@@ -233,6 +236,7 @@ export function MyMods({
                 </li>
               ))}
             </ul>
+            <p className="muted small">{t('mymods.problemsHelp')}</p>
           </div>
           <button
             type="button"
@@ -471,6 +475,7 @@ export function MyMods({
                   <span className="path">
                     {f.path}
                     {f.off_for ? ` · ${t('mymods.offFor', { host: f.off_for })}` : ''}
+                    {f.added ? ` · ${t('mymods.added', { date: new Date(f.added).toLocaleDateString(i18n.language, { year: 'numeric', month: 'short', day: 'numeric' }) })}` : ''}
                   </span>
                   {known.has(f.path) && <span className="muted">{t('mymods.looksLike', { mod: known.get(f.path)!.entry.name })}</span>}
                 </div>
@@ -490,6 +495,23 @@ export function MyMods({
                     toggles.setForeignEnabled(f.path, on)
                   }}
                 />
+                <div className="menu-wrap">
+                  <button type="button" className="btn-icon" aria-label={t('mymods.menu')} aria-expanded={menu === f.path} onClick={() => setMenu(menu === f.path ? null : f.path)}>
+                    <MoreHorizontal size={18} />
+                  </button>
+                  {menu === f.path && (
+                    <div className="menu" role="menu" onMouseLeave={() => setMenu(null)}>
+                      <button type="button" role="menuitem" onClick={() => (setMenu(null), void api.showForeign(f.path).catch(failed))}>
+                        <FolderOpen size={15} />
+                        {t('mymods.showFolder')}
+                      </button>
+                      <button type="button" role="menuitem" className="danger" onClick={() => (setMenu(null), flow.removeForeign(f))}>
+                        <Trash2 size={15} />
+                        {t('mod.remove')}
+                      </button>
+                    </div>
+                  )}
+                </div>
               </li>
               )
             })}

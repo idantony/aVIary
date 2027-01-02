@@ -89,7 +89,11 @@
     "refreshHelp": "Get the newest list of mods",
     "sortLabel": "Sort by",
     "categoriesLabel": "Categories",
-    "modLabel": "Mod"
+    "modLabel": "Mod",
+    "have": "Installed or not",
+    "haveAll": "Installed or not",
+    "haveNo": "Not installed",
+    "haveYes": "Installed"
   },
   "categories": {
     "all": "All",
@@ -234,6 +238,7 @@
     "takeOver": "Manage with aVIary",
     "takeOverHelp": "Installs this mod through aVIary, so you get its updates. Your own file is set aside and comes back when you remove the mod.",
     "problemsTitle": "Some files are missing or changed",
+    "problemsHelp": "Repair puts the original files back. A changed file goes to the backups folder of aVIary first.",
     "repair": "Repair",
     "safeModeBanner": "Your mods are off.",
     "safeModeOn": "Switch my mods back on",
@@ -250,7 +255,8 @@
     "runsOn": "runs on {{host}}",
     "replacedBy": "replaced by {{name}}",
     "offFor": "off while {{host}} is on",
-    "upToDate": "All your mods are up to date."
+    "upToDate": "All your mods are up to date.",
+    "added": "added {{date}}"
   },
   "settings": {
     "title": "Settings",
@@ -365,7 +371,10 @@
     "replaced": "{{name}} took the place of: {{names}}.",
     "extensionsIn": "Installed along with it: {{names}}. You can switch extensions off or remove them in My mods.",
     "extensionsFailed": "Could not be downloaded: {{names}}. The mod itself is installed. You can install the extension from Discover.",
-    "unverifiedFile": "{{mod}} comes from your own PC. Nobody at aVIary has checked it. Only install it if you trust the author."
+    "unverifiedFile": "{{mod}} comes from your own PC. Nobody at aVIary has checked it. Only install it if you trust the author.",
+    "removeOwnTitle": "Remove {{file}}?",
+    "removeOwnText": "It goes to the recycle bin, so you can still put it back.",
+    "removeOwnBeside": "These files belong to it and go along: {{files}}."
   },
   "errors": {
     "game_running": "Your game is still open. Close it first, then we'll continue.",
@@ -407,6 +416,7 @@
     "broken": "May not work with {{build}}",
     "impossible": "Not possible with {{build}}",
     "impossibleHelp": "This mod (or a helper it needs) has to sit next to the game program. {{build}} keeps that program inside the game folder, which aVIary never changes.",
+    "otherBuild": "This mod is only for another build. {{build}} does not need it.",
     "brokenHelp": "Its README, its issues or players report that it does not work with {{build}}. You can still install it and try."
   },
   "pop": {
@@ -556,5 +566,28 @@
     "looking": "Looking at the file",
     "submit": "Suggest for the mod list",
     "submitHelp": "Opens the form on GitHub with this mod filled in. When aVIary's curators add it, everyone finds it in Discover."
+  },
+  "same": {
+    "title": "Same mods in all your games",
+    "help": "What you install, update or switch in the game you use also happens in your other games. Mods you remove are only switched off there.",
+    "askTitle": "Make your games the same?",
+    "askText": "Your other games get the mods of {{game}}. Nothing is removed from them.",
+    "askYes": "Make them the same",
+    "goesOn": "Goes on: {{names}}",
+    "goesOff": "Goes off: {{names}}",
+    "already": "Has the same mods already.",
+    "on": "Your other games follow this one.",
+    "busy": "Your other games are getting the same mods…",
+    "done": "Your other games have the same mods.",
+    "now": "Make the same now",
+    "notOn": "Not the same in {{game}}:",
+    "why": {
+      "not_in_list": "this version is no longer in a mod list",
+      "broken": "does not work with this build",
+      "own_installer": "has its own installer, which you run for each game",
+      "blocked": "cannot be installed here ({{detail}})",
+      "conflict": "cannot be on together with {{detail}}",
+      "failed": "installing went wrong ({{detail}})"
+    }
   }
 }

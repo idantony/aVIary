@@ -89,7 +89,11 @@
     "refreshHelp": "获取最新模组目录",
     "sortLabel": "排序方式",
     "categoriesLabel": "模组分类",
-    "modLabel": "模组"
+    "modLabel": "模组",
+    "have": "安装状态",
+    "haveAll": "全部安装状态",
+    "haveNo": "未安装",
+    "haveYes": "已安装"
   },
   "categories": {
     "all": "全部",
@@ -219,6 +223,9 @@
   "mymods": {
     "title": "我的模组",
     "empty": "还没有模组。去“发现”看看吧。",
+    "search": "搜索我的模组",
+    "noResults": "没有找到“{{query}}”",
+    "clearSearch": "清除搜索",
     "updateAll": "全部更新",
     "updating": "正在更新 {{name}}（第 {{n}} 个，共 {{total}} 个）",
     "updateAvailable": "有可用更新",
@@ -231,6 +238,7 @@
     "takeOver": "交由 aVIary 管理",
     "takeOverHelp": "通过 aVIary 安装此模组，以便接收更新。你的原文件会暂时移到一旁，移除模组时会自动还原。",
     "problemsTitle": "部分文件缺失或已被更改",
+    "problemsHelp": "修复会还原原始文件。对于已更改的文件，aVIary 会先将其移到备份文件夹。",
     "repair": "修复",
     "safeModeBanner": "你的模组已停用。",
     "safeModeOn": "重新启用我的模组",
@@ -247,10 +255,8 @@
     "runsOn": "通过 {{host}} 运行",
     "replacedBy": "更新后将由 {{name}} 替代",
     "offFor": "{{host}} 启用期间停用",
-    "search": "搜索我的模组",
-    "noResults": "没有找到“{{query}}”",
-    "clearSearch": "清除搜索",
-    "upToDate": "所有模组均已是最新版本。"
+    "upToDate": "所有模组均已是最新版本。",
+    "added": "添加于 {{date}}"
   },
   "settings": {
     "title": "设置",
@@ -365,13 +371,17 @@
     "replaced": "{{name}} 已替代 {{names}}。",
     "extensionsIn": "已一并安装 {{names}}。你可以在“我的模组”中停用或移除这些扩展。",
     "extensionsFailed": "{{names}} 下载失败。模组本体已安装，你可以在“发现”中重新安装扩展。",
-    "unverifiedFile": "{{mod}} 来自本机，未经 aVIary 审核。请仅在信任作者时安装。"
+    "unverifiedFile": "{{mod}} 来自本机，未经 aVIary 审核。请仅在信任作者时安装。",
+    "removeOwnTitle": "移除 {{file}}？",
+    "removeOwnText": "文件将移到回收站，之后仍可还原。",
+    "removeOwnBeside": "以下关联文件也会移到回收站。{{files}}"
   },
   "errors": {
     "game_running": "游戏仍在运行。请先关闭游戏，然后继续。",
     "game_running_named": "游戏仍在运行（{{names}}）。请关闭游戏及其启动器后重试。",
     "network": "暂时无法获取模组目录。已安装的模组仍可使用。",
     "download_corrupt": "下载的文件已损坏或发生变化。未安装任何内容。",
+    "download_changed": "此模组文件与已审核的版本不同，作者可能替换了文件。未安装任何内容。请在“发现”中刷新模组目录，或稍后重试。",
     "bad_signature": "无法验证模组目录的签名，已停止使用该目录。",
     "unsafe_archive": "此模组的文件可能存在安全问题，因此未安装。",
     "conflict": "此模组无法与另一个模组同时启用。",
@@ -385,7 +395,6 @@
     "sources": "部分模组来源未能加载。",
     "not_a_mod": "未找到 aVIary 能安装的模组。请选择 .zip、.asi、.dll 或 .luau 文件。请先解压 .rar 或 .7z 压缩包。",
     "github_limit": "已达到 GitHub 的请求次数上限，请稍后重试。通常一小时内即可恢复。",
-    "download_changed": "此模组文件与已审核的版本不同，作者可能替换了文件。未安装任何内容。请在“发现”中刷新模组目录，或稍后重试。",
     "cancelled": "已取消。"
   },
   "appUpdate": {
@@ -407,6 +416,7 @@
     "broken": "可能不兼容 {{build}}",
     "impossible": "无法用于 {{build}}",
     "impossibleHelp": "此模组（或其所需的辅助程序）必须与游戏程序放在同一文件夹。{{build}} 将该程序存放在游戏文件夹内，而 aVIary 从不修改该文件夹。",
+    "otherBuild": "此模组仅适用于其他版本，{{build}} 无需安装。",
     "brokenHelp": "此模组的 README、问题反馈或玩家反馈表明，它无法兼容 {{build}}。你仍可安装并尝试使用。"
   },
   "pop": {
@@ -556,5 +566,28 @@
     "looking": "正在检查文件…",
     "submit": "推荐收录此模组",
     "submitHelp": "打开已填好模组信息的 GitHub 表单，确认后由你提交。aVIary 审核团队收录后，所有人都能在「发现」中找到它。"
+  },
+  "same": {
+    "title": "在所有游戏之间同步模组",
+    "help": "在当前游戏中安装、更新、启用或停用模组时，其他游戏也会同步。移除模组时，其他游戏只会停用该模组。",
+    "askTitle": "要同步所有游戏的模组吗？",
+    "askText": "其他游戏将同步 {{game}} 的模组。已有模组不会被移除。",
+    "askYes": "开启同步",
+    "goesOn": "将启用 {{names}}",
+    "goesOff": "将停用 {{names}}",
+    "already": "模组已一致。",
+    "on": "其他游戏已开启模组同步。",
+    "busy": "正在向其他游戏同步模组…",
+    "done": "其他游戏的模组已同步。",
+    "now": "立即同步",
+    "notOn": "{{game}} 中未能同步的模组",
+    "why": {
+      "not_in_list": "模组目录已不再提供此版本",
+      "broken": "与此游戏版本不兼容",
+      "own_installer": "自带安装程序，需要为每个游戏单独运行",
+      "blocked": "无法在此处安装（{{detail}}）",
+      "conflict": "无法与 {{detail}} 同时启用",
+      "failed": "安装失败（{{detail}}）"
+    }
   }
 }

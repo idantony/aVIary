@@ -63,6 +63,7 @@ fn version(v: &str, asset: Asset, install: &[(&str, &str)], keep: &[&str]) -> Mo
             })
             .collect(),
         keep_on_update: keep.iter().map(|s| s.to_string()).collect(),
+        self_updates: vec![],
         launch: vec![],
         installer: None,
         ini: vec![],
@@ -168,6 +169,7 @@ impl World {
             "larpcity" => "bin/larp.exe",
             "vodka" => "vodka.exe",
             "clancy" => "bin/clancy.exe",
+            "cnf" => "bin/cnf.exe",
             "darner-native" => "native/darner.exe",
             _ => "darner.exe",
         };
@@ -942,6 +944,9 @@ fn hand_placed_vise_plugins_and_packages_are_listed_and_switched() {
         ("packages/pets/vise.mod.json", "{}"),
         ("packages/pets/scripts/main.luau", "x"),
         ("packages/notes/readme.txt", "no package"),
+        ("scripts/taxi.luau", "a script"),
+        ("scripts/taxi.json", "its settings"),
+        ("scripts/lib/part.luau", "part of a script"),
     ] {
         let p = exe_dir.join(f);
         fs::create_dir_all(p.parent().unwrap()).unwrap();
@@ -953,7 +958,7 @@ fn hand_placed_vise_plugins_and_packages_are_listed_and_switched() {
         .foreign(t)
         .unwrap()
         .into_iter()
-        .filter(|f| f.path.contains("plugins/") || f.path.contains("packages/"))
+        .filter(|f| f.path != "{exe}/xinput1_4.dll")
         .map(|f| (f.path, f.name))
         .collect();
     assert_eq!(
@@ -961,6 +966,7 @@ fn hand_placed_vise_plugins_and_packages_are_listed_and_switched() {
         [
             ("{exe}/packages/pets/vise.mod.json".into(), "pets".into()),
             ("{exe}/plugins/speedo.asi".into(), "speedo.asi".into()),
+            ("{exe}/scripts/taxi.luau".into(), "taxi.luau".into()),
         ]
     );
 
@@ -970,6 +976,7 @@ fn hand_placed_vise_plugins_and_packages_are_listed_and_switched() {
             "packages/pets/vise.mod.json",
         ),
         ("{exe}/plugins/speedo.asi", "plugins/speedo.asi"),
+        ("{exe}/scripts/taxi.luau", "scripts/taxi.luau"),
     ] {
         w.engine.set_foreign_enabled(t, path, false).unwrap();
         assert!(!exe_dir.join(file).exists());
@@ -985,6 +992,8 @@ fn hand_placed_vise_plugins_and_packages_are_listed_and_switched() {
         "{exe}/plugins/speedo.ini",
         "{exe}/packages/pets/scripts/main.luau",
         "{exe}/plugins/.disabled/old.asi",
+        "{exe}/scripts/lib/part.luau",
+        "{exe}/scripts/taxi.json",
     ] {
         assert!(
             w.engine.set_foreign_enabled(t, path, false).is_err(),
@@ -998,6 +1007,74 @@ fn hand_placed_vise_plugins_and_packages_are_listed_and_switched() {
     assert!(!exe_dir.join("packages/pets/vise.mod.json").exists());
     w.engine.safe_mode_off(t).unwrap();
     assert_eq!(snapshot(&exe_dir), before);
+}
+
+#[test]
+fn hand_placed_mods_are_removed_with_their_own_files() {
+    let w = World::new("larpcity");
+    let build = w.build();
+    let t = Target {
+        install: &w.install,
+        build: &build,
+    };
+    let exe_dir = w.install.exe_dir();
+    for f in [
+        "mods/manual.asi",
+        "mods/manual.json",
+        "mods/other.json",
+        "packages/pets/vise.mod.json",
+        "packages/pets/scripts/main.luau",
+    ] {
+        let p = exe_dir.join(f);
+        fs::create_dir_all(p.parent().unwrap()).unwrap();
+        fs::write(p, b"x").unwrap();
+    }
+    w.engine
+        .install(t, &w.catalog, "camera", None, &noop)
+        .unwrap();
+    let f = w.engine.foreign(t).unwrap();
+    let manual = f.iter().find(|f| f.name == "manual.asi").unwrap();
+    assert_eq!(manual.beside, ["manual.json"]);
+    assert!(manual.added.is_some());
+
+    let delete = |files: &[std::path::PathBuf]| -> aviary_core::Result<()> {
+        for f in files {
+            if f.is_dir() {
+                fs::remove_dir_all(f).unwrap();
+            } else {
+                fs::remove_file(f).unwrap();
+            }
+        }
+        Ok(())
+    };
+    // One that is off goes as well, and is forgotten.
+    w.engine
+        .set_foreign_enabled(t, "{mods}/manual.asi", false)
+        .unwrap();
+    w.engine
+        .remove_foreign(t, "{mods}/manual.asi", &delete)
+        .unwrap();
+    assert!(!exe_dir.join("mods/manual.asi.off").exists());
+    assert!(!exe_dir.join("mods/manual.json").exists());
+    assert!(exe_dir.join("mods/other.json").is_file());
+    assert!(w.engine.state(t).unwrap().foreign_disabled.is_empty());
+
+    w.engine
+        .remove_foreign(t, "{exe}/packages/pets/vise.mod.json", &delete)
+        .unwrap();
+    assert!(!exe_dir.join("packages/pets").exists());
+
+    // Never a mod aVIary installed, a file of the build, or something that is not there.
+    for path in [
+        "{mods}/camera.asi",
+        "{exe}/vcruntime140.dll",
+        "{mods}/gone.asi",
+    ] {
+        assert!(
+            w.engine.remove_foreign(t, path, &|_| panic!()).is_err(),
+            "{path}"
+        );
+    }
 }
 
 /// Says yes to every name in a fixed list of running programs.
@@ -2352,4 +2429,365 @@ fn fix_with_a_cancelled_engine_touches_nothing() {
         before,
         "the build folder is untouched"
     );
+}
+
+/// A second install of `build_id` beside the one of `w`, with nothing in it.
+fn second_install(w: &World, build_id: &str, exe: &str) -> Install {
+    let exe = w.root.join("Builds").join("Second").join(exe);
+    fs::create_dir_all(exe.parent().unwrap()).unwrap();
+    fs::write(&exe, b"fake exe").unwrap();
+    Install {
+        id: Install::id_for(&exe),
+        build_id: build_id.into(),
+        exe,
+        label: "Second".into(),
+        origin: Origin::Manual,
+        mods_dir: None,
+        version: None,
+    }
+}
+
+fn add_cnf_loader(w: &mut World) {
+    let z = zip(
+        &w.root.join("zips/cnf-loader.zip"),
+        &[("avrt.dll", b"loader")],
+    );
+    w.catalog.mods.push(entry(
+        "cnf-loader",
+        ModKind::Framework,
+        &["{exe}/avrt.dll"],
+        &[],
+        vec![version("0.3.5", z, &[("avrt.dll", "{exe}/")], &[])],
+    ));
+}
+
+#[test]
+fn a_build_without_a_mod_loader_gets_one_with_its_first_mod() {
+    let mut w = World::new("cnf");
+    let build = w.build();
+    let install = w.install.clone();
+    let t = Target {
+        install: &install,
+        build: &build,
+    };
+    // A list that does not have the loader yet does not stand in the way.
+    let plan = w
+        .engine
+        .plan_install(t, &w.catalog, "camera", None)
+        .unwrap();
+    assert_eq!(plan.steps.len(), 1);
+
+    add_cnf_loader(&mut w);
+    let plan = w
+        .engine
+        .plan_install(t, &w.catalog, "open-all-interiors", None)
+        .unwrap();
+    let keys: Vec<&str> = plan.steps.iter().map(|s| s.key.as_str()).collect();
+    assert_eq!(keys, ["cnf-loader", "vise", "open-all-interiors"]);
+    assert!(plan.steps[0].dependency);
+    w.engine
+        .install(t, &w.catalog, "camera", None, &noop)
+        .unwrap();
+    let exe = w.install.exe_dir();
+    assert!(exe.join("avrt.dll").is_file());
+    assert!(exe.join("mods/camera.asi").is_file());
+    let state = w.engine.state(t).unwrap();
+    assert_eq!(state.mods["camera"].requires, ["cnf-loader"]);
+    assert!(state.mods["cnf-loader"].requires.is_empty());
+    // Without the loader no mod loads, so it does not go on its own.
+    assert!(
+        w.engine
+            .set_enabled(t, "cnf-loader", false, false, &[])
+            .is_err()
+    );
+}
+
+#[test]
+fn installs_are_kept_the_same_and_keep_their_own_loader() {
+    let mut w = World::new("larpcity");
+    add_cnf_loader(&mut w);
+    let build = w.build();
+    let t = Target {
+        install: &w.install,
+        build: &build,
+    };
+    let other = second_install(&w, "cnf", "bin/cnf.exe");
+    let cnf = w.catalog.build("cnf").unwrap().clone();
+    let t2 = Target {
+        install: &other,
+        build: &cnf,
+    };
+    let same = |from: Target, to: Target, leave: &[String]| {
+        let from = w.engine.state(from).unwrap();
+        w.engine
+            .match_to(&from, to, &w.catalog, leave, &noop)
+            .unwrap()
+    };
+    let on = |t: Target| -> Vec<(String, String)> {
+        w.engine
+            .state(t)
+            .unwrap()
+            .mods
+            .values()
+            .filter(|m| m.enabled)
+            .map(|m| (m.key.clone(), m.version.clone()))
+            .collect()
+    };
+    let pair = |k: &str, v: &str| (k.to_string(), v.to_string());
+
+    // An older version on purpose, and a mod with a helper.
+    w.engine
+        .install(t, &w.catalog, "kerosene", Some("0.10.1"), &noop)
+        .unwrap();
+    w.engine
+        .install(t, &w.catalog, "camera", None, &noop)
+        .unwrap();
+    let r = same(t, t2, &[]);
+    assert_eq!(r.changed, ["CAMERA", "KEROSENE"]);
+    assert!(r.skipped.is_empty());
+    assert_eq!(
+        on(t2),
+        [
+            pair("camera", "1.0.0"),
+            pair("cnf-loader", "0.3.5"),
+            pair("kerosene", "0.10.1")
+        ]
+    );
+    assert!(w.engine.state(t2).unwrap().pinned.contains("kerosene"));
+    assert_eq!(same(t, t2, &[]), Default::default());
+
+    // An update goes along, and so does a mod that is switched off; the files stay there.
+    w.engine
+        .update(t, &w.catalog, "kerosene", None, &noop)
+        .unwrap();
+    w.engine.uninstall(t, "camera", false).unwrap();
+    let r = same(t, t2, &[]);
+    assert_eq!(r.changed, ["CAMERA", "KEROSENE"]);
+    let state = w.engine.state(t2).unwrap();
+    assert!(!state.mods["camera"].enabled);
+    assert_eq!(state.mods["kerosene"].version, "0.10.2");
+    assert!(!state.pinned.contains("kerosene"));
+
+    // The other way round: the loader stays where it belongs, and a mod the other one could not get
+    // is not switched off here.
+    w.engine
+        .install(t, &w.catalog, "camera", None, &noop)
+        .unwrap();
+    let r = same(t2, t, &["camera".to_string()]);
+    assert_eq!(r, Default::default());
+    assert_eq!(on(t), [pair("camera", "1.0.0"), pair("kerosene", "0.10.2")]);
+    let d = aviary_core::same::differences(
+        &w.catalog,
+        &w.engine.state(t2).unwrap(),
+        &w.engine.state(t).unwrap(),
+        &[],
+    );
+    assert_eq!((d.on.len(), d.off), (0, vec!["CAMERA".to_string()]));
+}
+
+#[test]
+fn a_mod_that_does_not_work_on_the_other_build_is_named_and_left_out() {
+    let mut w = World::new("larpcity");
+    add_cnf_loader(&mut w);
+    for m in w.catalog.mods.iter_mut().filter(|m| m.key == "camera") {
+        m.entry.versions[0]
+            .builds
+            .insert("cnf".into(), BuildStatus::Broken);
+    }
+    let build = w.build();
+    let t = Target {
+        install: &w.install,
+        build: &build,
+    };
+    let other = second_install(&w, "cnf", "bin/cnf.exe");
+    let cnf = w.catalog.build("cnf").unwrap().clone();
+    let t2 = Target {
+        install: &other,
+        build: &cnf,
+    };
+    for k in ["camera", "open-all-interiors"] {
+        w.engine.install(t, &w.catalog, k, None, &noop).unwrap();
+    }
+    let from = w.engine.state(t).unwrap();
+    let r = w
+        .engine
+        .match_to(&from, t2, &w.catalog, &[], &noop)
+        .unwrap();
+    assert_eq!(r.skipped.len(), 1);
+    assert_eq!(
+        (r.skipped[0].key.as_str(), &r.skipped[0].why),
+        ("camera", &aviary_core::same::Why::Broken)
+    );
+    let there = w.engine.state(t2).unwrap();
+    assert!(there.mods["open-all-interiors"].enabled && there.mods["vise"].enabled);
+    assert!(!there.mods.contains_key("camera"));
+
+    // While the other game is open nothing changes there, and that is an error of its own.
+    w.engine.uninstall(t, "open-all-interiors", false).unwrap();
+    let from = w.engine.state(t).unwrap();
+    w.probe.0.store(true, Ordering::Relaxed);
+    let e = w
+        .engine
+        .match_to(&from, t2, &w.catalog, &[], &noop)
+        .unwrap_err();
+    assert_eq!(e.kind(), "game_running");
+}
+
+#[test]
+fn mods_for_one_build_stay_with_it() {
+    let mut w = World::new("cnf");
+    add_cnf_loader(&mut w);
+    let z = zip(&w.root.join("zips/starter.zip"), &[("starter.dll", b"s")]);
+    w.catalog.mods.push(entry(
+        "cnf-starter",
+        ModKind::Mod,
+        &[],
+        &["cnf-loader"],
+        vec![version("1.0.0", z, &[("starter.dll", "{mods}/")], &[])],
+    ));
+    let cnf = w.build();
+    let t = Target {
+        install: &w.install,
+        build: &cnf,
+    };
+    let other = second_install(&w, "larpcity", "bin/larp.exe");
+    let larp = w.catalog.build("larpcity").unwrap().clone();
+    let t2 = Target {
+        install: &other,
+        build: &larp,
+    };
+    use aviary_core::compat::{Fit, Impossible, fit};
+    for id in ["cnf-loader", "cnf-starter"] {
+        let m = w.catalog.get(id).unwrap();
+        assert_eq!(
+            fit(&w.catalog, m, &larp),
+            Fit::Impossible {
+                reason: Impossible::OtherBuild
+            }
+        );
+        assert_eq!(fit(&w.catalog, m, &cnf), Fit::Untested);
+    }
+
+    for k in ["cnf-starter", "camera"] {
+        w.engine.install(t, &w.catalog, k, None, &noop).unwrap();
+    }
+    let from = w.engine.state(t).unwrap();
+    let r = w
+        .engine
+        .match_to(&from, t2, &w.catalog, &[], &noop)
+        .unwrap();
+    assert!(r.skipped.is_empty());
+    let there = w.engine.state(t2).unwrap();
+    assert_eq!(there.mods.keys().collect::<Vec<_>>(), ["camera"]);
+
+    // The other way around they stay on.
+    w.engine.uninstall(t2, "camera", false).unwrap();
+    let from = w.engine.state(t2).unwrap();
+    w.engine.match_to(&from, t, &w.catalog, &[], &noop).unwrap();
+    let here = w.engine.state(t).unwrap();
+    assert!(here.mods["cnf-starter"].enabled && here.mods["cnf-loader"].enabled);
+    assert!(!here.mods["camera"].enabled);
+}
+
+#[test]
+fn repair_puts_a_changed_file_back_and_keeps_the_changed_copy() {
+    let w = World::new("larpcity");
+    let build = w.build();
+    let t = Target {
+        install: &w.install,
+        build: &build,
+    };
+    w.engine
+        .install(t, &w.catalog, "kerosene", None, &noop)
+        .unwrap();
+    let asi = w.install.exe_dir().join("mods/Kerosene/kerosene.asi");
+    let good = fs::read(&asi).unwrap();
+    fs::write(&asi, b"something else").unwrap();
+    assert_eq!(w.engine.repair(t).unwrap().problems.len(), 1);
+    w.engine.fix(t, &w.catalog, "kerosene", &noop).unwrap();
+    assert_eq!(fs::read(&asi).unwrap(), good);
+    assert!(w.engine.repair(t).unwrap().problems.is_empty());
+    let kept = walk(&w.engine.dirs.backups());
+    assert!(
+        kept.iter()
+            .any(|p| fs::read(p).is_ok_and(|b| b == b"something else"))
+    );
+}
+
+fn walk(dir: &Path) -> Vec<PathBuf> {
+    let mut out = vec![];
+    for e in fs::read_dir(dir).into_iter().flatten().flatten() {
+        if e.path().is_dir() {
+            out.extend(walk(&e.path()));
+        } else {
+            out.push(e.path());
+        }
+    }
+    out
+}
+
+#[test]
+fn a_mod_that_updates_itself_is_no_problem() {
+    let mut w = World::new("larpcity");
+    let build = w.build();
+    let install = w.install.clone();
+    let t = Target {
+        install: &install,
+        build: &build,
+    };
+    for v in ["1.0.0", "1.1.0"] {
+        let z = zip(
+            &w.root.join(format!("zips/online-{v}.zip")),
+            &[("online.dll", v.as_bytes())],
+        );
+        let ver = version(v, z, &[("online.dll", "{mods}/")], &[]);
+        if v == "1.0.0" {
+            w.catalog
+                .mods
+                .push(entry("online", ModKind::Mod, &[], &[], vec![ver]));
+        } else {
+            let m = w.catalog.mods.iter_mut().find(|m| m.key == "online");
+            m.unwrap().entry.versions.push(ver);
+        }
+    }
+    w.engine
+        .install(t, &w.catalog, "online", Some("1.0.0"), &noop)
+        .unwrap();
+    let dll = install.exe_dir().join("mods/online.dll");
+    fs::write(&dll, b"its own newer version").unwrap();
+    assert_eq!(w.engine.repair(t).unwrap().problems.len(), 1);
+
+    // The list says so later: an installed copy learns it without being placed again.
+    for m in w.catalog.mods.iter_mut().filter(|m| m.key == "online") {
+        for v in m.entry.versions.iter_mut() {
+            v.self_updates = vec!["{mods}/online.dll".into()];
+        }
+    }
+    let r = w.engine.refresh_installed(t, &w.catalog, &noop).unwrap();
+    assert!(r.refreshed.is_empty());
+    assert_eq!(r.done, ["self_updates:online"]);
+    let r = w.engine.refresh_installed(t, &w.catalog, &noop).unwrap();
+    assert!(r.done.is_empty());
+    assert_eq!(fs::read(&dll).unwrap(), b"its own newer version");
+    assert!(w.engine.repair(t).unwrap().problems.is_empty());
+
+    // Repair leaves it, and it can go off and on.
+    w.engine.fix(t, &w.catalog, "online", &noop).unwrap();
+    for on in [false, true] {
+        w.engine.set_enabled(t, "online", on, false, &[]).unwrap();
+        assert_eq!(dll.exists(), on);
+        assert!(w.engine.repair(t).unwrap().problems.is_empty());
+    }
+    assert_eq!(fs::read(&dll).unwrap(), b"its own newer version");
+
+    // An update through aVIary replaces it, and removing takes it out.
+    let r = w
+        .engine
+        .install(t, &w.catalog, "online", Some("1.1.0"), &noop)
+        .unwrap();
+    assert!(r.changed_files.is_empty());
+    assert_eq!(fs::read(&dll).unwrap(), b"1.1.0");
+    fs::write(&dll, b"newer again").unwrap();
+    w.engine.uninstall(t, "online", false).unwrap();
+    assert!(!dll.exists());
 }

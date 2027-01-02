@@ -89,7 +89,11 @@
     "refreshHelp": "Haal de nieuwste lijst met mods op",
     "sortLabel": "Sorteren op",
     "categoriesLabel": "Categorieën",
-    "modLabel": "Mod"
+    "modLabel": "Mod",
+    "have": "Geïnstalleerd of niet",
+    "haveAll": "Geïnstalleerd of niet",
+    "haveNo": "Niet geïnstalleerd",
+    "haveYes": "Geïnstalleerd"
   },
   "categories": {
     "all": "Alles",
@@ -234,6 +238,7 @@
     "takeOver": "Beheren met aVIary",
     "takeOverHelp": "Installeert deze mod via aVIary, zodat je updates krijgt. Je eigen bestand gaat opzij en komt terug als je de mod verwijdert.",
     "problemsTitle": "Er ontbreken bestanden of ze zijn veranderd",
+    "problemsHelp": "Herstellen zet de originele bestanden terug. Een gewijzigd bestand gaat eerst naar de back-upmap van aVIary.",
     "repair": "Herstellen",
     "safeModeBanner": "Je mods staan uit.",
     "safeModeOn": "Zet mijn mods weer aan",
@@ -250,7 +255,8 @@
     "runsOn": "draait op {{host}}",
     "replacedBy": "vervangen door {{name}}",
     "offFor": "uit zolang {{host}} aan staat",
-    "upToDate": "Al je mods zijn up-to-date."
+    "upToDate": "Al je mods zijn up-to-date.",
+    "added": "geplaatst op {{date}}"
   },
   "settings": {
     "title": "Instellingen",
@@ -365,7 +371,10 @@
     "replaced": "{{name}} komt in de plaats van: {{names}}.",
     "extensionsIn": "Mee geïnstalleerd: {{names}}. Je kunt uitbreidingen in Mijn mods uitzetten of verwijderen.",
     "extensionsFailed": "Kon niet worden gedownload: {{names}}. De mod zelf is geïnstalleerd. Je kunt de uitbreiding zelf installeren via Ontdekken.",
-    "unverifiedFile": "{{mod}} komt van je eigen pc. Niemand bij aVIary heeft hem gecontroleerd. Installeer hem alleen als je de maker vertrouwt."
+    "unverifiedFile": "{{mod}} komt van je eigen pc. Niemand bij aVIary heeft hem gecontroleerd. Installeer hem alleen als je de maker vertrouwt.",
+    "removeOwnTitle": "{{file}} verwijderen?",
+    "removeOwnText": "Het gaat naar de prullenbak, dus je kunt het nog terugzetten.",
+    "removeOwnBeside": "Deze bestanden horen erbij en gaan mee: {{files}}."
   },
   "errors": {
     "game_running": "Je spel staat nog open. Sluit het eerst, dan gaan we verder.",
@@ -407,6 +416,7 @@
     "broken": "Werkt mogelijk niet met {{build}}",
     "impossible": "Kan niet met {{build}}",
     "impossibleHelp": "Deze mod (of een hulpprogramma dat hij nodig heeft) moet naast het spelprogramma staan. {{build}} houdt dat programma in de spelmap, en daar verandert aVIary nooit iets.",
+    "otherBuild": "Deze mod is alleen voor een andere build. {{build}} heeft hem niet nodig.",
     "brokenHelp": "De README, de issues of spelers melden dat hij niet werkt met {{build}}. Je kunt hem toch installeren en proberen."
   },
   "pop": {
@@ -556,5 +566,28 @@
     "looking": "Bestand bekijken",
     "submit": "Voorstellen voor de modlijst",
     "submitHelp": "Opent het formulier op GitHub met deze mod al ingevuld. Als de beheerders van aVIary hem toevoegen, vindt iedereen hem in Ontdekken."
+  },
+  "same": {
+    "title": "Dezelfde mods in al je games",
+    "help": "Wat je installeert, bijwerkt of aan- en uitzet in de game die je gebruikt, gebeurt ook in je andere games. Mods die je verwijdert, gaan daar alleen uit.",
+    "askTitle": "Je games gelijk maken?",
+    "askText": "Je andere games krijgen de mods van {{game}}. Er wordt daar niets verwijderd.",
+    "askYes": "Gelijk maken",
+    "goesOn": "Gaat aan: {{names}}",
+    "goesOff": "Gaat uit: {{names}}",
+    "already": "Heeft al dezelfde mods.",
+    "on": "Je andere games volgen deze.",
+    "busy": "Je andere games krijgen dezelfde mods…",
+    "done": "Je andere games hebben dezelfde mods.",
+    "now": "Nu gelijk maken",
+    "notOn": "Niet gelijk in {{game}}:",
+    "why": {
+      "not_in_list": "deze versie staat niet meer in een modlijst",
+      "broken": "werkt niet met deze build",
+      "own_installer": "heeft een eigen installer, die je per game uitvoert",
+      "blocked": "kan hier niet geïnstalleerd worden ({{detail}})",
+      "conflict": "kan niet samen aan met {{detail}}",
+      "failed": "installeren ging mis ({{detail}})"
+    }
   }
 }
